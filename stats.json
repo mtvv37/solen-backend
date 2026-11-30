@@ -1,95 +1,95 @@
 {
-  "stores": 2497,
-  "pages": 12109,
+  "stores": 2556,
+  "pages": 12402,
   "features": {
     "ld_product": {
       "label": "Product structured data",
-      "stores_with": 2167,
-      "stores_measured": 2497,
-      "pct": 86.8
+      "stores_with": 2223,
+      "stores_measured": 2556,
+      "pct": 87.0
     },
     "price": {
       "label": "Price in structured data",
-      "stores_with": 2066,
-      "stores_measured": 2497,
-      "pct": 82.7
+      "stores_with": 2119,
+      "stores_measured": 2556,
+      "pct": 82.9
     },
     "rating": {
       "label": "Star rating in structured data",
-      "stores_with": 551,
-      "stores_measured": 2497,
-      "pct": 22.1
+      "stores_with": 559,
+      "stores_measured": 2556,
+      "pct": 21.9
     },
     "return_policy_markup": {
       "label": "Return policy in structured data",
-      "stores_with": 348,
-      "stores_measured": 2497,
-      "pct": 13.9
+      "stores_with": 354,
+      "stores_measured": 2556,
+      "pct": 13.8
     },
     "shipping_markup": {
       "label": "Shipping in structured data",
-      "stores_with": 362,
-      "stores_measured": 2497,
-      "pct": 14.5
+      "stores_with": 368,
+      "stores_measured": 2556,
+      "pct": 14.4
     },
     "cta_found": {
       "label": "Add to cart button or cart form found",
-      "stores_with": 1804,
-      "stores_measured": 2497,
-      "pct": 72.2
+      "stores_with": 1855,
+      "stores_measured": 2556,
+      "pct": 72.6
     },
     "cta_text": {
       "label": "Add to cart style button text",
-      "stores_with": 1451,
-      "stores_measured": 2497,
-      "pct": 58.1
+      "stores_with": 1492,
+      "stores_measured": 2556,
+      "pct": 58.4
     },
     "returns_near_cta": {
       "label": "Returns mentioned right after the button",
-      "stores_with": 547,
-      "stores_measured": 1451,
-      "pct": 37.7
+      "stores_with": 566,
+      "stores_measured": 1492,
+      "pct": 37.9
     },
     "shipping_near_cta": {
       "label": "Shipping or delivery mentioned right after the button",
-      "stores_with": 761,
-      "stores_measured": 1451,
-      "pct": 52.4
+      "stores_with": 787,
+      "stores_measured": 1492,
+      "pct": 52.7
     },
     "free_shipping": {
       "label": "Free shipping mentioned",
-      "stores_with": 857,
-      "stores_measured": 2497,
-      "pct": 34.3
+      "stores_with": 882,
+      "stores_measured": 2556,
+      "pct": 34.5
     },
     "secure_checkout": {
       "label": "Secure checkout wording",
-      "stores_with": 234,
-      "stores_measured": 2497,
+      "stores_with": 240,
+      "stores_measured": 2556,
       "pct": 9.4
     },
     "guarantee": {
       "label": "Guarantee wording",
-      "stores_with": 573,
-      "stores_measured": 2497,
-      "pct": 22.9
+      "stores_with": 578,
+      "stores_measured": 2556,
+      "pct": 22.6
     },
     "payment_logos": {
       "label": "Card or PayPal brand marks on the page",
-      "stores_with": 1265,
-      "stores_measured": 2497,
-      "pct": 50.7
+      "stores_with": 1280,
+      "stores_measured": 2556,
+      "pct": 50.1
     },
     "wallet_buttons": {
       "label": "Wallet payment (Shop Pay, Apple Pay, Google Pay) on the page",
-      "stores_with": 1001,
-      "stores_measured": 2497,
-      "pct": 40.1
+      "stores_with": 1012,
+      "stores_measured": 2556,
+      "pct": 39.6
     },
     "viewport": {
       "label": "Mobile viewport tag",
-      "stores_with": 2472,
-      "stores_measured": 2497,
+      "stores_with": 2531,
+      "stores_measured": 2556,
       "pct": 99.0
     }
   },
@@ -104,109 +104,109 @@
     },
     "bytes": {
       "label": "HTML size (bytes)",
-      "median_across_stores": 504216
+      "median_across_stores": 498456
     }
   },
-  "sites_sampled": 6358,
+  "sites_sampled": 6449,
   "french": {
-    "stores": 128,
-    "pages": 644,
+    "stores": 130,
+    "pages": 654,
     "features": {
       "ld_product": {
         "label": "Product structured data",
-        "stores_with": 114,
-        "stores_measured": 128,
-        "pct": 89.1
+        "stores_with": 116,
+        "stores_measured": 130,
+        "pct": 89.2
       },
       "price": {
         "label": "Price in structured data",
-        "stores_with": 109,
-        "stores_measured": 128,
-        "pct": 85.2
+        "stores_with": 111,
+        "stores_measured": 130,
+        "pct": 85.4
       },
       "rating": {
         "label": "Star rating in structured data",
         "stores_with": 35,
-        "stores_measured": 128,
-        "pct": 27.3
+        "stores_measured": 130,
+        "pct": 26.9
       },
       "return_policy_markup": {
         "label": "Return policy in structured data",
         "stores_with": 19,
-        "stores_measured": 128,
-        "pct": 14.8
+        "stores_measured": 130,
+        "pct": 14.6
       },
       "shipping_markup": {
         "label": "Shipping in structured data",
         "stores_with": 18,
-        "stores_measured": 128,
-        "pct": 14.1
+        "stores_measured": 130,
+        "pct": 13.8
       },
       "cta_found": {
         "label": "Add to cart button or cart form found",
-        "stores_with": 107,
-        "stores_measured": 128,
-        "pct": 83.6
+        "stores_with": 108,
+        "stores_measured": 130,
+        "pct": 83.1
       },
       "cta_text": {
         "label": "Add to cart style button text",
-        "stores_with": 99,
-        "stores_measured": 128,
-        "pct": 77.3
+        "stores_with": 100,
+        "stores_measured": 130,
+        "pct": 76.9
       },
       "returns_near_cta": {
         "label": "Returns mentioned right after the button",
         "stores_with": 39,
-        "stores_measured": 99,
-        "pct": 39.4
+        "stores_measured": 100,
+        "pct": 39.0
       },
       "shipping_near_cta": {
         "label": "Shipping or delivery mentioned right after the button",
         "stores_with": 57,
-        "stores_measured": 99,
-        "pct": 57.6
+        "stores_measured": 100,
+        "pct": 57.0
       },
       "free_shipping": {
         "label": "Free shipping mentioned",
         "stores_with": 67,
-        "stores_measured": 128,
-        "pct": 52.3
+        "stores_measured": 130,
+        "pct": 51.5
       },
       "secure_checkout": {
         "label": "Secure checkout wording",
         "stores_with": 48,
-        "stores_measured": 128,
-        "pct": 37.5
+        "stores_measured": 130,
+        "pct": 36.9
       },
       "guarantee": {
         "label": "Guarantee wording",
         "stores_with": 50,
-        "stores_measured": 128,
-        "pct": 39.1
+        "stores_measured": 130,
+        "pct": 38.5
       },
       "payment_logos": {
         "label": "Card or PayPal brand marks on the page",
         "stores_with": 81,
-        "stores_measured": 128,
-        "pct": 63.3
+        "stores_measured": 130,
+        "pct": 62.3
       },
       "wallet_buttons": {
         "label": "Wallet payment (Shop Pay, Apple Pay, Google Pay) on the page",
         "stores_with": 65,
-        "stores_measured": 128,
-        "pct": 50.8
+        "stores_measured": 130,
+        "pct": 50.0
       },
       "viewport": {
         "label": "Mobile viewport tag",
-        "stores_with": 127,
-        "stores_measured": 128,
+        "stores_with": 129,
+        "stores_measured": 130,
         "pct": 99.2
       }
     },
     "numeric": {
       "imgs": {
         "label": "Images in the page",
-        "median_across_stores": 50
+        "median_across_stores": 48
       },
       "scripts": {
         "label": "Scripts in the page",
@@ -214,116 +214,116 @@
       },
       "bytes": {
         "label": "HTML size (bytes)",
-        "median_across_stores": 457376
+        "median_across_stores": 454837
       }
     }
   },
-  "french_count": 128,
-  "generated_at": "2026-11-29T10:41:16+00:00",
+  "french_count": 130,
+  "generated_at": "2026-11-30T11:53:01+00:00",
   "platforms": {
-    "shopify": 958,
-    "other": 1054,
-    "woocommerce": 166,
+    "shopify": 1000,
+    "other": 1064,
+    "woocommerce": 172,
     "prestashop": 8,
     "sfcc": 187,
     "wix": 2,
-    "magento": 110,
+    "magento": 111,
     "squarespace": 5,
     "bigcommerce": 7
   },
   "by_platform": {
     "other": {
-      "stores": 1054,
-      "pages": 5019,
+      "stores": 1064,
+      "pages": 5069,
       "features": {
         "ld_product": {
           "label": "Product structured data",
-          "stores_with": 868,
-          "stores_measured": 1054,
+          "stores_with": 877,
+          "stores_measured": 1064,
           "pct": 82.4
         },
         "price": {
           "label": "Price in structured data",
-          "stores_with": 842,
-          "stores_measured": 1054,
+          "stores_with": 850,
+          "stores_measured": 1064,
           "pct": 79.9
         },
         "rating": {
           "label": "Star rating in structured data",
-          "stores_with": 218,
-          "stores_measured": 1054,
+          "stores_with": 220,
+          "stores_measured": 1064,
           "pct": 20.7
         },
         "return_policy_markup": {
           "label": "Return policy in structured data",
-          "stores_with": 169,
-          "stores_measured": 1054,
-          "pct": 16.0
+          "stores_with": 171,
+          "stores_measured": 1064,
+          "pct": 16.1
         },
         "shipping_markup": {
           "label": "Shipping in structured data",
-          "stores_with": 170,
-          "stores_measured": 1054,
+          "stores_with": 171,
+          "stores_measured": 1064,
           "pct": 16.1
         },
         "cta_found": {
           "label": "Add to cart button or cart form found",
-          "stores_with": 505,
-          "stores_measured": 1054,
-          "pct": 47.9
+          "stores_with": 508,
+          "stores_measured": 1064,
+          "pct": 47.7
         },
         "cta_text": {
           "label": "Add to cart style button text",
-          "stores_with": 463,
-          "stores_measured": 1054,
-          "pct": 43.9
+          "stores_with": 465,
+          "stores_measured": 1064,
+          "pct": 43.7
         },
         "returns_near_cta": {
           "label": "Returns mentioned right after the button",
           "stores_with": 161,
-          "stores_measured": 463,
-          "pct": 34.8
+          "stores_measured": 465,
+          "pct": 34.6
         },
         "shipping_near_cta": {
           "label": "Shipping or delivery mentioned right after the button",
-          "stores_with": 217,
-          "stores_measured": 463,
+          "stores_with": 218,
+          "stores_measured": 465,
           "pct": 46.9
         },
         "free_shipping": {
           "label": "Free shipping mentioned",
           "stores_with": 188,
-          "stores_measured": 1054,
-          "pct": 17.8
+          "stores_measured": 1064,
+          "pct": 17.7
         },
         "secure_checkout": {
           "label": "Secure checkout wording",
-          "stores_with": 48,
-          "stores_measured": 1054,
+          "stores_with": 49,
+          "stores_measured": 1064,
           "pct": 4.6
         },
         "guarantee": {
           "label": "Guarantee wording",
           "stores_with": 214,
-          "stores_measured": 1054,
-          "pct": 20.3
+          "stores_measured": 1064,
+          "pct": 20.1
         },
         "payment_logos": {
           "label": "Card or PayPal brand marks on the page",
-          "stores_with": 349,
-          "stores_measured": 1054,
-          "pct": 33.1
+          "stores_with": 354,
+          "stores_measured": 1064,
+          "pct": 33.3
         },
         "wallet_buttons": {
           "label": "Wallet payment (Shop Pay, Apple Pay, Google Pay) on the page",
-          "stores_with": 182,
-          "stores_measured": 1054,
-          "pct": 17.3
+          "stores_with": 183,
+          "stores_measured": 1064,
+          "pct": 17.2
         },
         "viewport": {
           "label": "Mobile viewport tag",
-          "stores_with": 1031,
-          "stores_measured": 1054,
+          "stores_with": 1041,
+          "stores_measured": 1064,
           "pct": 97.8
         }
       },
@@ -338,102 +338,102 @@
         },
         "bytes": {
           "label": "HTML size (bytes)",
-          "median_across_stores": 345790
+          "median_across_stores": 341061
         }
       }
     },
     "shopify": {
-      "stores": 958,
-      "pages": 4766,
+      "stores": 1000,
+      "pages": 4974,
       "features": {
         "ld_product": {
           "label": "Product structured data",
-          "stores_with": 898,
-          "stores_measured": 958,
-          "pct": 93.7
+          "stores_with": 938,
+          "stores_measured": 1000,
+          "pct": 93.8
         },
         "price": {
           "label": "Price in structured data",
-          "stores_with": 855,
-          "stores_measured": 958,
-          "pct": 89.2
+          "stores_with": 894,
+          "stores_measured": 1000,
+          "pct": 89.4
         },
         "rating": {
           "label": "Star rating in structured data",
-          "stores_with": 256,
-          "stores_measured": 958,
-          "pct": 26.7
+          "stores_with": 262,
+          "stores_measured": 1000,
+          "pct": 26.2
         },
         "return_policy_markup": {
           "label": "Return policy in structured data",
-          "stores_with": 126,
-          "stores_measured": 958,
-          "pct": 13.2
+          "stores_with": 130,
+          "stores_measured": 1000,
+          "pct": 13.0
         },
         "shipping_markup": {
           "label": "Shipping in structured data",
-          "stores_with": 124,
-          "stores_measured": 958,
-          "pct": 12.9
+          "stores_with": 128,
+          "stores_measured": 1000,
+          "pct": 12.8
         },
         "cta_found": {
           "label": "Add to cart button or cart form found",
-          "stores_with": 902,
-          "stores_measured": 958,
-          "pct": 94.2
+          "stores_with": 944,
+          "stores_measured": 1000,
+          "pct": 94.4
         },
         "cta_text": {
           "label": "Add to cart style button text",
-          "stores_with": 676,
-          "stores_measured": 958,
-          "pct": 70.6
+          "stores_with": 711,
+          "stores_measured": 1000,
+          "pct": 71.1
         },
         "returns_near_cta": {
           "label": "Returns mentioned right after the button",
-          "stores_with": 281,
-          "stores_measured": 676,
-          "pct": 41.6
+          "stores_with": 298,
+          "stores_measured": 711,
+          "pct": 41.9
         },
         "shipping_near_cta": {
           "label": "Shipping or delivery mentioned right after the button",
-          "stores_with": 402,
-          "stores_measured": 676,
-          "pct": 59.5
+          "stores_with": 426,
+          "stores_measured": 711,
+          "pct": 59.9
         },
         "free_shipping": {
           "label": "Free shipping mentioned",
-          "stores_with": 520,
-          "stores_measured": 958,
-          "pct": 54.3
+          "stores_with": 544,
+          "stores_measured": 1000,
+          "pct": 54.4
         },
         "secure_checkout": {
           "label": "Secure checkout wording",
-          "stores_with": 141,
-          "stores_measured": 958,
-          "pct": 14.7
+          "stores_with": 146,
+          "stores_measured": 1000,
+          "pct": 14.6
         },
         "guarantee": {
           "label": "Guarantee wording",
-          "stores_with": 247,
-          "stores_measured": 958,
-          "pct": 25.8
+          "stores_with": 252,
+          "stores_measured": 1000,
+          "pct": 25.2
         },
         "payment_logos": {
           "label": "Card or PayPal brand marks on the page",
-          "stores_with": 672,
-          "stores_measured": 958,
-          "pct": 70.1
+          "stores_with": 681,
+          "stores_measured": 1000,
+          "pct": 68.1
         },
         "wallet_buttons": {
           "label": "Wallet payment (Shop Pay, Apple Pay, Google Pay) on the page",
-          "stores_with": 655,
-          "stores_measured": 958,
-          "pct": 68.4
+          "stores_with": 664,
+          "stores_measured": 1000,
+          "pct": 66.4
         },
         "viewport": {
           "label": "Mobile viewport tag",
-          "stores_with": 957,
-          "stores_measured": 958,
+          "stores_with": 999,
+          "stores_measured": 1000,
           "pct": 99.9
         }
       },
@@ -444,11 +444,11 @@
         },
         "scripts": {
           "label": "Scripts in the page",
-          "median_across_stores": 104
+          "median_across_stores": 103
         },
         "bytes": {
           "label": "HTML size (bytes)",
-          "median_across_stores": 733021
+          "median_across_stores": 728892
         }
       }
     },
@@ -563,97 +563,97 @@
       }
     },
     "woocommerce": {
-      "stores": 166,
-      "pages": 804,
+      "stores": 172,
+      "pages": 834,
       "features": {
         "ld_product": {
           "label": "Product structured data",
-          "stores_with": 130,
-          "stores_measured": 166,
-          "pct": 78.3
+          "stores_with": 136,
+          "stores_measured": 172,
+          "pct": 79.1
         },
         "price": {
           "label": "Price in structured data",
-          "stores_with": 116,
-          "stores_measured": 166,
-          "pct": 69.9
+          "stores_with": 121,
+          "stores_measured": 172,
+          "pct": 70.3
         },
         "rating": {
           "label": "Star rating in structured data",
           "stores_with": 11,
-          "stores_measured": 166,
-          "pct": 6.6
+          "stores_measured": 172,
+          "pct": 6.4
         },
         "return_policy_markup": {
           "label": "Return policy in structured data",
           "stores_with": 5,
-          "stores_measured": 166,
-          "pct": 3.0
+          "stores_measured": 172,
+          "pct": 2.9
         },
         "shipping_markup": {
           "label": "Shipping in structured data",
           "stores_with": 4,
-          "stores_measured": 166,
-          "pct": 2.4
+          "stores_measured": 172,
+          "pct": 2.3
         },
         "cta_found": {
           "label": "Add to cart button or cart form found",
-          "stores_with": 152,
-          "stores_measured": 166,
-          "pct": 91.6
+          "stores_with": 157,
+          "stores_measured": 172,
+          "pct": 91.3
         },
         "cta_text": {
           "label": "Add to cart style button text",
-          "stores_with": 124,
-          "stores_measured": 166,
-          "pct": 74.7
+          "stores_with": 128,
+          "stores_measured": 172,
+          "pct": 74.4
         },
         "returns_near_cta": {
           "label": "Returns mentioned right after the button",
-          "stores_with": 14,
-          "stores_measured": 124,
-          "pct": 11.3
+          "stores_with": 16,
+          "stores_measured": 128,
+          "pct": 12.5
         },
         "shipping_near_cta": {
           "label": "Shipping or delivery mentioned right after the button",
-          "stores_with": 24,
-          "stores_measured": 124,
-          "pct": 19.4
+          "stores_with": 25,
+          "stores_measured": 128,
+          "pct": 19.5
         },
         "free_shipping": {
           "label": "Free shipping mentioned",
-          "stores_with": 22,
-          "stores_measured": 166,
-          "pct": 13.3
+          "stores_with": 23,
+          "stores_measured": 172,
+          "pct": 13.4
         },
         "secure_checkout": {
           "label": "Secure checkout wording",
           "stores_with": 8,
-          "stores_measured": 166,
-          "pct": 4.8
+          "stores_measured": 172,
+          "pct": 4.7
         },
         "guarantee": {
           "label": "Guarantee wording",
           "stores_with": 15,
-          "stores_measured": 166,
-          "pct": 9.0
+          "stores_measured": 172,
+          "pct": 8.7
         },
         "payment_logos": {
           "label": "Card or PayPal brand marks on the page",
           "stores_with": 49,
-          "stores_measured": 166,
-          "pct": 29.5
+          "stores_measured": 172,
+          "pct": 28.5
         },
         "wallet_buttons": {
           "label": "Wallet payment (Shop Pay, Apple Pay, Google Pay) on the page",
           "stores_with": 6,
-          "stores_measured": 166,
-          "pct": 3.6
+          "stores_measured": 172,
+          "pct": 3.5
         },
         "viewport": {
           "label": "Mobile viewport tag",
-          "stores_with": 165,
-          "stores_measured": 166,
+          "stores_with": 171,
+          "stores_measured": 172,
           "pct": 99.4
         }
       },
@@ -668,55 +668,55 @@
         },
         "bytes": {
           "label": "HTML size (bytes)",
-          "median_across_stores": 248384
+          "median_across_stores": 241814
         }
       }
     },
     "magento": {
-      "stores": 110,
-      "pages": 504,
+      "stores": 111,
+      "pages": 509,
       "features": {
         "ld_product": {
           "label": "Product structured data",
-          "stores_with": 81,
-          "stores_measured": 110,
-          "pct": 73.6
+          "stores_with": 82,
+          "stores_measured": 111,
+          "pct": 73.9
         },
         "price": {
           "label": "Price in structured data",
-          "stores_with": 76,
-          "stores_measured": 110,
-          "pct": 69.1
+          "stores_with": 77,
+          "stores_measured": 111,
+          "pct": 69.4
         },
         "rating": {
           "label": "Star rating in structured data",
           "stores_with": 17,
-          "stores_measured": 110,
-          "pct": 15.5
+          "stores_measured": 111,
+          "pct": 15.3
         },
         "return_policy_markup": {
           "label": "Return policy in structured data",
           "stores_with": 12,
-          "stores_measured": 110,
-          "pct": 10.9
+          "stores_measured": 111,
+          "pct": 10.8
         },
         "shipping_markup": {
           "label": "Shipping in structured data",
-          "stores_with": 24,
-          "stores_measured": 110,
-          "pct": 21.8
+          "stores_with": 25,
+          "stores_measured": 111,
+          "pct": 22.5
         },
         "cta_found": {
           "label": "Add to cart button or cart form found",
-          "stores_with": 102,
-          "stores_measured": 110,
-          "pct": 92.7
+          "stores_with": 103,
+          "stores_measured": 111,
+          "pct": 92.8
         },
         "cta_text": {
           "label": "Add to cart style button text",
           "stores_with": 45,
-          "stores_measured": 110,
-          "pct": 40.9
+          "stores_measured": 111,
+          "pct": 40.5
         },
         "returns_near_cta": {
           "label": "Returns mentioned right after the button",
@@ -733,44 +733,44 @@
         "free_shipping": {
           "label": "Free shipping mentioned",
           "stores_with": 26,
-          "stores_measured": 110,
-          "pct": 23.6
+          "stores_measured": 111,
+          "pct": 23.4
         },
         "secure_checkout": {
           "label": "Secure checkout wording",
           "stores_with": 16,
-          "stores_measured": 110,
-          "pct": 14.5
+          "stores_measured": 111,
+          "pct": 14.4
         },
         "guarantee": {
           "label": "Guarantee wording",
           "stores_with": 39,
-          "stores_measured": 110,
-          "pct": 35.5
+          "stores_measured": 111,
+          "pct": 35.1
         },
         "payment_logos": {
           "label": "Card or PayPal brand marks on the page",
-          "stores_with": 54,
-          "stores_measured": 110,
-          "pct": 49.1
+          "stores_with": 55,
+          "stores_measured": 111,
+          "pct": 49.5
         },
         "wallet_buttons": {
           "label": "Wallet payment (Shop Pay, Apple Pay, Google Pay) on the page",
-          "stores_with": 29,
-          "stores_measured": 110,
-          "pct": 26.4
+          "stores_with": 30,
+          "stores_measured": 111,
+          "pct": 27.0
         },
         "viewport": {
           "label": "Mobile viewport tag",
-          "stores_with": 110,
-          "stores_measured": 110,
+          "stores_with": 111,
+          "stores_measured": 111,
           "pct": 100.0
         }
       },
       "numeric": {
         "imgs": {
           "label": "Images in the page",
-          "median_across_stores": 48
+          "median_across_stores": 47
         },
         "scripts": {
           "label": "Scripts in the page",
@@ -778,7 +778,7 @@
         },
         "bytes": {
           "label": "HTML size (bytes)",
-          "median_across_stores": 518708
+          "median_across_stores": 524997
         }
       }
     }
