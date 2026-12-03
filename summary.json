@@ -1,17 +1,17 @@
 {
-  "run_at": "2026-12-01T19:36:38+00:00",
-  "domains_processed": 2172,
+  "run_at": "2026-12-03T00:50:34+00:00",
+  "domains_processed": 2040,
   "by_status": {
-    "no_products": 1343,
-    "unreachable": 462,
-    "robots_disallow": 54,
-    "blocked": 139,
-    "ok": 173,
-    "no_pages": 1
+    "no_products": 1251,
+    "ok": 190,
+    "unreachable": 417,
+    "robots_disallow": 39,
+    "blocked": 138,
+    "no_pages": 5
   },
-  "pages_ok": 777,
-  "pages_failed": 22,
-  "total_domains_with_pages": 7284,
-  "total_pages_ok": 31736,
+  "pages_ok": 836,
+  "pages_failed": 35,
+  "total_domains_with_pages": 7475,
+  "total_pages_ok": 32572,
   "seeds_left": 0
 }
