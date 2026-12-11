@@ -1,0 +1,32 @@
+# Solen web pixel: sends anonymous funnel events and experiment exposures to the app.
+# Created on each shop by the app (webPixelCreate) with its write key and endpoint.
+name = "solen-pixel"
+type = "web_pixel_extension"
+
+runtime_context = "strict"
+
+# The pixel only runs once the visitor allows analytics. No marketing, no sale of data.
+[customer_privacy]
+analytics = true
+marketing = false
+preferences = false
+sale_of_data = "disabled"
+
+[settings]
+type = "object"
+
+[settings.fields.writeKey]
+name = "Write key"
+description = "Public key that ties events to this shop. Set by the Solen app."
+type = "single_line_text_field"
+validations = [
+  { name = "min", value = "16" }
+]
+
+[settings.fields.endpoint]
+name = "Endpoint"
+description = "Where events are sent. Set by the Solen app."
+type = "single_line_text_field"
+validations = [
+  { name = "min", value = "8" }
+]

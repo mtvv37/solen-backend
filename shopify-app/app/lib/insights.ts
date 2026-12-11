@@ -1,0 +1,117 @@
+// "What converts": the funnel by segment, and the segments where visitors leak much more than
+// the others. Observations only. A leak is a place worth testing, not a diagnosis.
+
+export interface FunnelRow {
+  device: string | null;
+  source: string | null;
+  visitorType: string | null;
+  visitors: number;
+  productViewers: number;
+  carts: number;
+  checkouts: number;
+  buyers: number;
+  revenueCents: number;
+}
+
+export interface FunnelStats {
+  visitors: number;
+  productViewers: number;
+  carts: number;
+  checkouts: number;
+  buyers: number;
+  revenueCents: number;
+  rates: { product: number; cart: number; checkout: number; order: number; overall: number };
+}
+
+export type Step = "visit_to_product" | "product_to_cart" | "cart_to_checkout" | "checkout_to_order";
+export type Dimension = "device" | "source" | "visitorType";
+
+export interface Leak {
+  dimension: Dimension;
+  value: string;
+  step: Step;
+  rate: number;
+  otherRate: number;
+  base: number;
+  /** Visitors who would have moved to the next step at the other segments' rate. */
+  lost: number;
+  z: number;
+}
+
+const ratio = (a: number, b: number) => (b > 0 ? a / b : 0);
+
+export function summarize(rows: FunnelRow[]): FunnelStats {
+  const t = rows.reduce(
+    (acc, r) => ({
+      visitors: acc.visitors + r.visitors,
+      productViewers: acc.productViewers + r.productViewers,
+      carts: acc.carts + r.carts,
+      checkouts: acc.checkouts + r.checkouts,
+      buyers: acc.buyers + r.buyers,
+      revenueCents: acc.revenueCents + r.revenueCents,
+    }),
+    { visitors: 0, productViewers: 0, carts: 0, checkouts: 0, buyers: 0, revenueCents: 0 },
+  );
+  return {
+    ...t,
+    rates: {
+      product: ratio(t.productViewers, t.visitors),
+      cart: ratio(t.carts, t.productViewers),
+      checkout: ratio(t.checkouts, t.carts),
+      order: ratio(t.buyers, t.checkouts),
+      overall: ratio(t.buyers, t.visitors),
+    },
+  };
+}
+
+export function breakdown(rows: FunnelRow[], dimension: Dimension): Array<{ value: string; stats: FunnelStats }> {
+  const groups = new Map<string, FunnelRow[]>();
+  for (const r of rows) {
+    const key = r[dimension] ?? "unknown";
+    groups.set(key, [...(groups.get(key) ?? []), r]);
+  }
+  return [...groups.entries()].map(([value, list]) => ({ value, stats: summarize(list) })).sort((a, b) => b.stats.visitors - a.stats.visitors);
+}
+
+const STEPS: Array<{ step: Step; num: keyof FunnelStats; den: keyof FunnelStats }> = [
+  { step: "visit_to_product", num: "productViewers", den: "visitors" },
+  { step: "product_to_cart", num: "carts", den: "productViewers" },
+  { step: "cart_to_checkout", num: "checkouts", den: "carts" },
+  { step: "checkout_to_order", num: "buyers", den: "checkouts" },
+];
+
+/** Two-proportion z statistic (pooled). Negative when the first proportion is lower. */
+export function twoProportionZ(x1: number, n1: number, x2: number, n2: number): number {
+  if (n1 === 0 || n2 === 0) return 0;
+  const p = (x1 + x2) / (n1 + n2);
+  const se = Math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2));
+  return se > 0 ? (x1 / n1 - x2 / n2) / se : 0;
+}
+
+export function findLeaks(rows: FunnelRow[], opts: { minBase?: number; minGap?: number; z?: number } = {}): Leak[] {
+  const minBase = opts.minBase ?? 100;
+  const minGap = opts.minGap ?? 0.2;
+  const zLimit = opts.z ?? -2.58;
+  const leaks: Leak[] = [];
+  for (const dimension of ["device", "source", "visitorType"] as Dimension[]) {
+    const groups = breakdown(rows, dimension).filter((g) => g.value !== "unknown");
+    if (groups.length < 2) continue;
+    for (const g of groups) {
+      const others = summarize(rows.filter((r) => (r[dimension] ?? "unknown") !== g.value && (r[dimension] ?? "unknown") !== "unknown"));
+      for (const { step, num, den } of STEPS) {
+        const x1 = g.stats[num] as number;
+        const n1 = g.stats[den] as number;
+        const x2 = others[num] as number;
+        const n2 = others[den] as number;
+        if (n1 < minBase || n2 < minBase) continue;
+        const rate = x1 / n1;
+        const otherRate = x2 / n2;
+        if (otherRate <= 0 || rate / otherRate - 1 > -minGap) continue;
+        const z = twoProportionZ(x1, n1, x2, n2);
+        if (z > zLimit) continue;
+        leaks.push({ dimension, value: g.value, step, rate, otherRate, base: n1, lost: Math.round((otherRate - rate) * n1), z });
+      }
+    }
+  }
+  return leaks.sort((a, b) => b.lost - a.lost);
+}

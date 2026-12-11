@@ -1,0 +1,235 @@
+// Solen for Shopify. PostgreSQL (Supabase works). Local dev: docker compose up -d, then npm run setup.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Shopify sessions (offline and online tokens), managed by @shopify/shopify-app-session-storage-prisma.
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+
+  @@index([shop])
+}
+
+// One row per installed shop: settings, guardrails and the autonomy level the merchant chose.
+model Shop {
+  id                 String    @id // myshop.myshopify.com
+  writeKey           String    @unique // public key carried by the web pixel
+  installedAt        DateTime  @default(now())
+  uninstalledAt      DateTime?
+  appInstallationId  String?
+  pixelId            String?
+  /// validation | auto_test | autopilot
+  autonomy           String    @default("validation")
+  /// Kill switch: when true the storefront runtime does nothing.
+  paused             Boolean   @default(false)
+  confidence         Float     @default(0.95)
+  minVisitors        Int       @default(400)
+  minConversions     Int       @default(20)
+  minDays            Int       @default(7)
+  maxDays            Int       @default(28)
+  holdbackPercent    Int       @default(5)
+  protectedSelectors String[]  @default([])
+  retentionDays      Int       @default(90)
+  configRev          Int       @default(0)
+  publishedAt        DateTime?
+  publishError       String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  experiments Experiment[]
+  rollouts    Rollout[]
+  audit       AuditLog[]
+}
+
+// A controlled test. Also the learning record: observation -> hypothesis -> change -> result.
+model Experiment {
+  id          String    @id @default(cuid())
+  shopId      String
+  shop        Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  name        String
+  hypothesis  String
+  observation String?
+  /// product | collection | index | cart | search | page | any
+  pageType    String
+  pathFilter  String?
+  segment     Json      @default("{}")
+  traffic     Int       @default(100)
+  /// order | add_to_cart | checkout
+  metric      String    @default("order")
+  /// draft | queued | running | paused | completed | stopped
+  status      String    @default("draft")
+  /// standard | sensitive (prices, promotions, claims, checkout, legal, branding, purchase path)
+  risk        String    @default("standard")
+  riskReasons String[]  @default([])
+  /// merchant | insight
+  source      String    @default("merchant")
+  salt        String
+  restarts    Int       @default(0)
+  startedAt   DateTime?
+  endedAt     DateTime?
+  /// winner | no_difference | harmful | srm | stopped
+  outcome     String?
+  winner      String?
+  result      Json?
+  approvedBy  String?
+  approvedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  variants Variant[]
+
+  @@index([shopId, status])
+}
+
+model Variant {
+  id           String     @id @default(cuid())
+  experimentId String
+  experiment   Experiment @relation(fields: [experimentId], references: [id], onDelete: Cascade)
+  /// control | b | c
+  key          String
+  name         String
+  weight       Int        @default(50)
+  ops          Json       @default("[]")
+
+  @@unique([experimentId, key])
+}
+
+// A winning change applied to every visitor, with a small holdback that keeps measuring it.
+model Rollout {
+  id           String    @id @default(cuid())
+  shopId       String
+  shop         Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  experimentId String?
+  variantKey   String
+  name         String
+  pageType     String
+  pathFilter   String?
+  segment      Json      @default("{}")
+  ops          Json
+  holdback     Int       @default(5)
+  /// pending | active | reverted | finalized
+  status       String    @default("pending")
+  risk         String    @default("standard")
+  salt         String
+  startedAt    DateTime?
+  endedAt      DateTime?
+  /// reverted_harmful | reverted_manual | finalized
+  outcome      String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([shopId, status])
+}
+
+// One row per visitor per experiment or rollout: first exposure, segment, what they did next.
+model Allocation {
+  scopeId     String
+  visitorId   String
+  shopId      String
+  /// x = experiment, r = rollout
+  kind        String
+  arm         String
+  firstSeenAt DateTime
+  device      String?
+  visitorType String?
+  source      String?
+  country     String?
+  addToCartAt DateTime?
+  checkoutAt  DateTime?
+  convertedAt DateTime?
+  orders      Int       @default(0)
+  /// Cents in the order currency. Indicative only on multi-currency stores.
+  revenueCents Int      @default(0)
+
+  @@id([scopeId, visitorId])
+  @@index([shopId, visitorId])
+  @@index([scopeId, arm])
+}
+
+// Daily funnel per visitor, for "what converts" by segment. Purged after retentionDays.
+model VisitorDay {
+  shopId          String
+  day             DateTime @db.Date
+  visitorId       String
+  device          String?
+  source          String?
+  visitorType     String?
+  pageViews       Int      @default(0)
+  viewedProduct   Boolean  @default(false)
+  addedToCart     Boolean  @default(false)
+  startedCheckout Boolean  @default(false)
+  purchased       Boolean  @default(false)
+  revenueCents    Int      @default(0)
+
+  @@id([shopId, day, visitorId])
+  @@index([shopId, day])
+}
+
+model ProductDay {
+  shopId     String
+  day        DateTime @db.Date
+  productId  String
+  title      String?
+  views      Int      @default(0)
+  addToCarts Int      @default(0)
+  purchases  Int      @default(0)
+
+  @@id([shopId, day, productId])
+  @@index([shopId, day])
+}
+
+// Links Shopify's client id to the Solen visitor id, so checkouts on another domain still attribute.
+model VisitorAlias {
+  shopId    String
+  clientId  String
+  visitorId String
+  updatedAt DateTime @updatedAt
+
+  @@id([shopId, clientId])
+}
+
+// Order ids already counted, so a replayed checkout_completed never counts twice.
+model OrderSeen {
+  shopId  String
+  orderId String
+  seenAt  DateTime @default(now())
+
+  @@id([shopId, orderId])
+}
+
+// Who did what, when: every launch, stop, rollout and setting change, by the merchant or by Solen.
+model AuditLog {
+  id       String   @id @default(cuid())
+  shopId   String
+  shop     Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  at       DateTime @default(now())
+  /// merchant | solen
+  actor    String
+  action   String
+  targetId String?
+  detail   Json?
+
+  @@index([shopId, at])
+}

@@ -23,4 +23,5 @@ Solen — *The Self-Optimizing E-commerce Layer*. B2B SaaS prototype that turns 
   - `GET /heatmap?url=&device=` — click / scroll-milestone heatmap per device profile.
   - `GET /analyze` — LLM analysis of recent events into recommendations.
 - Env vars: see `.env.example`.
+- `shopify-app/` — the Solen Shopify app (separate Node project, Shopify's React Router template): web pixel, theme app embed runtime, guarded experiments and rollouts, admin in FR/EN. See `shopify-app/README.md`, `docs/SHOPIFY_APP.md` (governance, hypotheses) and `docs/SHOPIFY_LAUNCH.md` (launch path). Checks: `cd shopify-app && npm run lint && npm run typecheck && npm test` (DB suites need `TEST_DATABASE_URL` ending in `_test`). The theme block is generated: edit `shopify-app/runtime/`, then `npm run build:runtime`.
 - `verzo-sales-agent/` — separate project (VERZO Studio sales agent) with its own `CLAUDE.md`; unrelated to Solen.

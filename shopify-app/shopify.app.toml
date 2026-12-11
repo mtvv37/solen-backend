@@ -1,0 +1,40 @@
+# Solen for Shopify. Run `npm run config:link` to fill client_id, name and URLs from your app
+# in the Dev Dashboard; `shopify app dev` keeps application_url and the proxy URL in sync locally.
+client_id = ""
+name = "Solen"
+application_url = "https://example.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+include_config_on_deploy = true
+
+[access_scopes]
+# write_pixels + read_customer_events: create the Solen web pixel (webPixelCreate).
+# Nothing else: no products, orders or customers access is needed.
+scopes = "write_pixels,read_customer_events"
+
+[auth]
+redirect_urls = ["https://example.com/auth/callback"]
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  topics = ["app/uninstalled"]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = ["app/scopes_update"]
+  uri = "/webhooks/app/scopes_update"
+
+  # Mandatory privacy webhooks for App Store apps.
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+  uri = "/webhooks/compliance"
+
+# Storefront preview: {shop}/apps/solen/preview -> {application_url}/proxy/preview
+[app_proxy]
+url = "https://example.com/proxy"
+subpath = "solen"
+prefix = "apps"

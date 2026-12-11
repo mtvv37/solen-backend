@@ -1,0 +1,2 @@
+# Liquid checks for the theme app extension (npm run lint:liquid).
+extends: theme-check:theme-app-extension
