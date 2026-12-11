@@ -5,6 +5,8 @@ import type { SegmentRule } from "../shared/segments";
 import { recipe } from "./recipes";
 
 export interface OpDraft {
+  /** Stable React key: removing a change in the middle must not shift the others' fields. */
+  key: string;
   t: OpType;
   s: string;
   v: string;
@@ -35,7 +37,9 @@ export interface ExperimentDraft {
   variants: VariantDraft[];
 }
 
-export const emptyOp = (): OpDraft => ({ t: "text", s: "", v: "", p: "after", k: "note", css: "", to: "" });
+const newKey = () => Math.random().toString(36).slice(2, 10);
+
+export const emptyOp = (): OpDraft => ({ key: newKey(), t: "text", s: "", v: "", p: "after", k: "note", css: "", to: "" });
 
 export function parseCss(text: string): Record<string, string> {
   const out: Record<string, string> = {};

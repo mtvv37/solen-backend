@@ -218,6 +218,16 @@ describe.skipIf(!hasDb)("with PostgreSQL", () => {
       { key: "control", visitors: 0, conversions: 0, orders: 0, revenueCents: 0 },
       { key: "b", visitors: 1, conversions: 1, orders: 1, revenueCents: 4900 },
     ]);
+    // A product view that lands before the page view must not leave the segment empty.
+    await ingest(SHOP, [
+      ev({ n: "pr", v: "visitor0004", pid: "p2" }, 30),
+      ev({ n: "pv", v: "visitor0004", pt: "product", d: "desktop", s: "search", nv: 0 }, 31),
+      ev({ n: "pv", v: "visitor0004", pt: "product", d: "mobile", s: "direct", nv: 1 }, 32),
+    ], t0 + 40);
+    const late = await db.visitorDay.findFirstOrThrow({ where: { visitorId: "visitor0004" } });
+    expect(late).toMatchObject({ device: "desktop", source: "search", visitorType: "returning", pageViews: 2, viewedProduct: true });
+    await db.visitorDay.deleteMany({ where: { visitorId: "visitor0004" } });
+    await db.productDay.deleteMany({ where: { productId: "p2" } });
     const rows = await funnelRows(SHOP, 7);
     expect(rows).toEqual([{ device: "mobile", source: "paid", visitorType: "new", visitors: 1, productViewers: 1, carts: 1, checkouts: 0, buyers: 1, revenueCents: 4900 }]);
     const products = await topProducts(SHOP, 7);

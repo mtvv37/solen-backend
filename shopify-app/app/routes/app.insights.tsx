@@ -92,16 +92,17 @@ export default function Insights() {
 
   return (
     <s-page heading={t("insights.title")} inlineSize="large">
-      <s-stack direction="inline" gap="small-200" slot="secondary-actions">
-        {PERIODS.map((p) => (
-          <s-button key={p} href={`/app/insights?days=${p}`} variant={p === data.days ? "primary" : "secondary"}>
-            {t("common.days", { n: p })}
-          </s-button>
-        ))}
-      </s-stack>
-      <s-paragraph>
+      <s-stack direction="inline" gap="base" alignItems="center" justifyContent="space-between">
         <s-text color="subdued">{t("insights.note")}</s-text>
-      </s-paragraph>
+        <s-stack direction="inline" gap="small-200" alignItems="center">
+          <s-text>{t("insights.period")}</s-text>
+          {PERIODS.map((p) => (
+            <s-button key={p} href={`/app/insights?days=${p}`} variant={p === data.days ? "primary" : "secondary"}>
+              {t("common.days", { n: p })}
+            </s-button>
+          ))}
+        </s-stack>
+      </s-stack>
 
       <s-section heading={t("insights.funnel")}>
         <s-grid gridTemplateColumns="repeat(auto-fit, minmax(150px, 1fr))" gap="base">

@@ -90,7 +90,7 @@ function VariantEditor({ variant, index, errors, onChange }: { variant: VariantD
         {listError ? <s-banner tone="critical">{t(`form.error.${listError}` as MessageKey)}</s-banner> : null}
         {variant.ops.map((op, oi) => (
           <OpEditor
-            key={oi}
+            key={op.key}
             op={op}
             index={oi}
             error={opError(oi)}

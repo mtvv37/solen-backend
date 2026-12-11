@@ -152,11 +152,15 @@ export async function ingest(shopId: string, events: CollectEvent[], nowMs = Dat
 
     switch (ev.n) {
       case "pv":
-        await db.visitorDay.upsert({
-          where: dayKey,
-          create: { shopId, day, visitorId: vid, device: ev.d, source: ev.s, visitorType: ev.nv ? "new" : "returning", pageViews: 1 },
-          update: { pageViews: { increment: 1 } },
-        });
+        // Atomic, and fills the segment even if a product view created the row first.
+        await db.$executeRaw`
+          INSERT INTO "VisitorDay" ("shopId", "day", "visitorId", "device", "source", "visitorType", "pageViews")
+          VALUES (${shopId}, ${day}::date, ${vid}, ${ev.d}, ${ev.s}, ${ev.nv ? "new" : "returning"}, 1)
+          ON CONFLICT ("shopId", "day", "visitorId") DO UPDATE SET
+            "pageViews" = "VisitorDay"."pageViews" + 1,
+            "device" = COALESCE("VisitorDay"."device", EXCLUDED."device"),
+            "source" = COALESCE("VisitorDay"."source", EXCLUDED."source"),
+            "visitorType" = COALESCE("VisitorDay"."visitorType", EXCLUDED."visitorType")`;
         break;
       case "pr":
         await db.visitorDay.upsert({ where: dayKey, create: { shopId, day, visitorId: vid, viewedProduct: true }, update: { viewedProduct: true } });
