@@ -1,12 +1,14 @@
 # Lancer Solen sur Shopify : le guide, étape par étape
 
-> Recherches du 11/12/2026. shopify.dev était bloqué depuis l'environnement de travail : les points marqués
-> **(à vérifier)** viennent de résumés de recherche ou de sources secondaires. Relis la page Shopify citée
-> avant de t'y fier. Le reste vient du modèle officiel de Shopify (GitHub) et du code.
+> Recherches du 11/12/2026, déploiement ajouté le 12/12/2026. shopify.dev et render.com étaient bloqués
+> depuis l'environnement de travail : les points marqués **(à vérifier)** viennent de résumés de recherche
+> ou de sources secondaires. Relis la page citée avant de t'y fier. Le reste vient du modèle officiel de
+> Shopify (GitHub) et du code.
 
 ## Le chemin recommandé
 
-1. **Boutique de développement** : installer, tester tout le parcours. Gratuit, sans revue.
+1. **Boutique de développement** : mettre l'app en ligne, l'installer, tester tout le parcours. Sans revue
+   Shopify ; seul l'hébergement est payant.
 2. **Pilotes** : 3 boutiques volontaires, en distribution personnalisée (sans App Store).
 3. **App Store** : une fois que les pilotes ont fait tourner de vrais tests sans incident.
 4. **Built for Shopify** : plus tard, il faut des installations payantes et des avis.
@@ -20,27 +22,67 @@ construite.
 |---|---|---|
 | Compte Shopify Partner | partners.shopify.com | Gratuit. La vérification d'identité est exigée pour soumettre une app (règles de novembre 2026). |
 | Boutique de développement | Dev Dashboard ou Partner Dashboard | Ajoute des produits de test. Un thème Online Store 2.0 (Dawn, Horizon). |
-| Shopify CLI | `npm i -g @shopify/cli` | Crée l'app, lance le tunnel, déploie. |
-| Base PostgreSQL | Supabase, région UE | Le projet utilise déjà Supabase. Une base dédiée à l'app. |
-| Hébergement Node | Fly.io, Render ou Google Cloud Run, région UE | Le `Dockerfile` est prêt. Vercel n'est pas recommandé ici (serveur long + base). |
-| Planificateur | Cron de l'hébergeur ou GitHub Actions | Appelle `POST /jobs/evaluate` toutes les heures. |
+| Shopify CLI | `npm i -g @shopify/cli` | Crée l'app, déploie la configuration et les extensions. |
+| Node 22.12 ou plus | Ton ordinateur | Pour `npm run app:configure` et `npm run deploy`. |
+| Compte Render | render.com, relié à GitHub | Héberge le serveur et sa base, en UE (Frankfurt). Décrit par `render.yaml`. |
 | Pages publiques | withsolen.com | Politique de confidentialité, page support, e-mail de support. Exigées par l'App Store. |
 
-## Étape 1 : faire tourner l'app sur une boutique de développement
+Rien à planifier à côté : le serveur lance lui-même l'évaluation toutes les heures (garde-fous, autonomie,
+purge des vieilles données).
+
+## Étape 1 : mettre l'app en ligne et l'essayer sur une boutique de développement
+
+Le Dev Dashboard est l'endroit actuel où vivent les apps. Une app a des versions (configuration +
+extensions) : chaque `npm run deploy` en crée une.
+
+### 1.1 Créer l'app Shopify
+
+Dans le Dev Dashboard, crée l'app « Solen » (ou `npm run config:link`, « Create a new app »). Garde sous la
+main son **Client ID** et son **Client secret** (paramètres de l'app ; `npm run env -- show` les affiche
+aussi). **(à vérifier : libellés exacts du Dev Dashboard)**
+
+### 1.2 Créer le serveur et la base sur Render
+
+Render > New > Blueprint, choisis le dépôt `mtvv37/solen-backend` et la branche qui contient l'app. Render
+lit `render.yaml`, demande deux valeurs, puis crée tout :
+
+- `SHOPIFY_API_KEY` : le Client ID ; `SHOPIFY_API_SECRET` : le Client secret.
+- Le service web `solen-shopify` : l'image Docker de `shopify-app/`, offre « starter ».
+- La base `solen-shopify-db` : PostgreSQL 16, offre « basic-256mb », fermée à internet.
+- `CRON_SECRET` est généré par Render. L'URL publique (`https://<service>.onrender.com`) est lue par l'app
+  elle-même (`RENDER_EXTERNAL_URL`) : pas de `SHOPIFY_APP_URL` à remplir.
+
+Les deux offres sont payantes exprès : en offre gratuite, le service s'endort sans trafic et perd les
+événements du pixel et les webhooks. Render affiche le prix avant de valider. **(à vérifier : noms d'offres
+acceptés par Render ; si le Blueprint en refuse un, mets l'offre payante la plus proche dans `render.yaml`)**
+
+Au démarrage, l'app crée ou met à jour ses tables (`prisma migrate deploy`). Contrôle :
+`https://<service>.onrender.com/health` répond `{"ok":true,"service":"solen-shopify"}`. Dans les journaux
+du service : `[solen] scheduler: evaluation every 60 min`.
+
+### 1.3 Pointer l'app Shopify vers Render
+
+Depuis ton ordinateur :
 
 ```bash
 cd shopify-app
-cp .env.example .env               # DATABASE_URL, CRON_SECRET
-docker compose up -d               # ou une base Supabase
-npm install && npm run setup
-npm run config:link                # « Create a new app » : crée l'app dans le Dev Dashboard
-npm run dev                        # tunnel + installation sur la boutique de dev
+npm install
+npm run app:configure -- --url https://<service>.onrender.com --client-id <Client ID>
+npm run deploy
 ```
 
-Le Dev Dashboard est l'endroit actuel où vivent les apps ; Shopify recommande la CLI pour les apps riches
-comme celle-ci. Une app a des versions (configuration + extensions) : chaque `deploy` en crée une.
+- `app:configure` remplit `client_id` et les trois URL de `shopify.app.toml` (application, retour
+  d'authentification, proxy de l'aperçu). Il refuse d'écrire si le fichier a perdu ses webhooks, ses scopes
+  ou son proxy (cas où la CLI l'aurait réécrit : `git checkout -- shopify.app.toml`, puis relancer).
+- `npm run deploy` publie la configuration et les deux extensions (pixel, intégration au thème) dans une
+  nouvelle version de l'app.
+- Commite ensuite `shopify.app.toml`. Le Client ID n'est pas un secret ; le Client secret ne va jamais dans
+  le dépôt, seulement dans Render.
 
-À vérifier dans la boutique de développement (c'est ce qui n'a pas pu être testé ici) :
+### 1.4 Installer et vérifier
+
+Installe l'app sur ta boutique de développement depuis le Dev Dashboard **(à vérifier : bouton exact)**.
+À vérifier dans la boutique (c'est ce qui n'a pas pu être testé ici) :
 
 - [ ] L'installation passe, la page d'accueil s'ouvre dans l'admin.
 - [ ] « Collecte des données : Connecté » (le pixel apparaît dans Paramètres > Événements clients).
@@ -53,24 +95,28 @@ comme celle-ci. Une app a des versions (configuration + extensions) : chaque `de
 - [ ] Interrupteur d'arrêt : les changements disparaissent de la boutique.
 - [ ] Désinstaller puis réinstaller : tout se remet en place.
 
-## Étape 2 : mettre en production
+## Étape 2 : la production au quotidien
 
-1. Créer la base (Supabase UE) et l'hébergement (Fly.io ou Render, UE).
-2. Variables d'environnement :
-   - `SHOPIFY_API_KEY`, `SHOPIFY_API_SECRET` (Dev Dashboard) ;
-   - `SHOPIFY_APP_URL` (URL publique) ;
-   - `SCOPES=write_pixels,read_customer_events` ;
-   - `DATABASE_URL` ;
-   - `CRON_SECRET` (24 caractères ou plus) ;
-   - `NODE_ENV=production`.
-3. Dans `shopify.app.toml`, remplacer `https://example.com` par l'URL de production à trois endroits :
-   - `application_url` ;
-   - `[auth] redirect_urls` ;
-   - `[app_proxy] url`, en gardant `/proxy` à la fin.
-4. `npm run deploy` : compile le runtime, publie la configuration et les deux extensions dans une nouvelle
-   version.
-5. Planifier l'évaluation toutes les heures :
-   `curl -X POST $SHOPIFY_APP_URL/jobs/evaluate -H "Authorization: Bearer $CRON_SECRET"`.
+- **Mettre à jour le serveur** : un push sur la branche reliée suffit, Render reconstruit et redéploie
+  (seulement quand `shopify-app/` change). Les migrations de base passent au démarrage.
+- **Mettre à jour le pixel, l'intégration au thème ou `shopify.app.toml`** : `npm run deploy` (nouvelle
+  version de l'app).
+- **Évaluation** : toutes les heures, dans le serveur (`SOLEN_EVALUATE_EVERY_MINUTES`, `0` l'arrête).
+  À la demande : `curl -X POST https://<service>.onrender.com/jobs/evaluate -H "Authorization: Bearer $CRON_SECRET"`.
+  Plusieurs évaluations en même temps (deux instances, un marchand qui ouvre l'app) ne décident jamais deux
+  fois : chaque changement d'état est conditionnel, et le lancement d'un test comme la publication de la
+  configuration passent un verrou par boutique.
+- **Domaine à toi** (par exemple app.withsolen.com) : ajoute-le dans Render, mets `SHOPIFY_APP_URL` à cette
+  adresse, relance `npm run app:configure -- --url https://app.withsolen.com`, puis `npm run deploy`.
+- **Développer en local** : jamais avec l'app de production. `npm run dev` fait pointer l'app liée vers un
+  tunnel temporaire (`automatically_update_urls_on_dev`). Crée une deuxième app, « Solen Dev », dans un
+  second fichier (`npm run config:link`, fichier « dev »), garde-y les mêmes scopes, webhooks et proxy que
+  `shopify.app.toml`, puis `docker compose up -d`, `npm run setup` et `npm run dev -- --config dev`.
+  **(à vérifier : invite exacte de `config:link`)**
+- **Ailleurs que sur Render** (Fly.io, Google Cloud Run, tout hébergeur Docker) : la même image et les
+  mêmes variables, plus `SHOPIFY_APP_URL`. Supabase convient pour la base : chaîne « Session pooler »
+  (port 5432, IPv4). La connexion directe `db.<projet>.supabase.co` est en IPv6 seulement sur l'offre
+  gratuite.
 
 ## Étape 3 : les pilotes (sans App Store)
 
@@ -164,7 +210,7 @@ Source : shopify.dev, page « Built for Shopify requirements », et des résumé
 ## Avant de soumettre : la liste
 
 - [ ] Compte Partner vérifié (identité).
-- [ ] Production en ligne, base sauvegardée, évaluation planifiée, `/health` surveillé.
+- [ ] Production en ligne, base sauvegardée, évaluation horaire visible dans les journaux, `/health` surveillé.
 - [ ] Parcours complet validé sur la boutique de dev (liste de l'étape 1).
 - [ ] Lighthouse avant/après l'activation de l'intégration, sur la boutique de dev.
 - [ ] Politique de confidentialité publiée, qui décrit :
@@ -198,3 +244,9 @@ Source : shopify.dev, page « Built for Shopify requirements », et des résumé
 - Statut des extensions (App Bridge) : https://shopify.dev/docs/api/app-home/apis/app
 - API de consentement : https://shopify.dev/docs/api/customer-privacy
 - Webhooks RGPD : https://shopify.dev/docs/apps/build/privacy-law-compliance
+- Render (Blueprint, monorepo) : https://docs.render.com/blueprint-spec, https://render.com/docs/monorepo-support
+  (pages non lues directement, bloquées depuis l'environnement de travail : d'où les « à vérifier »)
+- Supabase et Prisma (Session pooler, IPv4/IPv6) :
+  - https://supabase.com/docs/guides/database/connecting/connecting-to-postgres
+  - https://supabase.com/docs/guides/database/prisma
+  - https://www.prisma.io/docs/orm/overview/databases/supabase

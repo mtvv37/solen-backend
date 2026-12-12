@@ -1,10 +1,10 @@
-// POST /jobs/evaluate with "Authorization: Bearer $CRON_SECRET": evaluates every shop with
-// running tests or active rollouts, applies guardrails and autonomy, purges old data.
-// Schedule it hourly (any cron: GitHub Actions, Fly, Render, Cloud Scheduler).
+// POST /jobs/evaluate with "Authorization: Bearer $CRON_SECRET": runs the evaluation now
+// (guardrails, autonomy, data purge). The server already runs it every hour on its own
+// (SOLEN_EVALUATE_EVERY_MINUTES): this endpoint is for an external cron or a manual run.
 import { timingSafeEqual } from "node:crypto";
 import type { ActionFunctionArgs } from "react-router";
 import { unauthenticated } from "../shopify.server";
-import { evaluateShop, purgeOldData, shopsToEvaluate, type EvaluationReport } from "../services/evaluate.server";
+import { runEvaluationJob } from "../services/jobs.server";
 
 function authorized(request: Request): boolean {
   const secret = process.env.CRON_SECRET || "";
@@ -18,15 +18,5 @@ export const loader = () => new Response("Method Not Allowed", { status: 405 });
 
 export const action = async ({ request }: ActionFunctionArgs) => {
   if (!authorized(request)) return new Response("Unauthorized", { status: 401 });
-  const reports: Array<EvaluationReport | { shopId: string; error: string }> = [];
-  for (const shopId of await shopsToEvaluate()) {
-    try {
-      const { admin } = await unauthenticated.admin(shopId);
-      reports.push(await evaluateShop(shopId, { admin }));
-    } catch (err) {
-      reports.push({ shopId, error: err instanceof Error ? err.message : String(err) });
-    }
-  }
-  const purged = await purgeOldData();
-  return Response.json({ evaluated: reports.length, reports, purged });
+  return Response.json(await runEvaluationJob((shopId) => unauthenticated.admin(shopId)));
 };

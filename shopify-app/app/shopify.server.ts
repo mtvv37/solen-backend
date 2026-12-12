@@ -4,12 +4,16 @@ import { PrismaSessionStorage } from "@shopify/shopify-app-session-storage-prism
 import prisma from "./db.server";
 import { setUpShop } from "./services/install.server";
 
+// Public URL of the app. On Render, RENDER_EXTERNAL_URL is the service's own URL, so
+// SHOPIFY_APP_URL only needs setting elsewhere, or for a custom domain.
+export const appUrl = process.env.SHOPIFY_APP_URL || process.env.RENDER_EXTERNAL_URL || "";
+
 const shopify = shopifyApp({
   apiKey: process.env.SHOPIFY_API_KEY,
   apiSecretKey: process.env.SHOPIFY_API_SECRET || "",
   apiVersion: ApiVersion.October26,
   scopes: process.env.SCOPES?.split(","),
-  appUrl: process.env.SHOPIFY_APP_URL || "",
+  appUrl,
   authPathPrefix: "/auth",
   sessionStorage: new PrismaSessionStorage(prisma),
   distribution: AppDistribution.AppStore,
@@ -21,7 +25,7 @@ const shopify = shopifyApp({
     // publish the runtime config. Idempotent, and never blocks the merchant's login.
     afterAuth: async ({ session, admin }) => {
       try {
-        const res = await setUpShop(session.shop, admin, process.env.SHOPIFY_APP_URL || "");
+        const res = await setUpShop(session.shop, admin, appUrl);
         if (res.errors.length) console.warn(`[solen] setup ${session.shop}: ${res.errors.join(" | ")}`);
       } catch (err) {
         console.error(`[solen] setup failed for ${session.shop}`, err);

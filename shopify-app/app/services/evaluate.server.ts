@@ -1,5 +1,7 @@
-// The loop that closes Observe -> Test -> Learn. Runs on a schedule (POST /jobs/evaluate) and
-// when the merchant opens the app. What it may do on its own depends on the autonomy level:
+// The loop that closes Observe -> Test -> Learn. Runs every hour inside the server (scheduler.server.ts),
+// on POST /jobs/evaluate, and when the merchant opens the app. Runs may overlap: every status change
+// is compare-and-set, so each decision is applied once. What it may do on its own depends on the
+// autonomy level:
 //
 //   validation  stops harmful variants, pauses broken splits. Everything else waits for a click.
 //   auto_test   + starts queued standard tests when their page is free.
@@ -62,16 +64,18 @@ export async function evaluateShop(shopId: string, opts: { admin?: AdminLike | n
     if (!res) continue;
     const { decision } = res;
     if (decision.kind === "collecting") continue;
+    // Compare-and-set on "running": when another evaluation or the merchant acted first, skip.
     if (decision.kind === "srm") {
-      await db.experiment.update({ where: { id: exp.id }, data: { status: "paused", outcome: "srm", result: json(decision) } });
+      const paused = await db.experiment.updateMany({ where: { id: exp.id, status: "running" }, data: { status: "paused", outcome: "srm", result: json(decision) } });
+      if (paused.count === 0) continue;
       await audit(shopId, "solen", "experiment.paused_srm", exp.id, { pValue: decision.pValue });
       actions.push(`paused_srm:${exp.id}`);
       changed = true;
       continue;
     }
     const outcome = decision.kind === "winner" ? "winner" : decision.kind === "harmful" ? "harmful" : "no_difference";
-    await db.experiment.update({
-      where: { id: exp.id },
+    const ended = await db.experiment.updateMany({
+      where: { id: exp.id, status: "running" },
       data: {
         status: decision.kind === "harmful" ? "stopped" : "completed",
         endedAt: now,
@@ -80,6 +84,7 @@ export async function evaluateShop(shopId: string, opts: { admin?: AdminLike | n
         result: json({ ...decision, days: res.days }),
       },
     });
+    if (ended.count === 0) continue;
     await audit(shopId, "solen", decision.kind === "harmful" ? "experiment.stopped_harmful" : `experiment.completed_${outcome}`, exp.id, {
       arms: decision.kind === "harmful" ? decision.arms : undefined,
       winner: decision.kind === "winner" ? decision.arm : undefined,
@@ -100,7 +105,12 @@ export async function evaluateShop(shopId: string, opts: { admin?: AdminLike | n
       : "order";
     const [on, holdback] = await armCounts(ro.id, metric, ["on", "holdback"]);
     if (rolloutHurts(on, holdback).hurts) {
-      await transitionRollout(shopId, ro.id, "revert", { actor: "solen", now, outcome: "reverted_harmful" });
+      try {
+        await transitionRollout(shopId, ro.id, "revert", { actor: "solen", now, outcome: "reverted_harmful" });
+      } catch (err) {
+        if (err instanceof LifecycleError) continue; // reverted or finalized meanwhile
+        throw err;
+      }
       actions.push(`rollout_reverted:${ro.id}`);
       changed = true;
     }

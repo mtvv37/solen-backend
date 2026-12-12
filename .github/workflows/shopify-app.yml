@@ -5,9 +5,9 @@ name: shopify-app
 
 on:
   push:
-    paths: ["shopify-app/**", ".github/workflows/shopify-app.yml"]
+    paths: ["shopify-app/**", "render.yaml", ".github/workflows/shopify-app.yml"]
   pull_request:
-    paths: ["shopify-app/**", ".github/workflows/shopify-app.yml"]
+    paths: ["shopify-app/**", "render.yaml", ".github/workflows/shopify-app.yml"]
 
 permissions:
   contents: read

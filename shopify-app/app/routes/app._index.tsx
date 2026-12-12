@@ -4,7 +4,7 @@ import { useFetcher, useLoaderData } from "react-router";
 import { useAppBridge } from "@shopify/app-bridge-react";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import db from "../db.server";
-import { authenticate } from "../shopify.server";
+import { appUrl, authenticate } from "../shopify.server";
 import { formatDateTime, formatNumber, formatPercent, useLocale, useT, type MessageKey } from "../i18n";
 import { findLeaks, summarize } from "../lib/insights";
 import { recipesForStep } from "../lib/recipes";
@@ -45,7 +45,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   const intent = String((await request.formData()).get("intent"));
   const shop = await getShop(session.shop);
   if (intent === "connect_pixel") {
-    const r = await connectPixel(admin, shop, process.env.SHOPIFY_APP_URL || "");
+    const r = await connectPixel(admin, shop, appUrl);
     return r.ok ? { ok: true } : { error: r.error };
   }
   if (intent === "publish") {

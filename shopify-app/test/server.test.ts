@@ -323,6 +323,66 @@ describe.skipIf(!hasDb)("with PostgreSQL", () => {
     expect((await evaluateShop(SHOP)).actions).toEqual([]);
   });
 
+  // The scheduler, POST /jobs/evaluate, a merchant opening the app and a second instance can all
+  // evaluate the same shop at the same moment: every decision must still happen exactly once.
+  it("concurrent evaluations act once: one completion, one rollout, one test per page", async () => {
+    await ensureShop(SHOP);
+    await db.shop.update({ where: { id: SHOP }, data: { autonomy: "autopilot" } });
+    const started = new Date(Date.now() - 10 * DAY);
+    const exp = await createExperiment(SHOP, input());
+    await transitionExperiment(SHOP, exp.id, "start", { now: started });
+    await seedArms(exp.id, "x", [{ arm: "control", visitors: 3000, conversions: 90 }, { arm: "b", visitors: 3000, conversions: 135 }], started);
+    const a = await createExperiment(SHOP, input({ name: "A", pageType: "collection" }));
+    const b = await createExperiment(SHOP, input({ name: "B", pageType: "collection" }));
+    await transitionExperiment(SHOP, a.id, "queue");
+    await transitionExperiment(SHOP, b.id, "queue");
+
+    const fake = fakeAdmin();
+    await Promise.all([1, 2, 3, 4].map(() => evaluateShop(SHOP, { admin: fake.admin })));
+
+    expect(await db.rollout.count({ where: { experimentId: exp.id } })).toBe(1);
+    expect(await db.auditLog.count({ where: { shopId: SHOP, action: "experiment.completed_winner" } })).toBe(1);
+    const running = await db.experiment.findMany({ where: { shopId: SHOP, status: "running" } });
+    expect(running).toHaveLength(1);
+    const ro = await db.rollout.findFirstOrThrow({ where: { experimentId: exp.id } });
+    // Publishes never reuse a revision, and the last one is the current state.
+    const revs = fake.metafields.map((m) => JSON.parse(m).rev as number);
+    expect(new Set(revs).size).toBe(revs.length);
+    expect((await db.shop.findUniqueOrThrow({ where: { id: SHOP } })).configRev).toBe(Math.max(...revs));
+    expect(fake.lastConfig().x.map((x: { id: string }) => x.id)).toEqual([running[0].id]);
+    expect(fake.lastConfig().r.map((r: { id: string }) => r.id)).toEqual([ro.id]);
+  });
+
+  it("two starts on one page at once: one wins, the other is refused", async () => {
+    await ensureShop(SHOP);
+    const a = await createExperiment(SHOP, input({ name: "A" }));
+    const b = await createExperiment(SHOP, input({ name: "B" }));
+    const results = await Promise.allSettled([transitionExperiment(SHOP, a.id, "start"), transitionExperiment(SHOP, b.id, "start")]);
+    expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+    const refused = results.find((r) => r.status === "rejected") as PromiseRejectedResult;
+    expect(refused.reason).toBeInstanceOf(LifecycleError);
+    expect(await db.experiment.count({ where: { shopId: SHOP, status: "running" } })).toBe(1);
+  });
+
+  it("a merchant stop racing an evaluation leaves one consistent outcome", async () => {
+    await ensureShop(SHOP);
+    const started = new Date(Date.now() - 10 * DAY);
+    const exp = await createExperiment(SHOP, input());
+    await transitionExperiment(SHOP, exp.id, "start", { now: started });
+    await seedArms(exp.id, "x", [{ arm: "control", visitors: 3000, conversions: 90 }, { arm: "b", visitors: 3000, conversions: 135 }], started);
+    const [stop] = await Promise.allSettled([transitionExperiment(SHOP, exp.id, "stop"), evaluateShop(SHOP)]);
+    const final = await db.experiment.findUniqueOrThrow({ where: { id: exp.id } });
+    const rollouts = await db.rollout.count({ where: { experimentId: exp.id } });
+    if (final.status === "stopped") {
+      expect(stop.status).toBe("fulfilled");
+      expect(rollouts).toBe(0);
+    } else {
+      expect(final).toMatchObject({ status: "completed", winner: "b" });
+      expect(stop.status).toBe("rejected");
+      expect(rollouts).toBe(1);
+    }
+  });
+
   it("deletes everything on shop/redact and purges old funnel data", async () => {
     await ensureShop(SHOP);
     const exp = await createExperiment(SHOP, input());

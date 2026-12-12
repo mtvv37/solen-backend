@@ -38,7 +38,7 @@ Built on Shopify's official React Router template (October 2026): React Router 7
    always need an explicit human approval.
 4. **Measure.** The runtime assigns each visitor to an arm (sticky, by hash), applies the arm, and publishes
    an exposure only when the targeted element is on the page. Conversions count only after exposure.
-5. **Decide.** `POST /jobs/evaluate` (hourly) and every visit to the app home run the decision rules:
+5. **Decide.** Every hour inside the server, and on every visit to the app home, the decision rules run:
    minimum days, visitors and conversions, Bayesian probability to beat the original, expected loss,
    sample ratio mismatch. Harmful versions are stopped at every autonomy level.
 6. **Ship.** A winner becomes a rollout to every visitor with a holdback (5% by default) that keeps
@@ -79,15 +79,31 @@ The database suites run only with `TEST_DATABASE_URL`, and refuse a database who
 
 ## Deploy
 
-1. Host the Node server anywhere that runs Docker or Node 22 (Fly.io, Render, Google Cloud Run...), with
-   a PostgreSQL database (Supabase works) and these variables: `SHOPIFY_API_KEY`, `SHOPIFY_API_SECRET`,
-   `SHOPIFY_APP_URL`, `SCOPES=write_pixels,read_customer_events`, `DATABASE_URL`, `CRON_SECRET`,
-   `NODE_ENV=production`, optionally `SOLEN_BILLING=managed` and `SHOPIFY_APP_HANDLE`.
-   The Docker image runs `prisma migrate deploy` on start.
-2. In `shopify.app.toml`, set `application_url`, `[auth] redirect_urls` and `[app_proxy] url` to the
-   production host, then `npm run deploy` (builds the runtime, pushes the config and both extensions as a
-   new app version).
-3. Schedule `POST $SHOPIFY_APP_URL/jobs/evaluate` hourly with `Authorization: Bearer $CRON_SECRET`.
+Step by step, in French: [`../docs/SHOPIFY_LAUNCH.md`](../docs/SHOPIFY_LAUNCH.md), step 1.
+
+1. **Render, from the Blueprint** (`render.yaml` at the repository root): Render > New > Blueprint, pick the
+   repository and branch. It creates the web service (this Docker image, Frankfurt) and its PostgreSQL
+   database, asks for `SHOPIFY_API_KEY` and `SHOPIFY_API_SECRET`, and generates `CRON_SECRET`. The app uses
+   the service's own URL (`RENDER_EXTERNAL_URL`) unless `SHOPIFY_APP_URL` is set.
+   Elsewhere (Fly.io, Google Cloud Run, any Docker host): the same image with `SHOPIFY_API_KEY`,
+   `SHOPIFY_API_SECRET`, `SHOPIFY_APP_URL`, `SCOPES=write_pixels,read_customer_events`, `DATABASE_URL`,
+   optionally `CRON_SECRET`, `SOLEN_BILLING=managed`, `SHOPIFY_APP_HANDLE`.
+2. Point the app at it and push a version:
+   ```bash
+   npm run app:configure -- --url https://<service>.onrender.com --client-id <Client ID>
+   npm run deploy                # builds the runtime, pushes the config and both extensions
+   ```
+   `app:configure` sets `client_id`, `application_url`, `[auth] redirect_urls` and `[app_proxy] url`, and
+   refuses to write if the file lost its scopes, webhooks or app proxy.
+
+The image runs `prisma migrate deploy` on start. The server evaluates every shop each hour on its own
+(`SOLEN_EVALUATE_EVERY_MINUTES`, `0` turns it off); `POST /jobs/evaluate` with
+`Authorization: Bearer $CRON_SECRET` runs it on demand. Concurrent runs (several instances, a merchant
+opening the app) decide once: status changes are compare-and-set, and test starts and config publishes
+take a per-shop lock (`app/services/lock.server.ts`).
+
+Keep `npm run dev` on a separate development app: with `automatically_update_urls_on_dev`, it points the
+linked app's URLs at a temporary tunnel.
 
 ## Limits worth knowing
 

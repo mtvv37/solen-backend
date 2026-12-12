@@ -4,7 +4,15 @@ import { ServerRouter } from "react-router";
 import { createReadableStreamFromReadable } from "@react-router/node";
 import { type EntryContext } from "react-router";
 import { isbot } from "isbot";
-import { addDocumentResponseHeaders } from "./shopify.server";
+import { addDocumentResponseHeaders, unauthenticated } from "./shopify.server";
+import { jobLogLine, runEvaluationJob } from "./services/jobs.server";
+import { evaluationEveryMinutes, scheduleOnce } from "./services/scheduler.server";
+
+// Guardrails and autonomy every hour, inside the server: nothing else to set up in production.
+scheduleOnce("evaluation", evaluationEveryMinutes(), async () => {
+  const line = jobLogLine(await runEvaluationJob((shopId) => unauthenticated.admin(shopId)));
+  if (line) console.info(line);
+});
 
 export const streamTimeout = 5000;
 

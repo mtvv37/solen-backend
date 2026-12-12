@@ -9,6 +9,7 @@
     "config:link": "shopify app config link",
     "generate": "shopify app generate",
     "deploy": "npm run build:runtime && shopify app deploy",
+    "app:configure": "node scripts/configure-app.mjs",
     "config:use": "shopify app config use",
     "env": "shopify app env",
     "start": "react-router-serve ./build/server/index.js",

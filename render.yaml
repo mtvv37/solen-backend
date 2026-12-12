@@ -1,0 +1,48 @@
+# Render Blueprint for the Solen Shopify app (shopify-app/).
+# Render > New > Blueprint > this repository and the branch to deploy: creates the web service
+# and its PostgreSQL database in Frankfurt (EU). Both are paid instances on purpose: a free web
+# service sleeps when idle and would lose pixel events and webhooks.
+# Step by step (in French): docs/SHOPIFY_LAUNCH.md, step 1.
+services:
+  - type: web
+    name: solen-shopify
+    runtime: docker
+    region: frankfurt
+    plan: starter
+    dockerfilePath: ./shopify-app/Dockerfile
+    dockerContext: ./shopify-app
+    healthCheckPath: /health
+    # Redeploy only when the app changes, not on every commit of the repository.
+    buildFilter:
+      paths:
+        - shopify-app/**
+    envVars:
+      # Client ID and Client secret of the app (Dev Dashboard), asked when the Blueprint is created.
+      - key: SHOPIFY_API_KEY
+        sync: false
+      - key: SHOPIFY_API_SECRET
+        sync: false
+      # Same value as [access_scopes] in shopify-app/shopify.app.toml.
+      - key: SCOPES
+        value: write_pixels,read_customer_events
+      - key: DATABASE_URL
+        fromDatabase:
+          name: solen-shopify-db
+          property: connectionString
+      # Only for POST /jobs/evaluate: the server already evaluates every hour on its own.
+      - key: CRON_SECRET
+        generateValue: true
+      - key: SOLEN_BILLING
+        value: "off"
+      # SHOPIFY_APP_URL is not needed: the app falls back to RENDER_EXTERNAL_URL, the service's own
+      # URL. Add it only when the app moves to a custom domain.
+
+databases:
+  - name: solen-shopify-db
+    region: frankfurt
+    plan: basic-256mb
+    postgresMajorVersion: "16"
+    databaseName: solen
+    user: solen
+    # Reachable from Render services in the same region only, never from the internet.
+    ipAllowList: []
