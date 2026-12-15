@@ -47,14 +47,22 @@ Render > New > Blueprint, choisis le dépôt `mtvv37/solen-backend` et la branch
 lit `render.yaml`, demande deux valeurs, puis crée tout :
 
 - `SHOPIFY_API_KEY` : le Client ID ; `SHOPIFY_API_SECRET` : le Client secret.
-- Le service web `solen-shopify` : l'image Docker de `shopify-app/`, offre « starter ».
-- La base `solen-shopify-db` : PostgreSQL 16, offre « basic-256mb », fermée à internet.
+- Le service web `solen-shopify` : l'image Docker de `shopify-app/`, offre gratuite.
+- La base `solen-shopify-db` : PostgreSQL 16, offre gratuite, fermée à internet.
 - `CRON_SECRET` est généré par Render. L'URL publique (`https://<service>.onrender.com`) est lue par l'app
   elle-même (`RENDER_EXTERNAL_URL`) : pas de `SHOPIFY_APP_URL` à remplir.
 
-Les deux offres sont payantes exprès : en offre gratuite, le service s'endort sans trafic et perd les
-événements du pixel et les webhooks. Render affiche le prix avant de valider. **(à vérifier : noms d'offres
-acceptés par Render ; si le Blueprint en refuse un, mets l'offre payante la plus proche dans `render.yaml`)**
+**Offres gratuites, pour le test sur la boutique de développement seulement.** Le service s'endort après
+quelques minutes sans visite (environ une minute pour se réveiller ; des événements du pixel et des
+webhooks peuvent se perdre ; l'évaluation horaire s'arrête pendant la veille) et la base gratuite expire.
+Render affiche sa date d'expiration sur la page de la base. **(à vérifier : durée de vie de la base
+gratuite)**
+
+**Avant le premier marchand pilote, passer en payant** : dans `render.yaml`, `plan: starter` pour le
+service et `plan: basic-256mb` pour la base (environ 13 $ par mois à eux deux selon des comparatifs
+tiers, facturés à la seconde ; Render affiche le prix exact avant de valider). Pousser le changement :
+Render applique les nouvelles offres. **(à vérifier : passage de la base gratuite à payante sans perte
+de données ; sinon, exporter puis réimporter)**
 
 Au démarrage, l'app crée ou met à jour ses tables (`prisma migrate deploy`). Contrôle :
 `https://<service>.onrender.com/health` répond `{"ok":true,"service":"solen-shopify"}`. Dans les journaux
@@ -126,6 +134,8 @@ Installe l'app sur ta boutique de développement depuis le Dev Dashboard **(à v
   configuration (`shopify app config link` puis `shopify app config use`).
 - Le choix de distribution d'une app est définitif. Garde l'app « publique » pour l'App Store et crée des
   apps séparées pour les pilotes.
+- **Avant d'installer chez le premier pilote : passer Render en payant** (étape 1.2). En offre gratuite,
+  le serveur s'endort et perd des données : les résultats des tests seraient faux.
 - Gratuit pendant la validation : laisser `SOLEN_BILLING=off`.
 - Ce qu'on regarde avec les pilotes, c'est le tableau « Ce que l'app permet de valider » dans
   `SHOPIFY_APP.md` :
@@ -210,7 +220,7 @@ Source : shopify.dev, page « Built for Shopify requirements », et des résumé
 ## Avant de soumettre : la liste
 
 - [ ] Compte Partner vérifié (identité).
-- [ ] Production en ligne, base sauvegardée, évaluation horaire visible dans les journaux, `/health` surveillé.
+- [ ] Production en ligne sur des offres payantes, base sauvegardée, évaluation horaire visible dans les journaux, `/health` surveillé.
 - [ ] Parcours complet validé sur la boutique de dev (liste de l'étape 1).
 - [ ] Lighthouse avant/après l'activation de l'intégration, sur la boutique de dev.
 - [ ] Politique de confidentialité publiée, qui décrit :

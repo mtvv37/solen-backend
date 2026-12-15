@@ -1,14 +1,17 @@
 # Render Blueprint for the Solen Shopify app (shopify-app/).
 # Render > New > Blueprint > this repository and the branch to deploy: creates the web service
-# and its PostgreSQL database in Frankfurt (EU). Both are paid instances on purpose: a free web
-# service sleeps when idle and would lose pixel events and webhooks.
+# and its PostgreSQL database in Frankfurt (EU).
+# FREE INSTANCES, FOR THE DEV STORE TEST ONLY. The free web service sleeps after a few idle
+# minutes (pixel events and webhooks can be lost, the hourly evaluation pauses) and the free
+# database expires. Before the first pilot merchant: web plan `starter`, database plan
+# `basic-256mb` (paid, billed by the second).
 # Step by step (in French): docs/SHOPIFY_LAUNCH.md, step 1.
 services:
   - type: web
     name: solen-shopify
     runtime: docker
     region: frankfurt
-    plan: starter
+    plan: free # pilots: starter
     dockerfilePath: ./shopify-app/Dockerfile
     dockerContext: ./shopify-app
     healthCheckPath: /health
@@ -40,7 +43,7 @@ services:
 databases:
   - name: solen-shopify-db
     region: frankfurt
-    plan: basic-256mb
+    plan: free # pilots: basic-256mb
     postgresMajorVersion: "16"
     databaseName: solen
     user: solen
