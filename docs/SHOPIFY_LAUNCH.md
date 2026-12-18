@@ -128,6 +128,9 @@ Installe l'app sur ta boutique de développement depuis le Dev Dashboard **(à v
 
 ## Étape 3 : les pilotes (sans App Store)
 
+Kit de recrutement (critères, offre, messages, posts X) : [`PILOTES_SHOPIFY.md`](PILOTES_SHOPIFY.md). Le
+trafic minimum pour qu'un test conclue vient de [`TRAFFIC_THRESHOLD.md`](TRAFFIC_THRESHOLD.md).
+
 - La **distribution personnalisée** permet d'installer l'app sur une boutique précise (ou les boutiques
   d'une même organisation Plus) sans revue App Store. **(à vérifier)** Une app à distribution personnalisée
   ne sert qu'à un marchand : pour 3 pilotes, prévoir une app par pilote. La CLI gère plusieurs fichiers de
@@ -223,10 +226,11 @@ Source : shopify.dev, page « Built for Shopify requirements », et des résumé
 - [ ] Production en ligne sur des offres payantes, base sauvegardée, évaluation horaire visible dans les journaux, `/health` surveillé.
 - [ ] Parcours complet validé sur la boutique de dev (liste de l'étape 1).
 - [ ] Lighthouse avant/après l'activation de l'intégration, sur la boutique de dev.
-- [ ] Politique de confidentialité publiée, qui décrit :
+- [ ] Politique de confidentialité publiée (brouillon : [`SHOPIFY_PRIVACY_DRAFT.md`](SHOPIFY_PRIVACY_DRAFT.md)), qui décrit :
   - le pixel, les cookies `_solen_vid` et `_solen_fs` ;
   - la conservation (90 jours par défaut) ;
-  - l'absence de données personnelles.
+  - les données collectées : aucune qui identifie directement une personne, mais des identifiants
+    pseudonymes (cookie aléatoire), qui restent des données personnelles au sens du RGPD.
 - [ ] Page support et e-mail.
 - [ ] Prix choisi et identique partout (ou app gratuite).
 - [ ] Fiche App Store, visuels, vidéo de démonstration, identifiants de test.
