@@ -1,6 +1,8 @@
 // Statistics for conversion experiments. Pure, deterministic (seeded), no dependencies.
-// Bayesian beta-binomial with a uniform prior: easy to explain ("probability that B beats A")
-// and robust to peeking, which merchants always do.
+// Bayesian beta-binomial with a uniform prior, easy to explain ("probability that B beats A"),
+// for what the merchant reads. Decisions also require always-valid evidence (mSPRT, below),
+// because the evaluation checks every hour and a posterior probability alone does not survive
+// that many looks (docs/TRAFFIC_THRESHOLD.md).
 
 export interface ArmCounts {
   key: string;
@@ -201,12 +203,49 @@ export function srmPValue(observed: number[], weights: number[]): number {
 }
 
 // ---------------------------------------------------------------------------
+// Always-valid evidence: may be checked every hour without inflating false alarms.
+//
+// A posterior probability ("95% chance to beat control") checked again and again will cross 95%
+// by chance on a change that does nothing; the more checks, the more often. The mixture
+// sequential probability ratio test (mSPRT) does not have that problem: whatever the number of
+// checks, the chance that it ever rejects "no difference" when there is none stays below alpha.
+// Johari, Koomen, Pekelis, Walsh, "Always Valid Inference: Continuous Monitoring of A/B Tests",
+// Operations Research 70(3), 2022. Here on the log odds ratio, with a normal mixing distribution
+// of standard deviation `tau`. 0.2 (about a 20% relative change at low conversion rates) gave the
+// best power over 0.05 to 0.3 in simulation, for the same false alarm rate
+// (scripts/simulate-decisions.ts, docs/TRAFFIC_THRESHOLD.md).
+
+export interface Evidence {
+  /** Log odds ratio of the variant vs control (> 0: the variant converts more). */
+  logOddsRatio: number;
+  /** Mixture likelihood ratio against "no difference". Reject at level alpha when >= 1 / alpha. */
+  lambda: number;
+}
+
+export const MIXTURE_TAU = 0.2;
+
+export function evidence(control: ArmCounts, variant: ArmCounts, tau = MIXTURE_TAU): Evidence {
+  // Haldane correction: +0.5 in each cell keeps the estimate finite with zero conversions.
+  const cell = (n: number) => Math.max(0, n) + 0.5;
+  const a = cell(variant.conversions);
+  const b = cell(variant.visitors - variant.conversions);
+  const c = cell(control.conversions);
+  const d = cell(control.visitors - control.conversions);
+  const logOddsRatio = Math.log(a / b) - Math.log(c / d);
+  const v = 1 / a + 1 / b + 1 / c + 1 / d;
+  const t2 = tau * tau;
+  const logLambda = 0.5 * Math.log(v / (v + t2)) + (t2 * logOddsRatio * logOddsRatio) / (2 * v * (v + t2));
+  return { logOddsRatio, lambda: Math.exp(Math.min(logLambda, 700)) };
+}
+
+// ---------------------------------------------------------------------------
 // Planning: how many visitors to see a given relative change, and how long that takes.
 
 const Z_975 = 1.959963984540054;
 const Z_80 = 0.8416212335729143;
 
-/** Visitors per arm to detect a relative change `mde` (0.1 = ±10%) at 95% / 80% power. */
+/** Visitors per arm to detect a relative change `mde` (0.1 = ±10%) at 95% / 80% power, for a test
+ * looked at once, at the end. Kept as the textbook reference; Solen checks every hour, see below. */
 export function sampleSizePerArm(baseRate: number, mde: number): number | null {
   if (!(baseRate > 0 && baseRate < 1) || !(mde > 0)) return null;
   const p2 = Math.min(0.9999, baseRate * (1 + mde));
@@ -214,8 +253,38 @@ export function sampleSizePerArm(baseRate: number, mde: number): number | null {
   return Math.ceil(((Z_975 + Z_80) ** 2 * variance) / (p2 - baseRate) ** 2);
 }
 
+/** Visitors per arm for the always-valid test used by the decision rule to reach `lambda` with
+ * 80% probability at that sample size (a slight overestimate: crossing earlier also counts).
+ * `lambda` 10 is a winner at 95% with one variant (decision.ts, winnerLambda). */
+export function sequentialSampleSizePerArm(baseRate: number, mde: number, lambda = 10, tau = MIXTURE_TAU): number | null {
+  if (!(baseRate > 0 && baseRate < 1) || !(mde > 0) || !(lambda > 1)) return null;
+  const p1 = baseRate;
+  const p2 = Math.min(0.9999, baseRate * (1 + mde));
+  const theta = Math.log(p2 / (1 - p2)) - Math.log(p1 / (1 - p1));
+  const unit = 1 / (p1 * (1 - p1)) + 1 / (p2 * (1 - p2));
+  const t2 = tau * tau;
+  const enough = (n: number) => {
+    const v = unit / n;
+    const c = Math.sqrt(((2 * v * (v + t2)) / t2) * (Math.log(lambda) + 0.5 * Math.log((v + t2) / v)));
+    return (theta - c) / Math.sqrt(v) >= Z_80;
+  };
+  let hi = 100;
+  while (!enough(hi)) {
+    hi *= 2;
+    if (hi > 1e9) return null;
+  }
+  let lo = hi / 2;
+  while (hi - lo > 1) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (enough(mid)) hi = mid;
+    else lo = mid;
+  }
+  return hi;
+}
+
+/** Days for a test to detect a relative change `mde` with the decision rule Solen applies. */
 export function daysToDetect(dailyVisitors: number, arms: number, baseRate: number, mde: number): number | null {
-  const n = sampleSizePerArm(baseRate, mde);
+  const n = sequentialSampleSizePerArm(baseRate, mde, 1 / ((2 * 0.05) / Math.max(1, arms - 1)));
   if (n === null || dailyVisitors <= 0 || arms <= 0) return null;
   return Math.ceil((n * arms) / dailyVisitors);
 }

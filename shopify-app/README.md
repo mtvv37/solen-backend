@@ -40,7 +40,9 @@ Built on Shopify's official React Router template (October 2026): React Router 7
    an exposure only when the targeted element is on the page. Conversions count only after exposure.
 5. **Decide.** Every hour inside the server, and on every visit to the app home, the decision rules run:
    minimum days, visitors and conversions, Bayesian probability to beat the original, expected loss,
-   sample ratio mismatch. Harmful versions are stopped at every autonomy level.
+   sample ratio mismatch, and always-valid evidence (mSPRT) so that checking every hour does not create
+   false winners or false alarms (`docs/TRAFFIC_THRESHOLD.md`). Harmful versions are stopped at every
+   autonomy level.
 6. **Ship.** A winner becomes a rollout to every visitor with a holdback (5% by default) that keeps
    measuring; a rollout that starts hurting is reverted. In `autopilot`, standard winners ship on their own.
 

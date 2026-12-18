@@ -1,10 +1,18 @@
 // When is a test done, and what did it say? Rules are explicit so the merchant can read them.
 // The numbers are computed here; no model "decides" anything.
+//
+// The evaluation runs every hour, so every rule below is checked hundreds of times per test.
+// A posterior probability alone ("95% chance to beat control") crosses its threshold by chance
+// when checked that often: in simulation, 37% to 45% of changes that do nothing were called a
+// winner or stopped as harmful within 28 days (docs/TRAFFIC_THRESHOLD.md). Winner and harm calls therefore also
+// need always-valid evidence (mSPRT, see stats.ts), whose false alarm rate holds however often
+// it is checked. The posterior stays what the merchant reads.
 
-import { analyze, srmPValue, type Analysis, type ArmCounts } from "./stats";
+import { analyze, evidence, srmPValue, type Analysis, type ArmCounts } from "./stats";
 
 export interface DecisionSettings {
-  /** Probability that the variant beats control needed to call a winner (0.95). */
+  /** Probability that the variant beats control needed to call a winner (0.95). Also sets the
+   * level of the always-valid test: 1 - confidence false winners at most, per variant. */
   confidence: number;
   minVisitors: number;
   minConversions: number;
@@ -16,14 +24,20 @@ export const GUARDRAILS = {
   /** Below this, the sample ratio check is too noisy to act on. */
   srmMinVisitors: 200,
   srmPValue: 0.001,
-  /** A variant is stopped early if it is very likely worse, even before the test is "ready". */
-  earlyHarmMinVisitors: 200,
-  earlyHarmProbability: 0.99,
-  /** Once ready, a variant is stopped if it is likely worse. */
-  harmProbability: 0.95,
+  /** A variant can be stopped as harmful from this many visitors per arm, before the test is "ready". */
+  harmMinVisitors: 200,
+  /** Two-sided level of the always-valid harm test: at most about 5% of changes that do nothing are
+   * stopped as harmful over a whole test, however often it is checked. */
+  harmAlpha: 0.1,
   /** A winner must not risk more than this relative loss (0.5%). */
   maxExpectedLoss: 0.005,
 } as const;
+
+/** Evidence threshold to call a winner: two-sided level 2 * (1 - confidence), split across variants. */
+export function winnerLambda(confidence: number, variants: number): number {
+  const alpha = (2 * (1 - confidence)) / Math.max(1, variants);
+  return 1 / Math.max(alpha, 1e-6);
+}
 
 export type CollectingReason = "min_days" | "min_visitors" | "min_conversions" | "not_significant";
 
@@ -66,26 +80,36 @@ export function decide(input: DecisionInput): Decision {
   const ready = reasons.length === 0;
 
   // Guardrail first: protecting revenue beats finding a winner.
+  const controlCounts = arms.find((a) => a.key === control)!;
+  const shown = (v: { key: string }) => evidence(controlCounts, arms.find((a) => a.key === v.key)!);
   const harmful = variants
     .filter((v) => {
-      const probWorse = 1 - (v.probBeatControl ?? 0.5);
-      const enough = v.visitors >= GUARDRAILS.earlyHarmMinVisitors && controlArm.visitors >= GUARDRAILS.earlyHarmMinVisitors;
-      return enough && (probWorse >= GUARDRAILS.earlyHarmProbability || (ready && probWorse >= GUARDRAILS.harmProbability));
+      if (v.visitors < GUARDRAILS.harmMinVisitors || controlArm.visitors < GUARDRAILS.harmMinVisitors) return false;
+      const e = shown(v);
+      return e.logOddsRatio < 0 && e.lambda >= 1 / GUARDRAILS.harmAlpha;
     })
     .map((v) => v.key);
   if (harmful.length) return { kind: "harmful", arms: harmful, analysis };
 
   if (!ready) return { kind: "collecting", reasons, analysis };
 
+  const threshold = winnerLambda(settings.confidence, variants.length);
   const best = variants.reduce((a, b) => ((b.probBeatControl ?? 0) > (a.probBeatControl ?? 0) ? b : a));
-  if ((best.probBeatControl ?? 0) >= settings.confidence && (best.expectedLossRel ?? 1) <= GUARDRAILS.maxExpectedLoss) {
+  const e = shown(best);
+  if (
+    (best.probBeatControl ?? 0) >= settings.confidence &&
+    (best.expectedLossRel ?? 1) <= GUARDRAILS.maxExpectedLoss &&
+    e.logOddsRatio > 0 &&
+    e.lambda >= threshold
+  ) {
     return { kind: "winner", arm: best.key, analysis };
   }
   if (days >= settings.maxDays) return { kind: "no_difference", analysis };
   return { kind: "collecting", reasons: ["not_significant"], analysis };
 }
 
-/** A rollout keeps a holdback group: revert if the shipped change turns out to hurt. */
+/** A rollout keeps a holdback group: revert if the shipped change turns out to hurt. Checked every
+ * hour for as long as the rollout lives, so it uses the always-valid harm test too. */
 export function rolloutHurts(on: ArmCounts, holdback: ArmCounts, minHoldbackVisitors = 300): { hurts: boolean; analysis: Analysis | null } {
   if (holdback.visitors < minHoldbackVisitors || on.visitors < minHoldbackVisitors) return { hurts: false, analysis: null };
   const analysis = analyze(
@@ -95,6 +119,6 @@ export function rolloutHurts(on: ArmCounts, holdback: ArmCounts, minHoldbackVisi
     ],
     "holdback",
   );
-  const onArm = analysis.arms.find((a) => a.key === "on")!;
-  return { hurts: 1 - (onArm.probBeatControl ?? 0.5) >= GUARDRAILS.earlyHarmProbability, analysis };
+  const e = evidence(holdback, on);
+  return { hurts: e.logOddsRatio < 0 && e.lambda >= 1 / GUARDRAILS.harmAlpha, analysis };
 }

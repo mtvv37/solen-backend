@@ -1,0 +1,213 @@
+{
+ "rule": "v2",
+ "checkHours": 1,
+ "horizonDays": 28,
+ "runs": 200,
+ "settings": {
+  "confidence": 0.95,
+  "minVisitors": 400,
+  "minConversions": 20,
+  "minDays": 7,
+  "maxDays": 28
+ },
+ "cells": [
+  {
+   "monthly": 10000,
+   "base": 0.03,
+   "lift": 0,
+   "runs": 200,
+   "by28": {
+    "winner": 0.015,
+    "harmful": 0.01,
+    "no_difference": 0.94,
+    "srm": 0.035,
+    "still_collecting": 0
+   },
+   "byHorizon": {
+    "winner": 0.015,
+    "harmful": 0.01,
+    "no_difference": 0.94,
+    "srm": 0.035,
+    "still_collecting": 0
+   },
+   "medianDecisionDay": 28,
+   "medianWinnerDay": 22.416666666666668
+  },
+  {
+   "monthly": 10000,
+   "base": 0.03,
+   "lift": 0.1,
+   "runs": 200,
+   "by28": {
+    "winner": 0.04,
+    "harmful": 0,
+    "no_difference": 0.945,
+    "srm": 0.015,
+    "still_collecting": 0
+   },
+   "byHorizon": {
+    "winner": 0.04,
+    "harmful": 0,
+    "no_difference": 0.945,
+    "srm": 0.015,
+    "still_collecting": 0
+   },
+   "medianDecisionDay": 28,
+   "medianWinnerDay": 20.729166666666668
+  },
+  {
+   "monthly": 10000,
+   "base": 0.03,
+   "lift": -0.1,
+   "runs": 200,
+   "by28": {
+    "winner": 0.005,
+    "harmful": 0.02,
+    "no_difference": 0.955,
+    "srm": 0.02,
+    "still_collecting": 0
+   },
+   "byHorizon": {
+    "winner": 0.005,
+    "harmful": 0.02,
+    "no_difference": 0.955,
+    "srm": 0.02,
+    "still_collecting": 0
+   },
+   "medianDecisionDay": 28,
+   "medianWinnerDay": 11.833333333333334
+  },
+  {
+   "monthly": 30000,
+   "base": 0.03,
+   "lift": 0,
+   "runs": 200,
+   "by28": {
+    "winner": 0.005,
+    "harmful": 0.04,
+    "no_difference": 0.915,
+    "srm": 0.04,
+    "still_collecting": 0
+   },
+   "byHorizon": {
+    "winner": 0.005,
+    "harmful": 0.04,
+    "no_difference": 0.915,
+    "srm": 0.04,
+    "still_collecting": 0
+   },
+   "medianDecisionDay": 28,
+   "medianWinnerDay": 9.333333333333334
+  },
+  {
+   "monthly": 30000,
+   "base": 0.03,
+   "lift": 0.1,
+   "runs": 200,
+   "by28": {
+    "winner": 0.255,
+    "harmful": 0,
+    "no_difference": 0.735,
+    "srm": 0.01,
+    "still_collecting": 0
+   },
+   "byHorizon": {
+    "winner": 0.255,
+    "harmful": 0,
+    "no_difference": 0.735,
+    "srm": 0.01,
+    "still_collecting": 0
+   },
+   "medianDecisionDay": 28,
+   "medianWinnerDay": 17.75
+  },
+  {
+   "monthly": 30000,
+   "base": 0.03,
+   "lift": -0.1,
+   "runs": 200,
+   "by28": {
+    "winner": 0,
+    "harmful": 0.215,
+    "no_difference": 0.76,
+    "srm": 0.025,
+    "still_collecting": 0
+   },
+   "byHorizon": {
+    "winner": 0,
+    "harmful": 0.215,
+    "no_difference": 0.76,
+    "srm": 0.025,
+    "still_collecting": 0
+   },
+   "medianDecisionDay": 28,
+   "medianWinnerDay": null
+  },
+  {
+   "monthly": 100000,
+   "base": 0.03,
+   "lift": 0,
+   "runs": 200,
+   "by28": {
+    "winner": 0.02,
+    "harmful": 0.045,
+    "no_difference": 0.93,
+    "srm": 0.005,
+    "still_collecting": 0
+   },
+   "byHorizon": {
+    "winner": 0.02,
+    "harmful": 0.045,
+    "no_difference": 0.93,
+    "srm": 0.005,
+    "still_collecting": 0
+   },
+   "medianDecisionDay": 28,
+   "medianWinnerDay": 9.416666666666668
+  },
+  {
+   "monthly": 100000,
+   "base": 0.03,
+   "lift": 0.1,
+   "runs": 200,
+   "by28": {
+    "winner": 0.565,
+    "harmful": 0,
+    "no_difference": 0.425,
+    "srm": 0.01,
+    "still_collecting": 0
+   },
+   "byHorizon": {
+    "winner": 0.565,
+    "harmful": 0,
+    "no_difference": 0.425,
+    "srm": 0.01,
+    "still_collecting": 0
+   },
+   "medianDecisionDay": 24.145833333333336,
+   "medianWinnerDay": 15.25
+  },
+  {
+   "monthly": 100000,
+   "base": 0.03,
+   "lift": -0.1,
+   "runs": 200,
+   "by28": {
+    "winner": 0,
+    "harmful": 0.585,
+    "no_difference": 0.385,
+    "srm": 0.03,
+    "still_collecting": 0
+   },
+   "byHorizon": {
+    "winner": 0,
+    "harmful": 0.585,
+    "no_difference": 0.385,
+    "srm": 0.03,
+    "still_collecting": 0
+   },
+   "medianDecisionDay": 21.708333333333332,
+   "medianWinnerDay": null
+  }
+ ]
+}

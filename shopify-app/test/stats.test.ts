@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { analyze, chiSquarePValue, daysToDetect, gammaP, mulberry32, sampleBeta, sampleSizePerArm, srmPValue } from "../app/lib/stats";
-import { decide, rolloutHurts, type DecisionSettings } from "../app/lib/decision";
+import { analyze, chiSquarePValue, daysToDetect, evidence, gammaP, mulberry32, sampleBeta, sampleSizePerArm, sequentialSampleSizePerArm, srmPValue } from "../app/lib/stats";
+import { decide, rolloutHurts, winnerLambda, type DecisionSettings } from "../app/lib/decision";
 
 const settings: DecisionSettings = { confidence: 0.95, minVisitors: 400, minConversions: 20, minDays: 7, maxDays: 28 };
 
@@ -77,8 +77,23 @@ describe("planning", () => {
     expect(n).toBeGreaterThan(50000);
     expect(n).toBeLessThan(56000);
     expect(sampleSizePerArm(0, 0.1)).toBeNull();
-    expect(daysToDetect(1000, 2, 0.03, 0.1)).toBe(Math.ceil((n * 2) / 1000));
+  });
+
+  it("plans for the always-valid rule, which needs more visitors than a single look", () => {
+    const fixed = sampleSizePerArm(0.03, 0.1)!;
+    const seq = sequentialSampleSizePerArm(0.03, 0.1)!;
+    // Hourly checks cost roughly 1.5 to 2 times the sample of a test read once.
+    expect(seq / fixed).toBeGreaterThan(1.5);
+    expect(seq / fixed).toBeLessThan(2.2);
+    expect(sequentialSampleSizePerArm(0.03, 0.1, 20)!).toBeGreaterThan(seq);
+    expect(daysToDetect(1000, 2, 0.03, 0.1)).toBe(Math.ceil((seq * 2) / 1000));
     expect(daysToDetect(0, 2, 0.03, 0.1)).toBeNull();
+    expect(sequentialSampleSizePerArm(0, 0.1)).toBeNull();
+  });
+
+  it("matches the simulated rule: a +10% change at 7% on 100k visitors a month lands within 28 days", () => {
+    // scripts/simulate-decisions.ts: about 92% of such tests find the winner within 28 days.
+    expect(daysToDetect(100_000 / 30, 2, 0.07, 0.1)!).toBeLessThanOrEqual(28);
   });
 });
 
@@ -115,5 +130,58 @@ describe("decide", () => {
     expect(rolloutHurts({ key: "on", visitors: 9500, conversions: 190 }, { key: "holdback", visitors: 500, conversions: 25 }).hurts).toBe(true);
     expect(rolloutHurts({ key: "on", visitors: 9500, conversions: 300 }, { key: "holdback", visitors: 500, conversions: 15 }).hurts).toBe(false);
     expect(rolloutHurts({ key: "on", visitors: 9500, conversions: 100 }, { key: "holdback", visitors: 100, conversions: 10 }).hurts).toBe(false);
+  });
+});
+
+describe("always-valid evidence (mSPRT)", () => {
+  it("is neutral without data and symmetric in the direction of the effect", () => {
+    const none = evidence({ key: "control", visitors: 0, conversions: 0 }, { key: "b", visitors: 0, conversions: 0 });
+    expect(none.logOddsRatio).toBeCloseTo(0, 12);
+    expect(none.lambda).toBeLessThanOrEqual(1);
+    const up = evidence({ key: "control", visitors: 4000, conversions: 120 }, { key: "b", visitors: 4000, conversions: 160 });
+    const down = evidence({ key: "control", visitors: 4000, conversions: 160 }, { key: "b", visitors: 4000, conversions: 120 });
+    expect(up.logOddsRatio).toBeGreaterThan(0);
+    expect(down.logOddsRatio).toBeCloseTo(-up.logOddsRatio, 12);
+    expect(down.lambda).toBeCloseTo(up.lambda, 9);
+  });
+
+  it("keeps false alarms under alpha when checked every hour for 28 days", () => {
+    const rng = mulberry32(7);
+    const runs = 300;
+    let alarms = 0;
+    for (let r = 0; r < runs; r++) {
+      const c = { key: "control", visitors: 0, conversions: 0 };
+      const b = { key: "b", visitors: 0, conversions: 0 };
+      for (let h = 0; h < 28 * 24; h++) {
+        for (let i = 0; i < 40; i++) {
+          const arm = rng() < 0.5 ? c : b;
+          arm.visitors++;
+          if (rng() < 0.03) arm.conversions++;
+        }
+        if (c.visitors >= 200 && evidence(c, b).lambda >= 10) {
+          alarms++;
+          break;
+        }
+      }
+    }
+    expect(alarms / runs).toBeLessThan(0.1);
+  });
+
+  it("asks for more variants to clear a higher bar", () => {
+    expect(winnerLambda(0.95, 1)).toBeCloseTo(10, 9);
+    expect(winnerLambda(0.95, 2)).toBeCloseTo(20, 9);
+  });
+});
+
+describe("decide under continuous monitoring", () => {
+  it("does not call a winner on a 95% posterior alone, without the evidence", () => {
+    const arms = [
+      { key: "control", visitors: 3000, conversions: 90 },
+      { key: "b", visitors: 3000, conversions: 114 },
+    ];
+    const b = analyze(arms, "control").arms.find((a) => a.key === "b")!;
+    expect(b.probBeatControl).toBeGreaterThanOrEqual(0.95);
+    const d = decide({ arms, weights: { control: 50, b: 50 }, control: "control", days: 10, settings });
+    expect(d).toMatchObject({ kind: "collecting", reasons: ["not_significant"] });
   });
 });

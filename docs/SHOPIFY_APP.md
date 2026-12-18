@@ -33,7 +33,9 @@ le marchand l'a autorisé, toujours avec un groupe témoin et un arrêt automati
   mentions légales, marque, tout ce qui masque le parcours d'achat, et les éléments que le marchand protège.
   La détection se fait sur le sélecteur et sur le texte ; dans le doute, c'est sensible.
 - **Garde-fous actifs à tous les niveaux** :
-  - une version très probablement nuisible est arrêtée (P(pire) ≥ 99 % dès 200 visiteurs par version, ou ≥ 95 % une fois le test mûr) ;
+  - une version nuisible est arrêtée dès 200 visiteurs par version, quand la preuve « toujours valide »
+    (mSPRT, voir plus bas) le montre au seuil de 10 % bilatéral : environ 5 % de fausses alertes sur
+    toute la durée d'un test, même vérifié toutes les heures ;
   - un test dont la répartition des visiteurs est anormale (SRM, p < 0,001) est mis en pause ;
   - un déploiement qui nuit face à son groupe témoin est annulé.
 - **Interrupteur d'arrêt** : retire tous les tests et déploiements de la boutique d'un coup.
@@ -42,14 +44,20 @@ le marchand l'a autorisé, toujours avec un groupe témoin et un arrêt automati
   - 7 jours minimum, 28 jours maximum ;
   - 400 visiteurs et 20 conversions minimum par version ;
   - 95 % de chance de battre l'original ;
-  - perte attendue de 0,5 % au plus.
+  - perte attendue de 0,5 % au plus ;
+  - et, depuis le 18/12/2026, une preuve « toujours valide » (mSPRT, Johari et al. 2022) au même niveau :
+    l'évaluation tourne toutes les heures, et une probabilité a posteriori seule franchit 95 % par
+    hasard quand on la regarde aussi souvent. Détail, chiffres et sources :
+    [`TRAFFIC_THRESHOLD.md`](TRAFFIC_THRESHOLD.md).
 
 ## Données et vie privée
 
 - Aucun e-mail, nom, adresse, IP ni identifiant client Shopify n'est stocké. L'identifiant visiteur est un
   cookie aléatoire propriétaire (`_solen_vid`), créé seulement si le visiteur accepte la mesure d'audience.
   Sans consentement, le visiteur voit la boutique d'origine et n'est pas compté.
-- Webhooks RGPD obligatoires branchés : rien à exporter ni effacer par client (aucune donnée personnelle),
+- Webhooks RGPD obligatoires branchés : rien à exporter ni effacer par client (aucune donnée rattachable
+  à un client ; l'identifiant aléatoire reste une donnée pseudonyme au sens du RGPD, voir
+  [`SHOPIFY_PRIVACY_DRAFT.md`](SHOPIFY_PRIVACY_DRAFT.md)),
   suppression complète des données de la boutique sur `shop/redact`.
 - Données de parcours conservées 90 jours par défaut (réglable de 30 à 365).
 - Accès demandés : `write_pixels` et `read_customer_events` (création du pixel), rien d'autre. Pas d'accès
@@ -60,7 +68,7 @@ le marchand l'a autorisé, toujours avec un groupe témoin et un arrêt automati
 | Hypothèse (SOLEN_CONTEXT) | Ce que l'app mesure |
 |---|---|
 | Zone de confiance réelle dans l'automatisation (§22) | Le niveau d'autonomie choisi par chaque marchand, et s'il le change après quelques tests. |
-| Seuil de trafic utile, ~10 000 visiteurs/mois (§12) | La section « Assez de trafic pour tester ? » calcule, sur les vraies données, combien de jours il faut pour départager ±10 % et ±20 %. |
+| Seuil de trafic utile, ~10 000 visiteurs/mois (§12) | La section « Assez de trafic pour tester ? » calcule, sur les vraies données, combien de jours il faut pour départager ±10 % et ±20 % avec la règle de l'app. Première réponse, par simulation : [`TRAFFIC_THRESHOLD.md`](TRAFFIC_THRESHOLD.md). |
 | Mémoire d'expérimentation comme avantage (§28) | La structure est en place, boutique par boutique. Rien n'est partagé entre boutiques : la question du savoir généralisable reste ouverte. |
 | Le marchand passe de l'observation à l'action | Part des décrochages qui deviennent un test, part des tests lancés, part des gagnants déployés. |
 
