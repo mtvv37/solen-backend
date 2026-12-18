@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { configureToml, normalizeAppUrl } from "../scripts/configure-app.mjs";
+import { assertServerEnv, missingServerEnv } from "../app/env.server";
 
 const appDir = fileURLToPath(new URL("..", import.meta.url));
 const repoDir = fileURLToPath(new URL("../..", import.meta.url));
@@ -56,5 +57,27 @@ describe("deployment", () => {
     expect(existsSync(`${repoDir}${dockerfile}`)).toBe(true);
     expect(blueprint).toMatch(/healthCheckPath: \/health\n/);
     for (const key of ["SHOPIFY_API_KEY", "SHOPIFY_API_SECRET"]) expect(blueprint).toMatch(new RegExp(`key: ${key}\\n\\s+sync: false`));
+  });
+});
+
+describe("server environment check", () => {
+  const complete = {
+    SHOPIFY_API_KEY: "client-id",
+    SHOPIFY_API_SECRET: "client-secret",
+    SCOPES: "write_pixels,read_customer_events",
+    DATABASE_URL: "postgresql://localhost/solen",
+    RENDER_EXTERNAL_URL: "https://solen-shopify.onrender.com",
+  };
+
+  it("accepts a complete Render environment, with or without SHOPIFY_APP_URL", () => {
+    expect(missingServerEnv(complete)).toEqual([]);
+    expect(missingServerEnv({ ...complete, RENDER_EXTERNAL_URL: undefined, SHOPIFY_APP_URL: "https://app.example.com" })).toEqual([]);
+    expect(() => assertServerEnv(complete)).not.toThrow();
+  });
+
+  it("names every missing or blank variable and where to set it", () => {
+    const env = { ...complete, SHOPIFY_API_KEY: "", SHOPIFY_API_SECRET: "  ", RENDER_EXTERNAL_URL: undefined };
+    expect(missingServerEnv(env)).toEqual(["SHOPIFY_API_KEY", "SHOPIFY_API_SECRET", "SHOPIFY_APP_URL"]);
+    expect(() => assertServerEnv(env)).toThrow(/SHOPIFY_API_KEY, SHOPIFY_API_SECRET, SHOPIFY_APP_URL[\s\S]*Render: solen-shopify > Environment/);
   });
 });

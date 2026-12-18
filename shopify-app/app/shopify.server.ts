@@ -2,7 +2,10 @@ import "@shopify/shopify-app-react-router/adapters/node";
 import { ApiVersion, AppDistribution, shopifyApp } from "@shopify/shopify-app-react-router/server";
 import { PrismaSessionStorage } from "@shopify/shopify-app-session-storage-prisma";
 import prisma from "./db.server";
+import { assertServerEnv } from "./env.server";
 import { setUpShop } from "./services/install.server";
+
+assertServerEnv(process.env);
 
 // Public URL of the app. On Render, RENDER_EXTERNAL_URL is the service's own URL, so
 // SHOPIFY_APP_URL only needs setting elsewhere, or for a custom domain.
