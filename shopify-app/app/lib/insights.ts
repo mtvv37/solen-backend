@@ -118,17 +118,38 @@ export function findLeaks(rows: FunnelRow[], opts: { minBase?: number; minGap?: 
   return leaks.sort((a, b) => b.lost - a.lost);
 }
 
-export interface PlanLine {
-  metric: "order" | "add_to_cart";
-  /** Visitors a day who would enter a test measured on this metric. */
-  perDay: number;
-  rate: number;
+export type PlanVerdict = "small_changes" | "bold_changes" | "too_low";
+
+interface Durations {
   /** Days to detect a 10% / 20% relative difference, never below minDays; null when it cannot be estimated. */
   d10: number | null;
   d20: number | null;
 }
 
-export type PlanVerdict = "small_changes" | "bold_changes" | "too_low";
+interface DurationSettings {
+  minDays: number;
+  maxDays: number;
+}
+
+function durations(perDay: number, arms: number, rate: number, settings: DurationSettings): Durations {
+  const d = (mde: number) => {
+    const n = daysToDetect(perDay, arms, rate, mde);
+    return n === null ? null : Math.max(n, settings.minDays);
+  };
+  return { d10: d(0.1), d20: d(0.2) };
+}
+
+function verdictOf(all: Durations[], maxDays: number): PlanVerdict {
+  const fits = (d: number | null) => d !== null && d <= maxDays;
+  return all.some((x) => fits(x.d10)) ? "small_changes" : all.some((x) => fits(x.d20)) ? "bold_changes" : "too_low";
+}
+
+export interface PlanLine extends Durations {
+  metric: "order" | "add_to_cart";
+  /** Visitors a day who would enter a test measured on this metric. */
+  perDay: number;
+  rate: number;
+}
 
 export interface TestPlan {
   lines: PlanLine[];
@@ -139,17 +160,49 @@ export interface TestPlan {
 /** "Is there enough traffic to test?": how long a 50/50 test on every visitor of the page would take,
  * measured on orders (whole store) and on add to cart (product pages), against the shop's maximum
  * duration. A test on a segment or on part of the traffic takes longer. */
-export function testPlan(total: FunnelStats, days: number, settings: { minDays: number; maxDays: number }): TestPlan {
+export function testPlan(total: FunnelStats, days: number, settings: DurationSettings): TestPlan {
   const line = (metric: PlanLine["metric"], visitors: number, rate: number): PlanLine => {
     const perDay = days > 0 ? visitors / days : 0;
-    const d = (mde: number) => {
-      const n = daysToDetect(perDay, 2, rate, mde);
-      return n === null ? null : Math.max(n, settings.minDays);
-    };
-    return { metric, perDay, rate, d10: d(0.1), d20: d(0.2) };
+    return { metric, perDay, rate, ...durations(perDay, 2, rate, settings) };
   };
   const lines = [line("order", total.visitors, total.rates.overall), line("add_to_cart", total.productViewers, total.rates.cart)];
-  const fits = (d: number | null) => d !== null && d <= settings.maxDays;
-  const verdict: PlanVerdict = lines.some((l) => fits(l.d10)) ? "small_changes" : lines.some((l) => fits(l.d20)) ? "bold_changes" : "too_low";
-  return { lines, maxDays: settings.maxDays, verdict };
+  return { lines, maxDays: settings.maxDays, verdict: verdictOf(lines, settings.maxDays) };
+}
+
+/** The parts of a test that decide how many visitors enter it and how often they convert. */
+export interface TestShape {
+  pageType: string;
+  pathFilter: string;
+  device: string[];
+  visitor: string[];
+  source: string[];
+  country: string;
+  /** Share of the targeted visitors that enter the test, in percent. */
+  traffic: number;
+  metric: string;
+  /** Original included. */
+  versions: number;
+}
+
+export type TestEstimate =
+  | { kind: "unknown_page" }
+  | { kind: "unknown_country" }
+  | { kind: "no_data" }
+  | ({ kind: "estimate"; perDay: number; rate: number; maxDays: number; verdict: PlanVerdict; narrowed: boolean } & Durations);
+
+/** How long this test would take at the pace of the last `days` days, split evenly between its versions.
+ * Solen counts visits to product pages and to the whole store, by device, source and visitor type:
+ * other page types and country filters cannot be estimated. A path filter makes it an upper bound. */
+export function estimateTest(rows: FunnelRow[], days: number, test: TestShape, settings: DurationSettings): TestEstimate {
+  if (test.pageType !== "product" && test.pageType !== "any") return { kind: "unknown_page" };
+  if (test.country.trim()) return { kind: "unknown_country" };
+  const keep = (rule: string[], value: string | null) => !rule.length || (value !== null && rule.includes(value));
+  const t = summarize(rows.filter((r) => keep(test.device, r.device) && keep(test.visitor, r.visitorType) && keep(test.source, r.source)));
+  const entering = test.pageType === "product" ? t.productViewers : t.visitors;
+  const converted = test.metric === "add_to_cart" ? t.carts : test.metric === "checkout" ? t.checkouts : t.buyers;
+  const perDay = days > 0 ? ((entering / days) * Math.min(100, Math.max(0, test.traffic))) / 100 : 0;
+  const rate = ratio(converted, entering);
+  const d = durations(perDay, Math.max(2, test.versions), rate, settings);
+  if (perDay <= 0 || d.d20 === null) return { kind: "no_data" };
+  return { kind: "estimate", perDay, rate, maxDays: settings.maxDays, verdict: verdictOf([d], settings.maxDays), narrowed: test.pathFilter.trim() !== "", ...d };
 }

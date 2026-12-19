@@ -6,6 +6,7 @@ import { useT } from "../i18n";
 import { draftFromExperiment, draftToPayload } from "../lib/experiment-draft";
 import { parseExperimentInput } from "../lib/experiment-input";
 import { getExperiment, LifecycleError, updateExperiment } from "../services/experiments.server";
+import { estimateInputs } from "../services/insights.server";
 import { ErrorBanner } from "../components/ui";
 import { ExperimentForm } from "../components/ExperimentForm";
 
@@ -14,7 +15,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const exp = await getExperiment(session.shop, String(params.id));
   if (!exp) throw new Response("Not found", { status: 404 });
   if (!["draft", "queued"].includes(exp.status)) throw redirect(`/app/experiments/${exp.id}`);
-  return { id: exp.id, draft: draftFromExperiment(exp) };
+  return { id: exp.id, draft: draftFromExperiment(exp), traffic: await estimateInputs(session.shop) };
 };
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
@@ -37,7 +38,7 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
 };
 
 export default function EditExperiment() {
-  const { id, draft } = useLoaderData<typeof loader>();
+  const { id, draft, traffic } = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
   const submit = useSubmit();
   const navigation = useNavigation();
@@ -50,6 +51,7 @@ export default function EditExperiment() {
       <ErrorBanner code={actionData && "error" in actionData ? actionData.error : null} />
       <ExperimentForm
         initial={draft}
+        traffic={traffic}
         errors={actionData && "errors" in actionData ? actionData.errors : null}
         busy={navigation.state !== "idle"}
         onSubmit={(d) => submit({ payload: JSON.stringify(draftToPayload(d)) }, { method: "POST" })}

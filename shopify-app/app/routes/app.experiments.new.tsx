@@ -6,12 +6,14 @@ import { useT } from "../i18n";
 import { draftToPayload, emptyDraft } from "../lib/experiment-draft";
 import { parseExperimentInput } from "../lib/experiment-input";
 import { createExperiment } from "../services/experiments.server";
+import { estimateInputs } from "../services/insights.server";
 import { ExperimentForm } from "../components/ExperimentForm";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-  await authenticate.admin(request);
+  const { session } = await authenticate.admin(request);
   const q = new URL(request.url).searchParams;
   return {
+    traffic: await estimateInputs(session.shop),
     draft: emptyDraft({
       recipe: q.get("recipe"),
       device: q.get("device"),
@@ -38,7 +40,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 };
 
 export default function NewExperiment() {
-  const { draft } = useLoaderData<typeof loader>();
+  const { draft, traffic } = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
   const submit = useSubmit();
   const navigation = useNavigation();
@@ -50,6 +52,7 @@ export default function NewExperiment() {
       </s-link>
       <ExperimentForm
         initial={draft}
+        traffic={traffic}
         errors={actionData && "errors" in actionData ? actionData.errors : null}
         busy={navigation.state !== "idle"}
         onSubmit={(d) => submit({ payload: JSON.stringify(draftToPayload(d)) }, { method: "POST" })}

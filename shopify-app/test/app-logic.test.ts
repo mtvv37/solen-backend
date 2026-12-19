@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { draftFromExperiment, draftToPayload, emptyDraft, opFromDraft, opToDraft, parseCss } from "../app/lib/experiment-draft";
 import { parseExperimentInput } from "../app/lib/experiment-input";
-import { breakdown, findLeaks, summarize, testPlan, twoProportionZ, type FunnelRow } from "../app/lib/insights";
+import { breakdown, estimateTest, findLeaks, summarize, testPlan, twoProportionZ, type FunnelRow, type TestShape } from "../app/lib/insights";
 import { RECIPES, recipesForStep } from "../app/lib/recipes";
 import { classifyRisk, validateOps, type Op } from "../app/shared/ops";
 import { en, fr } from "../app/i18n/messages";
@@ -144,5 +144,48 @@ describe("is there enough traffic to test", () => {
     const empty = testPlan(store(0), 30, settings);
     expect(empty.lines.every((l) => l.d10 === null && l.d20 === null)).toBe(true);
     expect(empty.verdict).toBe("too_low");
+  });
+});
+
+describe("estimated duration of a test", () => {
+  const settings = { minDays: 7, maxDays: 28 };
+  // 30 days: 60,000 mobile and 30,000 desktop visitors, 60% see a product page, 7% of those add to cart.
+  const rows: FunnelRow[] = [
+    { device: "mobile", source: "social", visitorType: "new", visitors: 60_000, productViewers: 36_000, carts: 2_520, checkouts: 1_100, buyers: 840, revenueCents: 0 },
+    { device: "desktop", source: "search", visitorType: "returning", visitors: 30_000, productViewers: 18_000, carts: 1_260, checkouts: 560, buyers: 420, revenueCents: 0 },
+  ];
+  const shape = (patch: Partial<TestShape> = {}): TestShape => ({ pageType: "product", pathFilter: "", device: [], visitor: [], source: [], country: "", traffic: 100, metric: "add_to_cart", versions: 2, ...patch });
+
+  it("counts product page visitors of the segment, times the share of traffic", () => {
+    const all = estimateTest(rows, 30, shape(), settings);
+    expect(all).toMatchObject({ kind: "estimate", perDay: 1800, rate: 0.07, narrowed: false, maxDays: 28 });
+    const mobileHalf = estimateTest(rows, 30, shape({ device: ["mobile"], traffic: 50 }), settings);
+    expect(mobileHalf).toMatchObject({ kind: "estimate", perDay: 600, rate: 0.07 });
+    if (all.kind !== "estimate" || mobileHalf.kind !== "estimate") throw new Error("expected estimates");
+    expect(mobileHalf.d20!).toBeGreaterThan(all.d20!);
+  });
+
+  it("uses the metric's conversions and the whole store for a test on every page", () => {
+    const orders = estimateTest(rows, 30, shape({ pageType: "any", metric: "order" }), settings);
+    expect(orders).toMatchObject({ kind: "estimate", perDay: 3000, rate: 0.014 });
+    const checkout = estimateTest(rows, 30, shape({ metric: "checkout" }), settings);
+    expect(checkout.kind === "estimate" && checkout.rate).toBeCloseTo(1_660 / 54_000);
+  });
+
+  it("gives the same verdicts as the traffic planner, and more versions take longer", () => {
+    expect(estimateTest(rows, 30, shape(), settings)).toMatchObject({ verdict: "bold_changes" });
+    expect(estimateTest(rows, 30, shape({ device: ["desktop"], traffic: 20 }), settings)).toMatchObject({ verdict: "too_low" });
+    const two = estimateTest(rows, 30, shape(), settings);
+    const three = estimateTest(rows, 30, shape({ versions: 3 }), settings);
+    if (two.kind !== "estimate" || three.kind !== "estimate") throw new Error("expected estimates");
+    expect(three.d20!).toBeGreaterThan(two.d20!);
+  });
+
+  it("says when it cannot estimate, and flags a path filter as an upper bound", () => {
+    expect(estimateTest(rows, 30, shape({ pageType: "collection" }), settings)).toEqual({ kind: "unknown_page" });
+    expect(estimateTest(rows, 30, shape({ country: "FR" }), settings)).toEqual({ kind: "unknown_country" });
+    expect(estimateTest(rows, 30, shape({ source: ["email"] }), settings)).toEqual({ kind: "no_data" });
+    expect(estimateTest([], 30, shape(), settings)).toEqual({ kind: "no_data" });
+    expect(estimateTest(rows, 30, shape({ pathFilter: "/products/hoodie" }), settings)).toMatchObject({ kind: "estimate", narrowed: true });
   });
 });

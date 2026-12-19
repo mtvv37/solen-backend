@@ -1,13 +1,53 @@
-import { useState } from "react";
-import { useT, type MessageKey } from "../i18n";
+import { useMemo, useState } from "react";
+import { formatNumber, formatPercent, useLocale, useT, type MessageKey } from "../i18n";
 import { emptyOp, opToDraft, type ExperimentDraft, type OpDraft, type VariantDraft } from "../lib/experiment-draft";
 import { METRICS } from "../lib/experiment-input";
+import { estimateTest, type FunnelRow } from "../lib/insights";
 import { RECIPES, recipe } from "../lib/recipes";
 import { DEVICES, PAGE_TYPES, SOURCES, VISITOR_TYPES } from "../shared/segments";
 import { OP_TYPES } from "../shared/ops";
 import { flag, MultiChoice, NumberField, Select, TextField } from "./ui";
 
 type Errors = Record<string, string> | null | undefined;
+
+export interface TrafficInputs {
+  rows: FunnelRow[];
+  days: number;
+  minDays: number;
+  maxDays: number;
+}
+
+/** How long this test would take at the store's recent pace, updated as the merchant edits it. */
+function DurationEstimate({ draft, traffic }: { draft: ExperimentDraft; traffic: TrafficInputs }) {
+  const t = useT();
+  const locale = useLocale();
+  const { pageType, pathFilter, device, visitor, source, country, metric, variants } = draft;
+  const share = draft.traffic;
+  const estimate = useMemo(
+    () => estimateTest(traffic.rows, traffic.days, { pageType, pathFilter, device, visitor, source, country, traffic: share, metric, versions: variants.length }, traffic),
+    [traffic, pageType, pathFilter, device, visitor, source, country, share, metric, variants.length],
+  );
+  if (estimate.kind !== "estimate") {
+    return <s-banner heading={t("form.estimate")} tone="info">{t(`form.estimate.${estimate.kind}`)}</s-banner>;
+  }
+  return (
+    <s-banner heading={t("form.estimate")} tone={estimate.verdict === "too_low" ? "warning" : "info"}>
+      <s-stack direction="block" gap="small-200">
+        <s-text>
+          {t("form.estimate.pace", {
+            perDay: formatNumber(locale, Math.round(estimate.perDay)),
+            rate: formatPercent(locale, estimate.rate, 2),
+            metric: t(`metric.${metric}` as MessageKey),
+            d10: formatNumber(locale, estimate.d10 ?? 0),
+            d20: formatNumber(locale, estimate.d20 ?? 0),
+          })}
+        </s-text>
+        <s-text>{t(estimate.verdict === "too_low" && metric === "add_to_cart" ? "form.estimate.too_low_cart" : `form.estimate.${estimate.verdict}`, { n: estimate.maxDays })}</s-text>
+        {estimate.narrowed ? <s-text color="subdued">{t("form.estimate.narrowed")}</s-text> : null}
+      </s-stack>
+    </s-banner>
+  );
+}
 
 function OpEditor({ op, index, error, onChange, onRemove }: { op: OpDraft; index: number; error?: string; onChange: (patch: Partial<OpDraft>) => void; onRemove: () => void }) {
   const t = useT();
@@ -104,7 +144,7 @@ function VariantEditor({ variant, index, errors, onChange }: { variant: VariantD
   );
 }
 
-export function ExperimentForm({ initial, errors, busy, onSubmit }: { initial: ExperimentDraft; errors: Errors; busy: boolean; onSubmit: (draft: ExperimentDraft) => void }) {
+export function ExperimentForm({ initial, traffic, errors, busy, onSubmit }: { initial: ExperimentDraft; traffic: TrafficInputs; errors: Errors; busy: boolean; onSubmit: (draft: ExperimentDraft) => void }) {
   const t = useT();
   const [d, setD] = useState<ExperimentDraft>(initial);
   // Bumped when a recipe rewrites the changes, so the fields remount with the new values.
@@ -157,6 +197,7 @@ export function ExperimentForm({ initial, errors, busy, onSubmit }: { initial: E
             <NumberField label={t("form.traffic")} min={1} max={100} value={d.traffic} error={err("traffic")} onValue={(traffic) => set({ traffic })} />
             <Select label={t("form.metric")} value={d.metric} error={err("metric")} onValue={(metric) => set({ metric })} options={METRICS.map((m) => ({ value: m, label: t(`metric.${m}` as MessageKey) }))} />
           </s-grid>
+          <DurationEstimate draft={d} traffic={traffic} />
         </s-stack>
       </s-section>
 

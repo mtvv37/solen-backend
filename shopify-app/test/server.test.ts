@@ -5,7 +5,7 @@ import { compileRuntimeConfig } from "../app/lib/compile";
 import { clampTime, forgetScopes, ingest, parseCollectBody, utcDay, type CollectEvent } from "../app/services/collect.server";
 import { createExperiment, LifecycleError, transitionExperiment, transitionRollout } from "../app/services/experiments.server";
 import { evaluateShop, purgeOldData } from "../app/services/evaluate.server";
-import { funnelRows, topProducts } from "../app/services/insights.server";
+import { estimateInputs, funnelRows, topProducts } from "../app/services/insights.server";
 import { setUpShop } from "../app/services/install.server";
 import { previewUrl, signPreview, verifyPreview } from "../app/services/preview.server";
 import { publishRuntimeConfig } from "../app/services/publish.server";
@@ -232,6 +232,23 @@ describe.skipIf(!hasDb)("with PostgreSQL", () => {
     expect(rows).toEqual([{ device: "mobile", source: "paid", visitorType: "new", visitors: 1, productViewers: 1, carts: 1, checkouts: 0, buyers: 1, revenueCents: 4900 }]);
     const products = await topProducts(SHOP, 7);
     expect(products[0]).toMatchObject({ productId: "p1", title: "Hoodie", views: 1, carts: 1, purchases: 1 });
+  });
+
+  it("gives the test form the last 30 days of funnel rows, without revenue, and the shop's durations", async () => {
+    await ensureShop(SHOP);
+    await db.shop.update({ where: { id: SHOP }, data: { minDays: 10, maxDays: 42 } });
+    const today = new Date(utcDay(Date.now()));
+    const old = new Date(today.getTime() - 40 * DAY);
+    await db.visitorDay.createMany({
+      data: [
+        { shopId: SHOP, day: today, visitorId: "est000001", device: "mobile", source: "social", visitorType: "new", viewedProduct: true, addedToCart: true, purchased: true, revenueCents: 4900 },
+        { shopId: SHOP, day: today, visitorId: "est000002", device: "mobile", source: "social", visitorType: "new", viewedProduct: true },
+        { shopId: SHOP, day: old, visitorId: "est000003", device: "desktop", source: "direct", visitorType: "new", viewedProduct: true },
+      ],
+    });
+    const inputs = await estimateInputs(SHOP);
+    expect(inputs).toMatchObject({ days: 30, minDays: 10, maxDays: 42 });
+    expect(inputs.rows).toEqual([{ device: "mobile", source: "social", visitorType: "new", visitors: 2, productViewers: 2, carts: 1, checkouts: 0, buyers: 1, revenueCents: 0 }]);
   });
 
   async function seedArms(scopeId: string, kind: "x" | "r", arms: Array<{ arm: string; visitors: number; conversions: number }>, firstSeenAt: Date) {

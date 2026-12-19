@@ -229,6 +229,10 @@ Fichiers : `app/lib/stats.ts` (`evidence`), `app/lib/decision.ts`, tests dans `t
      de bloquer la page pendant des mois (dernier tableau) ;
    - fait : « Assez de trafic pour tester ? » affiche la durée sur la commande et sur l'ajout au panier, et
      dit si un test peut conclure avant sa durée maximum ;
+   - fait : le formulaire de test affiche la durée estimée de ce test précis (type de page, segment, part du
+     trafic, indicateur, nombre de versions), au rythme des 30 derniers jours, et conseille d'élargir le
+     segment ou de mesurer l'ajout au panier quand le test ne pourrait pas conclure. Pas d'estimation pour
+     les pages autres que fiche produit et toute la boutique, ni avec un filtre pays (`estimateTest`) ;
    - proposition (pas faite) : choisir l'ajout au panier comme métrique par défaut sous un certain trafic
      (l'admin montre les deux durées, sans présélectionner) ;
    - proposition (pas faite) : pousser les recettes qui visent de gros effets ; les petits ajustements

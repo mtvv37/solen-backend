@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client";
 import db from "../db.server";
 import type { FunnelRow } from "../lib/insights";
+import { getShop } from "./shops.server";
 
 const DAY_MS = 86_400_000;
 
@@ -78,4 +79,12 @@ export async function dailyTraffic(shopId: string, days: number, now = new Date(
   const since = new Date(now.getTime() - days * DAY_MS);
   const count = await db.visitorDay.count({ where: { shopId, day: { gte: since } } });
   return count / days;
+}
+
+/** What the test form needs to estimate a test's duration: the last 30 days of funnel rows (no revenue)
+ * and the shop's minimum and maximum durations. */
+export async function estimateInputs(shopId: string, now = new Date()) {
+  const days = 30;
+  const [rows, shop] = await Promise.all([funnelRows(shopId, days, now), getShop(shopId)]);
+  return { rows: rows.map((r) => ({ ...r, revenueCents: 0 })), days, minDays: shop.minDays, maxDays: shop.maxDays };
 }
