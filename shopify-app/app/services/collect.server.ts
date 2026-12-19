@@ -121,6 +121,8 @@ function isUniqueViolation(err: unknown): boolean {
   return Boolean(err && typeof err === "object" && (err as { code?: string }).code === "P2002");
 }
 
+const LAST_EVENT_EVERY_MS = 60_000;
+
 export async function ingest(shopId: string, events: CollectEvent[], nowMs = Date.now()): Promise<{ stored: number }> {
   let stored = 0;
   const aliasDone = new Set<string>();
@@ -237,6 +239,14 @@ export async function ingest(shopId: string, events: CollectEvent[], nowMs = Dat
       }
     }
     stored++;
+  }
+  if (stored) {
+    // At most one write a minute per shop, whatever the traffic.
+    const now = new Date(nowMs);
+    await db.shop.updateMany({
+      where: { id: shopId, OR: [{ lastEventAt: null }, { lastEventAt: { lt: new Date(nowMs - LAST_EVENT_EVERY_MS) } }] },
+      data: { lastEventAt: now },
+    });
   }
   return { stored };
 }

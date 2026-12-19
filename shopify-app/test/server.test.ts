@@ -234,6 +234,21 @@ describe.skipIf(!hasDb)("with PostgreSQL", () => {
     expect(products[0]).toMatchObject({ productId: "p1", title: "Hoodie", views: 1, carts: 1, purchases: 1 });
   });
 
+  it("records when the last event arrived, at most once a minute", async () => {
+    await ensureShop(SHOP);
+    const t0 = Date.UTC(2026, 11, 19, 10, 0, 0);
+    const pv = (v: string, t: number) => ({ n: "pv", v, pt: "product", d: "mobile", s: "direct", nv: 1, t }) as CollectEvent;
+    expect((await db.shop.findUniqueOrThrow({ where: { id: SHOP } })).lastEventAt).toBeNull();
+    await ingest(SHOP, [], t0);
+    expect((await db.shop.findUniqueOrThrow({ where: { id: SHOP } })).lastEventAt).toBeNull();
+    await ingest(SHOP, [pv("visitor0101", t0)], t0);
+    expect((await db.shop.findUniqueOrThrow({ where: { id: SHOP } })).lastEventAt).toEqual(new Date(t0));
+    await ingest(SHOP, [pv("visitor0102", t0 + 30_000)], t0 + 30_000);
+    expect((await db.shop.findUniqueOrThrow({ where: { id: SHOP } })).lastEventAt).toEqual(new Date(t0));
+    await ingest(SHOP, [pv("visitor0103", t0 + 61_000)], t0 + 61_000);
+    expect((await db.shop.findUniqueOrThrow({ where: { id: SHOP } })).lastEventAt).toEqual(new Date(t0 + 61_000));
+  });
+
   it("gives the test form the last 30 days of funnel rows, without revenue, and the shop's durations", async () => {
     await ensureShop(SHOP);
     await db.shop.update({ where: { id: SHOP }, data: { minDays: 10, maxDays: 42 } });

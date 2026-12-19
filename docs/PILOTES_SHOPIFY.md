@@ -68,7 +68,7 @@ engagement à la fin.
 
 | Semaine | Ce qui se passe | Ton temps (fondateur) | Le temps du marchand |
 |---|---|---|---|
-| 0 | Installation ensemble en visio : l'app (lien d'installation de l'app pilote), l'intégration activée dans l'éditeur de thème, vérification que les événements arrivent. | 45 min | 30 min |
+| 0 | Installation ensemble en visio : l'app (lien d'installation de l'app pilote), l'intégration activée dans l'éditeur de thème, vérification que les événements arrivent (« Dernier événement reçu » sur l'accueil de l'app). | 45 min | 30 min |
 | 1 | Observation : « Ce qui convertit » se remplit. Appel : lecture ensemble, choix du premier test. | 20 min d'appel + préparation | 20 min |
 | 2 à 5 | Le test tourne (7 jours minimum, 28 au plus). Appel hebdo : où il en est, ce qu'on voit par segment. | 20 min / semaine | 20 min / semaine |
 | 6 | Bilan enregistré (avec accord) : ce qui a servi, ce qui a manqué, le niveau d'autonomie, le prix. | 45 min | 45 min |

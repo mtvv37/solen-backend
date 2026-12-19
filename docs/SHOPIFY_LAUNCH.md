@@ -99,7 +99,8 @@ Installe l'app sur ta boutique de développement depuis le Dev Dashboard **(à v
 - [ ] Créer un test (recette « Bouton d'ajout au panier pleine largeur »), « Aperçu » : la pastille indique
       combien de modifications sont appliquées.
 - [ ] Lancer le test, visiter la boutique (en acceptant les cookies), faire une commande test.
-- [ ] Les visites et l'exposition remontent (Ce qui convertit, page du test).
+- [ ] Les visites et l'exposition remontent : l'accueil affiche « Dernier événement reçu : [date] » sous
+      « Collecte des données », puis Ce qui convertit et la page du test se remplissent.
 - [ ] Interrupteur d'arrêt : les changements disparaissent de la boutique.
 - [ ] Désinstaller puis réinstaller : tout se remet en place.
 

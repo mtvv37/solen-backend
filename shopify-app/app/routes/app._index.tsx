@@ -30,7 +30,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   ]);
   const apiKey = process.env.SHOPIFY_API_KEY || "";
   return {
-    shop: { id: shop.id, paused: shop.paused, pixel: Boolean(shop.pixelId), autonomy: shop.autonomy, publishError: shop.publishError },
+    shop: { id: shop.id, paused: shop.paused, pixel: Boolean(shop.pixelId), autonomy: shop.autonomy, publishError: shop.publishError, lastEventAt: shop.lastEventAt?.toISOString() ?? null },
     stats: summarize(week),
     leaks: findLeaks(month).slice(0, 3),
     running,
@@ -126,6 +126,9 @@ export default function Home() {
             <s-stack direction="block" gap="small-200">
               <s-text type="strong">2. {t("home.setup.pixel")}</s-text>
               <s-text color="subdued">{t("home.setup.pixel.help")}</s-text>
+              <s-text tone={data.shop.lastEventAt ? "success" : "caution"}>
+                {data.shop.lastEventAt ? t("home.setup.events.last", { at: formatDateTime(locale, data.shop.lastEventAt) }) : t("home.setup.events.none")}
+              </s-text>
             </s-stack>
             <s-stack direction="inline" gap="base" alignItems="center">
               <s-badge tone={data.shop.pixel ? "success" : "warning"}>{t(data.shop.pixel ? "home.setup.pixel.on" : "home.setup.pixel.off")}</s-badge>

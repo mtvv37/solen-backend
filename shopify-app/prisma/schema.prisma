@@ -55,6 +55,9 @@ model Shop {
   configRev          Int       @default(0)
   publishedAt        DateTime?
   publishError       String?
+  /// Last time /collect stored an event for this shop, updated at most once a minute: shows the merchant
+  /// that data arrives.
+  lastEventAt        DateTime?
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
 
