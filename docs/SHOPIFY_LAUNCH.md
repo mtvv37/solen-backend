@@ -189,6 +189,9 @@ avant de soumettre, mais elle ne couvre que ce qui se vérifie dans le code.
 
 ### La fiche App Store (à préparer)
 
+Brouillon des textes (FR/EN), des instructions pour la revue et du plan de vidéo :
+[`SHOPIFY_LISTING_DRAFT.md`](SHOPIFY_LISTING_DRAFT.md).
+
 - Nom, icône, accroche, description, liste des fonctionnalités, captures et visuels **(à vérifier : formats
   exacts dans le formulaire de fiche du Partner Dashboard)**.
 - URL de la politique de confidentialité et de la page support, e-mail de support.
@@ -233,7 +236,8 @@ Source : shopify.dev, page « Built for Shopify requirements », et des résumé
     pseudonymes (cookie aléatoire), qui restent des données personnelles au sens du RGPD.
 - [ ] Page support et e-mail.
 - [ ] Prix choisi et identique partout (ou app gratuite).
-- [ ] Fiche App Store, visuels, vidéo de démonstration, identifiants de test.
+- [ ] Fiche App Store, visuels, vidéo de démonstration, identifiants de test (brouillon :
+  [`SHOPIFY_LISTING_DRAFT.md`](SHOPIFY_LISTING_DRAFT.md)).
 - [ ] Relire chaque point « (à vérifier) » de ce document sur shopify.dev.
 
 ## Sources
