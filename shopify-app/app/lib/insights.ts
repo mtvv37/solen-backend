@@ -1,6 +1,8 @@
 // "What converts": the funnel by segment, and the segments where visitors leak much more than
 // the others. Observations only. A leak is a place worth testing, not a diagnosis.
 
+import { daysToDetect } from "./stats";
+
 export interface FunnelRow {
   device: string | null;
   source: string | null;
@@ -114,4 +116,40 @@ export function findLeaks(rows: FunnelRow[], opts: { minBase?: number; minGap?: 
     }
   }
   return leaks.sort((a, b) => b.lost - a.lost);
+}
+
+export interface PlanLine {
+  metric: "order" | "add_to_cart";
+  /** Visitors a day who would enter a test measured on this metric. */
+  perDay: number;
+  rate: number;
+  /** Days to detect a 10% / 20% relative difference, never below minDays; null when it cannot be estimated. */
+  d10: number | null;
+  d20: number | null;
+}
+
+export type PlanVerdict = "small_changes" | "bold_changes" | "too_low";
+
+export interface TestPlan {
+  lines: PlanLine[];
+  maxDays: number;
+  verdict: PlanVerdict;
+}
+
+/** "Is there enough traffic to test?": how long a 50/50 test on every visitor of the page would take,
+ * measured on orders (whole store) and on add to cart (product pages), against the shop's maximum
+ * duration. A test on a segment or on part of the traffic takes longer. */
+export function testPlan(total: FunnelStats, days: number, settings: { minDays: number; maxDays: number }): TestPlan {
+  const line = (metric: PlanLine["metric"], visitors: number, rate: number): PlanLine => {
+    const perDay = days > 0 ? visitors / days : 0;
+    const d = (mde: number) => {
+      const n = daysToDetect(perDay, 2, rate, mde);
+      return n === null ? null : Math.max(n, settings.minDays);
+    };
+    return { metric, perDay, rate, d10: d(0.1), d20: d(0.2) };
+  };
+  const lines = [line("order", total.visitors, total.rates.overall), line("add_to_cart", total.productViewers, total.rates.cart)];
+  const fits = (d: number | null) => d !== null && d <= settings.maxDays;
+  const verdict: PlanVerdict = lines.some((l) => fits(l.d10)) ? "small_changes" : lines.some((l) => fits(l.d20)) ? "bold_changes" : "too_low";
+  return { lines, maxDays: settings.maxDays, verdict };
 }

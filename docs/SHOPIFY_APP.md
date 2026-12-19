@@ -69,7 +69,7 @@ le marchand l'a autorisé, toujours avec un groupe témoin et un arrêt automati
 | Hypothèse (SOLEN_CONTEXT) | Ce que l'app mesure |
 |---|---|
 | Zone de confiance réelle dans l'automatisation (§22) | Le niveau d'autonomie choisi par chaque marchand, et s'il le change après quelques tests. |
-| Seuil de trafic utile, ~10 000 visiteurs/mois (§12) | La section « Assez de trafic pour tester ? » calcule, sur les vraies données, combien de jours il faut pour départager ±10 % et ±20 % avec la règle de l'app. Première réponse, par simulation : [`TRAFFIC_THRESHOLD.md`](TRAFFIC_THRESHOLD.md). |
+| Seuil de trafic utile, ~10 000 visiteurs/mois (§12) | La section « Assez de trafic pour tester ? » calcule, sur les vraies données, combien de jours il faut pour départager ±10 % et ±20 % avec la règle de l'app, sur la commande et sur l'ajout au panier, et dit si c'est possible avant la durée maximum d'un test. Première réponse, par simulation : [`TRAFFIC_THRESHOLD.md`](TRAFFIC_THRESHOLD.md). |
 | Mémoire d'expérimentation comme avantage (§28) | La structure est en place, boutique par boutique. Rien n'est partagé entre boutiques : la question du savoir généralisable reste ouverte. |
 | Le marchand passe de l'observation à l'action | Part des décrochages qui deviennent un test, part des tests lancés, part des gagnants déployés. |
 

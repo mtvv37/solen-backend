@@ -204,7 +204,11 @@ Fichiers : `app/lib/stats.ts` (`evidence`), `app/lib/decision.ts`, tests dans `t
   fausses alertes sur toute la durée du test). Même règle pour annuler un déploiement face à son groupe
   témoin, vérifié toutes les heures tant que le déploiement vit.
 - **Durées affichées dans l'admin** (« Assez de trafic pour tester ? ») : calculées pour cette règle, plus
-  pour un test lu une seule fois. Elles s'allongent d'environ 1,7 à 1,9 fois.
+  pour un test lu une seule fois. Elles s'allongent d'environ 1,7 à 1,9 fois. Depuis le 19/12/2026, l'écran
+  donne deux durées, mesurées sur la commande (tous les visiteurs) et sur l'ajout au panier (visiteurs des
+  fiches produit), jamais sous la durée minimum, et les compare à la durée maximum de la boutique : un écart
+  de 10 % peut apparaître à temps, seulement un écart de 20 % ou plus, ou aucun des deux (« servez-vous de
+  Solen pour voir ce qui convertit »). Code : `testPlan` dans `app/lib/insights.ts`.
 - **Fin « trafic insuffisant »** (19/12/2026) : à 28 jours, un test qui n'a pas atteint ses minimums
   s'arrête, l'original reste, et l'admin conseille un changement plus marqué, une page plus visitée ou
   l'ajout au panier comme métrique. Le garde-fou contre une baisse continue de s'appliquer avant.
@@ -223,8 +227,10 @@ Fichiers : `app/lib/stats.ts` (`evidence`), `app/lib/decision.ts`, tests dans `t
 3. **Produit** :
    - fait : un test qui n'atteint pas ses minimums à 28 jours se termine en « trafic insuffisant » au lieu
      de bloquer la page pendant des mois (dernier tableau) ;
+   - fait : « Assez de trafic pour tester ? » affiche la durée sur la commande et sur l'ajout au panier, et
+     dit si un test peut conclure avant sa durée maximum ;
    - proposition (pas faite) : choisir l'ajout au panier comme métrique par défaut sous un certain trafic
-     (l'admin le conseille déjà dans « Assez de trafic pour tester ? », sans le présélectionner) ;
+     (l'admin montre les deux durées, sans présélectionner) ;
    - proposition (pas faite) : pousser les recettes qui visent de gros effets ; les petits ajustements
      ne se mesurent pas.
 4. **Communication** : ne jamais promettre de test concluant sous ces seuils. Un test qui dit « pas

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { draftFromExperiment, draftToPayload, emptyDraft, opFromDraft, opToDraft, parseCss } from "../app/lib/experiment-draft";
 import { parseExperimentInput } from "../app/lib/experiment-input";
-import { breakdown, findLeaks, summarize, twoProportionZ, type FunnelRow } from "../app/lib/insights";
+import { breakdown, findLeaks, summarize, testPlan, twoProportionZ, type FunnelRow } from "../app/lib/insights";
 import { RECIPES, recipesForStep } from "../app/lib/recipes";
 import { classifyRisk, validateOps, type Op } from "../app/shared/ops";
 import { en, fr } from "../app/i18n/messages";
@@ -110,5 +110,39 @@ describe("i18n", () => {
 
   it("never uses long dashes in interface copy", () => {
     for (const value of [...Object.values(en), ...Object.values(fr)]) expect(value).not.toMatch(/[—–]/);
+  });
+});
+
+describe("is there enough traffic to test", () => {
+  const store = (visitors: number) =>
+    summarize([{ device: "mobile", source: "direct", visitorType: "new", visitors, productViewers: visitors * 0.6, carts: visitors * 0.042, checkouts: visitors * 0.014, buyers: visitors * 0.014, revenueCents: 0 }]);
+  const settings = { minDays: 7, maxDays: 28 };
+
+  it("measures orders on every visitor and add to cart on product page visitors", () => {
+    const plan = testPlan(store(100_000), 30, settings);
+    expect(plan.lines.map((l) => l.metric)).toEqual(["order", "add_to_cart"]);
+    expect(plan.lines[0]).toMatchObject({ rate: 0.014 });
+    expect(plan.lines[0].perDay).toBeCloseTo(100_000 / 30);
+    expect(plan.lines[1]).toMatchObject({ perDay: 2000, rate: 0.07 });
+    // Add to cart converts more often, so it needs fewer days.
+    expect(plan.lines[1].d20!).toBeLessThan(plan.lines[0].d20!);
+  });
+
+  it("compares the days needed with the maximum duration of a test", () => {
+    expect(testPlan(store(300_000), 30, settings).verdict).toBe("small_changes");
+    const mid = testPlan(store(100_000), 30, settings);
+    expect(mid.verdict).toBe("bold_changes");
+    expect(mid.lines.every((l) => l.d10! > 28)).toBe(true);
+    expect(testPlan(store(5_000), 30, settings).verdict).toBe("too_low");
+    // A longer maximum duration lets smaller differences show up.
+    expect(testPlan(store(100_000), 30, { minDays: 7, maxDays: 60 })).toMatchObject({ verdict: "small_changes", maxDays: 60 });
+  });
+
+  it("never promises a result before the minimum duration, and says nothing without data", () => {
+    const huge = testPlan(store(3_000_000), 30, settings);
+    expect(huge.lines.map((l) => [l.d10, l.d20])).toEqual([[7, 7], [7, 7]]);
+    const empty = testPlan(store(0), 30, settings);
+    expect(empty.lines.every((l) => l.d10 === null && l.d20 === null)).toBe(true);
+    expect(empty.verdict).toBe("too_low");
   });
 });

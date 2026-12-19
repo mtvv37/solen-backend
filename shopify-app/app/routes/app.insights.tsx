@@ -3,10 +3,10 @@ import { useLoaderData } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
 import { formatNumber, formatPercent, useLocale, useT, type MessageKey } from "../i18n";
-import { breakdown, findLeaks, summarize, type FunnelStats } from "../lib/insights";
+import { breakdown, findLeaks, summarize, testPlan, type FunnelStats } from "../lib/insights";
 import { recipesForStep } from "../lib/recipes";
-import { daysToDetect } from "../lib/stats";
 import { funnelRows, topProducts } from "../services/insights.server";
+import { getShop } from "../services/shops.server";
 
 const PERIODS = [7, 30, 90];
 
@@ -14,10 +14,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
   const asked = Number(new URL(request.url).searchParams.get("days"));
   const days = PERIODS.includes(asked) ? asked : 30;
-  const [rows, products] = await Promise.all([funnelRows(session.shop, days), topProducts(session.shop, days, 10)]);
+  const [rows, products, shop] = await Promise.all([funnelRows(session.shop, days), topProducts(session.shop, days, 10), getShop(session.shop)]);
   const total = summarize(rows);
-  const perDay = total.visitors / days;
-  const rate = total.rates.overall;
   return {
     days,
     total,
@@ -26,7 +24,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     byVisitorType: breakdown(rows, "visitorType"),
     leaks: findLeaks(rows).slice(0, 6),
     products,
-    signal: { perDay, rate, d10: daysToDetect(perDay, 2, rate, 0.1), d20: daysToDetect(perDay, 2, rate, 0.2) },
+    plan: testPlan(total, days, shop),
   };
 };
 
@@ -69,19 +67,18 @@ export default function Insights() {
   const data = useLoaderData<typeof loader>();
   const t = useT();
   const locale = useLocale();
-  const { total, signal } = data;
-  let signalText: string;
-  if (total.visitors === 0) signalText = t("insights.signal.none");
-  else if (signal.d10 === null || signal.d20 === null) signalText = t("insights.signal.low");
-  else {
-    const base = t("insights.signal.text", {
-      perDay: formatNumber(locale, signal.perDay),
-      rate: formatPercent(locale, signal.rate, 2),
-      d10: formatNumber(locale, signal.d10),
-      d20: formatNumber(locale, signal.d20),
-    });
-    signalText = signal.d10 > 60 ? `${base} ${t("insights.signal.low")}` : base;
-  }
+  const { total, plan } = data;
+  const planLines = plan.lines.map((l) =>
+    l.d10 === null || l.d20 === null
+      ? t(`insights.signal.${l.metric}.none`)
+      : t(`insights.signal.${l.metric}`, {
+          perDay: formatNumber(locale, l.perDay),
+          rate: formatPercent(locale, l.rate, 2),
+          d10: formatNumber(locale, l.d10),
+          d20: formatNumber(locale, l.d20),
+        }),
+  );
+  const verdict = t(plan.verdict === "too_low" ? "insights.signal.low" : `insights.signal.${plan.verdict}`, { n: plan.maxDays });
   const steps: Array<[MessageKey, number]> = [
     ["insights.step.visitors", total.visitors],
     ["insights.step.product", total.productViewers],
@@ -176,7 +173,21 @@ export default function Insights() {
       ) : null}
 
       <s-section heading={t("insights.signal")}>
-        <s-paragraph>{signalText}</s-paragraph>
+        {total.visitors === 0 ? (
+          <s-paragraph>{t("insights.signal.none")}</s-paragraph>
+        ) : (
+          <s-stack direction="block" gap="small-200">
+            <s-paragraph>
+              <s-text type="strong">{verdict}</s-text>
+            </s-paragraph>
+            {planLines.map((line) => (
+              <s-paragraph key={line}>{line}</s-paragraph>
+            ))}
+            <s-paragraph>
+              <s-text color="subdued">{t("insights.signal.scope")}</s-text>
+            </s-paragraph>
+          </s-stack>
+        )}
       </s-section>
     </s-page>
   );
