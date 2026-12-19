@@ -233,6 +233,9 @@ Fichiers : `app/lib/stats.ts` (`evidence`), `app/lib/decision.ts`, tests dans `t
      trafic, indicateur, nombre de versions), au rythme des 30 derniers jours, et conseille d'élargir le
      segment ou de mesurer l'ajout au panier quand le test ne pourrait pas conclure. Pas d'estimation pour
      les pages autres que fiche produit et toute la boutique, ni avec un filtre pays (`estimateTest`) ;
+   - fait : la page d'un test en cours dit, dès le premier jour complet, s'il atteindra ses minimums avant
+     sa durée maximum et quel écart (10 %, 20 % ou aucun) peut apparaître à temps ; un test qui finira en
+     « trafic insuffisant » est signalé tôt, le marchand peut l'arrêter (`projectTest`) ;
    - proposition (pas faite) : choisir l'ajout au panier comme métrique par défaut sous un certain trafic
      (l'admin montre les deux durées, sans présélectionner) ;
    - proposition (pas faite) : pousser les recettes qui visent de gros effets ; les petits ajustements

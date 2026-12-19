@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { analyze, chiSquarePValue, daysToDetect, evidence, gammaP, mulberry32, sampleBeta, sampleSizePerArm, sequentialSampleSizePerArm, srmPValue } from "../app/lib/stats";
-import { decide, rolloutHurts, winnerLambda, type DecisionSettings } from "../app/lib/decision";
+import { decide, projectTest, rolloutHurts, winnerLambda, type DecisionSettings } from "../app/lib/decision";
 
 const settings: DecisionSettings = { confidence: 0.95, minVisitors: 400, minConversions: 20, minDays: 7, maxDays: 28 };
 
@@ -199,5 +199,28 @@ describe("decide under continuous monitoring", () => {
     expect(b.probBeatControl).toBeGreaterThanOrEqual(0.95);
     const d = decide({ arms, weights: { control: 50, b: 50 }, control: "control", days: 10, settings });
     expect(d).toMatchObject({ kind: "collecting", reasons: ["not_significant"] });
+  });
+});
+
+describe("projection of a running test", () => {
+  const arms = (n: number, cControl: number, cVariant: number) => [{ key: "control", visitors: n, conversions: cControl }, { key: "b", visitors: n, conversions: cVariant }];
+
+  it("waits for a full day of traffic", () => {
+    expect(projectTest(arms(500, 30, 30), "control", 0.5, settings)).toEqual({ kind: "too_early" });
+    expect(projectTest([], "control", 3, settings)).toEqual({ kind: "too_early" });
+  });
+
+  it("warns early when the minimums cannot be reached by the maximum duration", () => {
+    expect(projectTest(arms(50, 1, 1), "control", 5, settings)).toEqual({ kind: "short_of_minimums", maxDays: 28 });
+    // Enough visitors, too few conversions: 2 in 5 days, about 11 by day 28, 40 needed (20 per version).
+    expect(projectTest(arms(2000, 1, 1), "control", 5, settings)).toEqual({ kind: "short_of_minimums", maxDays: 28 });
+  });
+
+  it("says which differences can show up before the test ends", () => {
+    const fast = projectTest(arms(15_000, 1050, 1060), "control", 3, settings);
+    expect(fast.kind).toBe("on_track");
+    if (fast.kind === "on_track") expect(fast.remaining).toBeGreaterThan(0);
+    expect(projectTest(arms(3000, 210, 220), "control", 3, settings).kind).toBe("bold_only");
+    expect(projectTest(arms(1000, 15, 15), "control", 5, settings)).toEqual({ kind: "unlikely", maxDays: 28 });
   });
 });

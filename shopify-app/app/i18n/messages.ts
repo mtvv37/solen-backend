@@ -288,6 +288,9 @@ export const en = {
   "exp.changes": "Changes",
   "exp.timeline": "History",
   "exp.estimate": "At this pace, about {d} more days to tell apart a ±10% difference.",
+  "exp.projection.bold_only": "At this pace, a ±10% difference would take longer than the {n} days the test lasts: only a difference of about 20% or more can show up in time.",
+  "exp.projection.unlikely": "At this pace, even a ±20% difference would not show up before the test ends at {n} days: it will most likely end with no difference.",
+  "exp.projection.short_of_minimums": "At this pace, this test will not reach its minimum visitors or conversions by day {n}: it will end with “Not enough traffic”. You can stop it now and test a bolder change or a busier page.",
 
   "error.page_busy": "Another test is already running on this page type. Stop it first, or queue this one.",
   "error.kill_switch_on": "Solen is paused. Resume it in Settings first.",
@@ -670,6 +673,9 @@ export const fr: Record<MessageKey, string> = {
   "exp.changes": "Changements",
   "exp.timeline": "Historique",
   "exp.estimate": "À ce rythme, encore environ {d} jours pour départager un écart de ±10 %.",
+  "exp.projection.bold_only": "À ce rythme, un écart de ±10 % prendrait plus que les {n} jours que dure le test : seul un écart d'environ 20 % ou plus peut apparaître à temps.",
+  "exp.projection.unlikely": "À ce rythme, même un écart de ±20 % ne se verrait pas avant la fin du test, à {n} jours : il finira très probablement sans différence.",
+  "exp.projection.short_of_minimums": "À ce rythme, ce test n'atteindra pas ses minimums de visiteurs ou de conversions d'ici le jour {n} : il s'arrêtera en « Trafic insuffisant ». Vous pouvez l'arrêter dès maintenant et tester un changement plus marqué ou une page plus visitée.",
 
   "error.page_busy": "Un autre test tourne déjà sur ce type de page. Arrêtez-le d'abord, ou mettez celui-ci en file.",
   "error.kill_switch_on": "Solen est en pause. Réactivez-le d'abord dans les Réglages.",

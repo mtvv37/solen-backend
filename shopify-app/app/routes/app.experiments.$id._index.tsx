@@ -5,9 +5,9 @@ import { boundary } from "@shopify/shopify-app-react-router/server";
 import db from "../db.server";
 import { authenticate } from "../shopify.server";
 import { formatDateTime, formatNumber, formatPercent, useLocale, useT, type MessageKey } from "../i18n";
-import type { Decision } from "../lib/decision";
+import { projectTest, type Decision } from "../lib/decision";
 import type { Metric } from "../lib/experiment-input";
-import { analyze, daysToDetect, type Analysis } from "../lib/stats";
+import { analyze, type Analysis } from "../lib/stats";
 import type { Op } from "../shared/ops";
 import type { SegmentRule } from "../shared/segments";
 import { experimentDecision } from "../services/evaluate.server";
@@ -38,12 +38,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   let analysis: Analysis | null = decision && "analysis" in decision ? decision.analysis : null;
   if (!analysis && total > 0) analysis = analyze(counts, "control");
 
-  let remaining: number | null = null;
-  if (exp.status === "running" && counts[0].visitors > 0) {
-    const base = counts[0].conversions / counts[0].visitors;
-    const need = daysToDetect(total / Math.max(days, 1), keys.length, base, 0.1);
-    remaining = need === null ? null : Math.max(0, Math.ceil(need - days));
-  }
+  const projection = exp.status === "running" ? projectTest(counts, "control", days, shop) : null;
 
   const secret = process.env.SHOPIFY_API_SECRET || "";
   const previews = secret
@@ -77,7 +72,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     decision: decision ? { kind: decision.kind, reasons: decision.kind === "collecting" ? decision.reasons : [], arm: decision.kind === "winner" ? decision.arm : null, pValue: decision.kind === "srm" ? decision.pValue : null } : null,
     breakdown: exp.startedAt ? await armCountsBy(exp.id, exp.metric as Metric, "device") : [],
     days,
-    remaining,
+    projection,
     previews,
     history: history.map((h) => ({ id: h.id, at: h.at.toISOString(), actor: h.actor, action: h.action })),
     autonomy: shop.autonomy,
@@ -128,6 +123,19 @@ export default function ExperimentDetail() {
         : r === "min_conversions"
           ? t("exp.reason.min_conversions", { n: data.thresholds.minConversions })
           : t("exp.reason.not_significant");
+
+  const projection = data.projection;
+  const projectionText =
+    projection?.kind === "on_track" && projection.remaining > 0
+      ? t("exp.estimate", { d: projection.remaining })
+      : projection?.kind === "bold_only"
+        ? t("exp.projection.bold_only", { n: projection.maxDays })
+        : projection?.kind === "unlikely"
+          ? t("exp.projection.unlikely", { n: projection.maxDays })
+          : projection?.kind === "short_of_minimums"
+            ? t("exp.projection.short_of_minimums", { n: projection.maxDays })
+            : null;
+  const projectionWarns = projection?.kind === "unlikely" || projection?.kind === "short_of_minimums";
 
   let decisionBanner: { tone: "info" | "success" | "warning" | "critical"; text: string } | null = null;
   if (decision?.kind === "collecting") decisionBanner = { tone: "info", text: t("exp.decision.collecting", { reasons: decision.reasons.map(reasonText).join(", ") }) };
@@ -260,7 +268,7 @@ export default function ExperimentDetail() {
           ) : (
             <s-text color="subdued">{t("exp.results.empty")}</s-text>
           )}
-          {data.remaining !== null && data.remaining > 0 ? <s-text color="subdued">{t("exp.estimate", { d: data.remaining })}</s-text> : null}
+          {projectionText ? <s-text tone={projectionWarns ? "caution" : undefined} color={projectionWarns ? undefined : "subdued"}>{projectionText}</s-text> : null}
         </s-stack>
       </s-section>
 

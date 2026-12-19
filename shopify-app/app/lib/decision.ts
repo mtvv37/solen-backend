@@ -8,7 +8,7 @@
 // need always-valid evidence (mSPRT, see stats.ts), whose false alarm rate holds however often
 // it is checked. The posterior stays what the merchant reads.
 
-import { analyze, evidence, srmPValue, type Analysis, type ArmCounts } from "./stats";
+import { analyze, daysToDetect, evidence, srmPValue, type Analysis, type ArmCounts } from "./stats";
 
 export interface DecisionSettings {
   /** Probability that the variant beats control needed to call a winner (0.95). Also sets the
@@ -129,4 +129,36 @@ export function rolloutHurts(on: ArmCounts, holdback: ArmCounts, minHoldbackVisi
   );
   const e = evidence(holdback, on);
   return { hurts: e.logOddsRatio < 0 && e.lambda >= 1 / GUARDRAILS.harmAlpha, analysis };
+}
+
+/** Where a running test is heading at its current pace, so the merchant learns early that it cannot
+ * conclude instead of waiting until maxDays. */
+export type Projection =
+  | { kind: "too_early" }
+  | { kind: "short_of_minimums"; maxDays: number }
+  | { kind: "on_track"; remaining: number }
+  | { kind: "bold_only"; remaining: number | null; maxDays: number }
+  | { kind: "unlikely"; maxDays: number };
+
+export function projectTest(arms: ArmCounts[], control: string, days: number, settings: DecisionSettings): Projection {
+  const controlArm = arms.find((a) => a.key === control);
+  // Less than a day of traffic says little about the pace.
+  if (days < 1 || arms.length < 2 || !controlArm || controlArm.visitors === 0) return { kind: "too_early" };
+  const atEnd = settings.maxDays / days;
+  const conversions = arms.reduce((s, a) => s + a.conversions, 0);
+  if (arms.some((a) => a.visitors * atEnd < settings.minVisitors) || conversions * atEnd < settings.minConversions * arms.length) {
+    return { kind: "short_of_minimums", maxDays: settings.maxDays };
+  }
+  const perDay = arms.reduce((s, a) => s + a.visitors, 0) / days;
+  const base = controlArm.conversions / controlArm.visitors;
+  const finish = (mde: number) => {
+    const need = daysToDetect(perDay, arms.length, base, mde);
+    return need === null ? null : Math.max(need, settings.minDays);
+  };
+  const d10 = finish(0.1);
+  const d20 = finish(0.2);
+  const left = (d: number | null) => (d === null ? null : Math.max(0, Math.ceil(d - days)));
+  if (d10 !== null && d10 <= settings.maxDays) return { kind: "on_track", remaining: left(d10)! };
+  if (d20 !== null && d20 <= settings.maxDays) return { kind: "bold_only", remaining: left(d10), maxDays: settings.maxDays };
+  return { kind: "unlikely", maxDays: settings.maxDays };
 }
