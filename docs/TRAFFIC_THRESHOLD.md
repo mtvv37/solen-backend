@@ -39,7 +39,7 @@ d'une boutique (`prisma/schema.prisma`) :
 - 7 jours minimum, 28 jours maximum.
 
 Le test s'arrête à la première décision : gagnant, arrêt par le garde-fou (« baisse »), pas d'écart à
-28 jours, ou répartition anormale. 400 tests simulés par case du tableau (200 pour la comparaison
+28 jours, trafic insuffisant à 28 jours (minimums pas atteints), ou répartition anormale. 400 tests simulés par case du tableau (200 pour la comparaison
 avant / après), 99 à 100 cases.
 
 Pour que la simulation tienne en minutes, les heures où une décision est impossible (aucune condition
@@ -84,7 +84,7 @@ Vérification toutes les heures, 28 jours maximum.
 | Visiteurs du test / mois | 1 % de base | 2 % de base | 3 % de base | 7 % de base |
 |---|---|---|---|---|
 | 1 000 | 0 % (jamais) | 0 % (jamais) | 0 % (jamais) | 0 % (jamais) |
-| 3 000 | 0 % (jamais) | 0 % (28 j) | 0 % (jamais) | 3 % (22 j) |
+| 3 000 | 0 % (jamais) | 0 % (jamais) | 0 % (jamais) | 3 % (22 j) |
 | 10 000 | 0 % (jamais) | 2 % (22 j) | 5 % (20 j) | 13 % (17 j) |
 | 30 000 | 5 % (22 j) | 12 % (17 j) | 22 % (18 j) | 43 % (14 j) |
 | 100 000 | 20 % (17 j) | 40 % (16 j) | 56 % (15 j) | 89 % (10 j) |
@@ -119,21 +119,24 @@ Vérification toutes les heures, 28 jours maximum.
 | 30 000 | 4 % | 11 % | 19 % | 46 % |
 | 100 000 | 20 % | 44 % | 61 % | 94 % |
 
-**Tests toujours en cours après 28 jours** (minimums de visiteurs ou de conversions pas atteints), aucun effet réel
+**Tests arrêtés à 28 jours faute de trafic** (minimums de visiteurs ou de conversions pas atteints), aucun effet réel
 
-| Visiteurs du test / mois | 1 % de base : à 28 j / à 90 j | 2 % de base : à 28 j / à 90 j | 3 % de base : à 28 j / à 90 j | 7 % de base : à 28 j / à 90 j |
+| Visiteurs du test / mois | 1 % de base | 2 % de base | 3 % de base | 7 % de base |
 |---|---|---|---|---|
-| 1 000 | 99 % / 94 % | 99 % / 0 % | 99 % / 0 % | 0 % / 0 % |
-| 3 000 | 99 % / 0 % | 1 % / 0 % | 0 % / 0 % | 0 % / 0 % |
-| 10 000 | 0 % / 0 % | 0 % / 0 % | 0 % / 0 % | 0 % / 0 % |
-| 30 000 | 0 % / 0 % | 0 % / 0 % | 0 % / 0 % | 0 % / 0 % |
-| 100 000 | 0 % / 0 % | 0 % / 0 % | 0 % / 0 % | 0 % / 0 % |
+| 1 000 | 99 % | 99 % | 98 % | 0 % |
+| 3 000 | 97 % | 1 % | 0 % | 0 % |
+| 10 000 | 0 % | 0 % | 0 % | 0 % |
+| 30 000 | 0 % | 0 % | 0 % | 0 % |
+| 100 000 | 0 % | 0 % | 0 % | 0 % |
 <!-- TABLES:END -->
 
 Lecture :
 
 - **Lignes 1 000 et 3 000** : un test n'atteint souvent même pas ses minimums (20 conversions par version)
-  en 28 jours. Il reste alors en collecte, au-delà des 28 jours (dernier tableau), et occupe la page.
+  en 28 jours. Il s'arrête alors à 28 jours en « trafic insuffisant » (dernier tableau) : l'original
+  reste et la page est libre pour un autre test. Avant le 19/12/2026, il restait en collecte au-delà des
+  28 jours et occupait la page : à 1 000 visiteurs par mois et 1 % de base, 94 % des tests étaient encore
+  en cours au bout de 90 jours (version précédente de cette simulation, dans l'historique git).
 - **Fausses alertes** (aucun effet réel) : 5 % au plus par case, comme prévu par la règle.
 - **Le garde-fou contre une vraie baisse de 10 %** n'arrête le test qu'à fort trafic. Une baisse plus
   forte est arrêtée plus vite. Le coût d'une baisse de 10 % non détectée reste borné : la moitié du
@@ -188,7 +191,8 @@ C'est exactement ce que Solen promet d'éviter (« AI proposes. Reality decides.
 
 ## La correction
 
-Fichiers : `app/lib/stats.ts` (`evidence`), `app/lib/decision.ts`, tests dans `test/stats.test.ts`.
+Fichiers : `app/lib/stats.ts` (`evidence`), `app/lib/decision.ts`, tests dans `test/stats.test.ts` et
+`test/server.test.ts`.
 
 - **Une preuve toujours valide** : le test séquentiel par rapport de vraisemblance mélangé (mSPRT) de
   Johari, Koomen, Pekelis et Walsh, sur le log du rapport des cotes. Quel que soit le nombre de
@@ -201,6 +205,9 @@ Fichiers : `app/lib/stats.ts` (`evidence`), `app/lib/decision.ts`, tests dans `t
   témoin, vérifié toutes les heures tant que le déploiement vit.
 - **Durées affichées dans l'admin** (« Assez de trafic pour tester ? ») : calculées pour cette règle, plus
   pour un test lu une seule fois. Elles s'allongent d'environ 1,7 à 1,9 fois.
+- **Fin « trafic insuffisant »** (19/12/2026) : à 28 jours, un test qui n'a pas atteint ses minimums
+  s'arrête, l'original reste, et l'admin conseille un changement plus marqué, une page plus visitée ou
+  l'ajout au panier comme métrique. Le garde-fou contre une baisse continue de s'appliquer avant.
 - Ce que le marchand lit ne change pas : probabilité de battre l'original, intervalle de hausse. La raison
   « il manque : un écart net, qui tient malgré les vérifications toutes les heures » explique qu'un test
   à 96 % ne soit pas encore déclaré gagnant.
@@ -213,12 +220,13 @@ Fichiers : `app/lib/stats.ts` (`evidence`), `app/lib/decision.ts`, tests dans `t
 2. **ICP** : le bas de la fourchette de `GTM_STRATEGY.md` (20 000 visiteurs par mois sur la boutique) ne
    peut pas faire de tests A/B qui concluent en 4 semaines. Pour ces boutiques, la valeur de Solen est
    l'observation et le choix de quoi tester, pas le test. À dire clairement dans l'offre.
-3. **Produit, propositions (pas faites)** :
-   - choisir l'ajout au panier comme métrique par défaut sous un certain trafic (l'admin le conseille
-     déjà dans « Assez de trafic pour tester ? », sans le présélectionner) ;
-   - un test qui n'atteint pas ses minimums à 28 jours devrait finir en « pas assez de trafic » au lieu
+3. **Produit** :
+   - fait : un test qui n'atteint pas ses minimums à 28 jours se termine en « trafic insuffisant » au lieu
      de bloquer la page pendant des mois (dernier tableau) ;
-   - pousser les recettes qui visent de gros effets ; les petits ajustements ne se mesurent pas.
+   - proposition (pas faite) : choisir l'ajout au panier comme métrique par défaut sous un certain trafic
+     (l'admin le conseille déjà dans « Assez de trafic pour tester ? », sans le présélectionner) ;
+   - proposition (pas faite) : pousser les recettes qui visent de gros effets ; les petits ajustements
+     ne se mesurent pas.
 4. **Communication** : ne jamais promettre de test concluant sous ces seuils. Un test qui dit « pas
    encore » est un bon résultat ; un faux gagnant détruit la confiance.
 
@@ -226,7 +234,7 @@ Fichiers : `app/lib/stats.ts` (`evidence`), `app/lib/decision.ts`, tests dans `t
 
 ```
 cd shopify-app
-npx vite-node scripts/run-simulation.ts -- --rule v2 --runs 400 --out v2-grid.json
+npx vite-node scripts/run-simulation.ts -- --rule v2 --runs 400 --horizon 28 --out v2-grid.json
 npx vite-node scripts/run-simulation.ts -- --rule v1 --cells comparison --horizon 28 --runs 200 --out cmp-v1.json
 npx vite-node scripts/run-simulation.ts -- --rule v2 --cells comparison --horizon 28 --runs 200 --out cmp-v2.json
 node scripts/simulation-tables.mjs v2-grid.json cmp-v1.json cmp-v2.json

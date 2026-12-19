@@ -121,6 +121,22 @@ describe("decide", () => {
     expect(d.kind).toBe("no_difference");
   });
 
+  it("ends for lack of traffic at the maximum duration, not before", () => {
+    const thin = [{ key: "control", visitors: 350, conversions: 4 }, { key: "b", visitors: 340, conversions: 6 }];
+    const early = decide({ arms: thin, weights, control: "control", days: 27.9, settings });
+    expect(early.kind).toBe("collecting");
+    const late = decide({ arms: thin, weights, control: "control", days: 28, settings });
+    expect(late.kind).toBe("not_enough_traffic");
+    if (late.kind === "not_enough_traffic") expect(late.reasons).toEqual(["min_visitors", "min_conversions"]);
+    const empty = decide({ arms: [{ key: "control", visitors: 0, conversions: 0 }, { key: "b", visitors: 0, conversions: 0 }], weights, control: "control", days: 30, settings });
+    expect(empty).toMatchObject({ kind: "not_enough_traffic", reasons: ["min_visitors"], analysis: null });
+  });
+
+  it("still stops a harmful variant at the maximum duration, even below the minimums", () => {
+    const d = decide({ arms: [{ key: "control", visitors: 390, conversions: 80 }, { key: "b", visitors: 390, conversions: 20 }], weights, control: "control", days: 28, settings });
+    expect(d).toMatchObject({ kind: "harmful", arms: ["b"] });
+  });
+
   it("refuses to conclude on a broken split", () => {
     const d = decide({ arms: [{ key: "control", visitors: 4000, conversions: 120 }, { key: "b", visitors: 5000, conversions: 200 }], weights, control: "control", days: 10, settings });
     expect(d.kind).toBe("srm");

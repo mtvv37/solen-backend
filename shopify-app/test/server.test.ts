@@ -270,6 +270,22 @@ describe.skipIf(!hasDb)("with PostgreSQL", () => {
     expect(fake.lastConfig().r[0].seg).toBeUndefined();
   });
 
+  it("ends a test that is still short of visitors at the maximum duration, and frees the page", async () => {
+    await ensureShop(SHOP);
+    const exp = await createExperiment(SHOP, input());
+    const started = new Date(Date.now() - 29 * DAY);
+    await transitionExperiment(SHOP, exp.id, "start", { now: started });
+    await seedArms(exp.id, "x", [{ arm: "control", visitors: 120, conversions: 3 }, { arm: "b", visitors: 115, conversions: 4 }], started);
+    const fake = fakeAdmin();
+    const report = await evaluateShop(SHOP, { admin: fake.admin });
+    expect(report.actions).toEqual([`not_enough_traffic:${exp.id}`]);
+    const done = await db.experiment.findUniqueOrThrow({ where: { id: exp.id } });
+    expect(done).toMatchObject({ status: "completed", outcome: "not_enough_traffic", winner: null });
+    expect(await db.rollout.count({ where: { experimentId: exp.id } })).toBe(0);
+    expect(await db.auditLog.count({ where: { shopId: SHOP, action: "experiment.completed_not_enough_traffic" } })).toBe(1);
+    expect(fake.lastConfig().x).toEqual([]);
+  });
+
   it("autopilot: ships standard winners, starts the queue, stops harmful variants, reverts harmful rollouts", async () => {
     await ensureShop(SHOP);
     await db.shop.update({ where: { id: SHOP }, data: { autonomy: "autopilot" } });

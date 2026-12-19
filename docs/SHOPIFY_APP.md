@@ -41,7 +41,8 @@ le marchand l'a autorisé, toujours avec un groupe témoin et un arrêt automati
 - **Interrupteur d'arrêt** : retire tous les tests et déploiements de la boutique d'un coup.
 - **Historique** : chaque action, du marchand ou de Solen, est journalisée.
 - **Règles de décision par défaut** (modifiables) :
-  - 7 jours minimum, 28 jours maximum ;
+  - 7 jours minimum, 28 jours maximum ; à 28 jours, un test qui n'a pas atteint ses minimums s'arrête
+    en « trafic insuffisant » et l'original reste (avant le 19/12/2026, il restait en collecte) ;
   - 400 visiteurs et 20 conversions minimum par version ;
   - 95 % de chance de battre l'original ;
   - perte attendue de 0,5 % au plus ;

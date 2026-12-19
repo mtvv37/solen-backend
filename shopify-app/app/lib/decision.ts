@@ -46,6 +46,9 @@ export type Decision =
   | { kind: "winner"; arm: string; analysis: Analysis }
   | { kind: "harmful"; arms: string[]; analysis: Analysis }
   | { kind: "no_difference"; analysis: Analysis }
+  /** Past maxDays without reaching the minimum visitors or conversions: the test cannot conclude
+   * at this traffic, so it ends instead of holding the page for months. */
+  | { kind: "not_enough_traffic"; reasons: CollectingReason[]; analysis: Analysis | null }
   | { kind: "srm"; pValue: number };
 
 export interface DecisionInput {
@@ -66,7 +69,9 @@ export function decide(input: DecisionInput): Decision {
     );
     if (p < GUARDRAILS.srmPValue) return { kind: "srm", pValue: p };
   }
-  if (arms.length < 2 || total === 0) return { kind: "collecting", reasons: ["min_visitors"], analysis: null };
+  if (arms.length < 2 || total === 0) {
+    return days >= settings.maxDays ? { kind: "not_enough_traffic", reasons: ["min_visitors"], analysis: null } : { kind: "collecting", reasons: ["min_visitors"], analysis: null };
+  }
 
   const analysis = analyze(arms, control);
   const controlArm = analysis.arms.find((a) => a.key === control)!;
@@ -91,7 +96,10 @@ export function decide(input: DecisionInput): Decision {
     .map((v) => v.key);
   if (harmful.length) return { kind: "harmful", arms: harmful, analysis };
 
-  if (!ready) return { kind: "collecting", reasons, analysis };
+  if (!ready) {
+    // min_days cannot be among the reasons at maxDays: settings keep maxDays >= minDays.
+    return days >= settings.maxDays ? { kind: "not_enough_traffic", reasons, analysis } : { kind: "collecting", reasons, analysis };
+  }
 
   const threshold = winnerLambda(settings.confidence, variants.length);
   const best = variants.reduce((a, b) => ((b.probBeatControl ?? 0) > (a.probBeatControl ?? 0) ? b : a));

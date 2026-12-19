@@ -83,8 +83,8 @@ function ready(arms: ArmCounts[], days: number, settings: DecisionSettings): boo
 
 function mayDecideV2(arms: ArmCounts[], days: number, settings: DecisionSettings): boolean {
   const [c, b] = arms;
-  // Past maxDays a test only ends once it is ready; until then decide() keeps collecting.
-  if (days >= settings.maxDays && ready(arms, days, settings)) return true;
+  // Past maxDays every test ends: no_difference when ready, not_enough_traffic otherwise.
+  if (days >= settings.maxDays) return true;
   if (c.visitors + b.visitors >= GUARDRAILS.srmMinVisitors && srmPValue([c.visitors, b.visitors], [50, 50]) < GUARDRAILS.srmPValue) return true;
   // Harm needs both arms at harmMinVisitors, a winner both at minVisitors (higher).
   if (Math.min(c.visitors, b.visitors) < Math.min(GUARDRAILS.harmMinVisitors, settings.minVisitors)) return false;
@@ -122,7 +122,7 @@ export interface Cell {
   lift: number;
 }
 
-export type Outcome = "winner" | "harmful" | "no_difference" | "srm" | "still_collecting";
+export type Outcome = "winner" | "harmful" | "no_difference" | "not_enough_traffic" | "srm" | "still_collecting";
 
 export interface RunResult {
   outcome: Outcome;
@@ -168,6 +168,7 @@ export function simulateRun(
     if (decision.kind === "harmful") return { outcome: "harmful", day: days };
     if (decision.kind === "srm") return { outcome: "srm", day: days };
     if (decision.kind === "no_difference") return { outcome: "no_difference", day: days };
+    if (decision.kind === "not_enough_traffic") return { outcome: "not_enough_traffic", day: days };
   }
   return { outcome: "still_collecting", day: null };
 }
@@ -181,7 +182,7 @@ export interface CellSummary extends Cell {
   medianWinnerDay: number | null;
 }
 
-const OUTCOMES: Outcome[] = ["winner", "harmful", "no_difference", "srm", "still_collecting"];
+const OUTCOMES: Outcome[] = ["winner", "harmful", "no_difference", "not_enough_traffic", "srm", "still_collecting"];
 
 function median(values: number[]): number | null {
   if (!values.length) return null;

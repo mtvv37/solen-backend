@@ -80,6 +80,8 @@ engagement à la fin.
   niveaux.
 - Un bouton met Solen en pause : tous les changements disparaissent de la boutique aussitôt.
 - Une version qui fait baisser les ventes est arrêtée automatiquement.
+- Un test qui n'a pas assez de visiteurs pour conclure s'arrête au bout de 28 jours, avec le résultat
+  « trafic insuffisant » : l'original reste et la page ne reste pas bloquée.
 - Rien n'est écrit dans le thème : tout passe par l'intégration d'app, que Shopify retire à la
   désinstallation.
 - Données hébergées dans l'UE, aucune donnée qui identifie directement un client (voir la politique).

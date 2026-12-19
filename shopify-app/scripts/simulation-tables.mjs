@@ -35,11 +35,11 @@ function gridTables(grid) {
   for (const m of monthly) {
     out.push(`| ${fmt(m)} | ${bases.map((b) => { const c = find(m, b, -0.1); return c ? pct(c.by28.harmful) : "-"; }).join(" | ")} |`);
   }
-  out.push(`\n**Tests toujours en cours après 28 jours** (minimums de visiteurs ou de conversions pas atteints), aucun effet réel\n`);
-  out.push(`| Visiteurs du test / mois | ${bases.map((b) => `${pct(b)} de base : à 28 j / à ${grid.horizonDays} j`).join(" | ")} |`);
+  out.push(`\n**Tests arrêtés à 28 jours faute de trafic** (minimums de visiteurs ou de conversions pas atteints), aucun effet réel\n`);
+  out.push(`| Visiteurs du test / mois | ${bases.map((b) => `${pct(b)} de base`).join(" | ")} |`);
   out.push(`|---|${bases.map(() => "---").join("|")}|`);
   for (const m of monthly) {
-    out.push(`| ${fmt(m)} | ${bases.map((b) => { const c = find(m, b, 0); return c ? `${pct(c.by28.still_collecting)} / ${pct(c.byHorizon.still_collecting)}` : "-"; }).join(" | ")} |`);
+    out.push(`| ${fmt(m)} | ${bases.map((b) => { const c = find(m, b, 0); return c ? pct(c.by28.not_enough_traffic ?? 0) : "-"; }).join(" | ")} |`);
   }
   return out.join("\n");
 }

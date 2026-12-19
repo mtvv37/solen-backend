@@ -137,6 +137,7 @@ export default function ExperimentDetail() {
   }
   if (decision?.kind === "harmful") decisionBanner = { tone: "critical", text: t("exp.decision.harmful", { metric: metricName }) };
   if (decision?.kind === "no_difference") decisionBanner = { tone: "info", text: t("exp.decision.no_difference", { n: Math.round(data.days) }) };
+  if (decision?.kind === "not_enough_traffic") decisionBanner = { tone: "warning", text: t("exp.decision.not_enough_traffic", { n: Math.round(data.days) }) };
   if (decision?.kind === "srm") decisionBanner = { tone: "critical", text: t("exp.decision.srm", { p: (decision.pValue ?? 0).toExponential(1) }) };
 
   const canStart = exp.status === "draft" || exp.status === "queued";

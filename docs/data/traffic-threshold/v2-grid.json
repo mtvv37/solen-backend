@@ -1,2215 +1,2415 @@
 {
- "rule": "v2",
- "checkHours": 1,
- "horizonDays": 90,
- "runs": 400,
- "settings": {
-  "confidence": 0.95,
-  "minVisitors": 400,
-  "minConversions": 20,
-  "minDays": 7,
-  "maxDays": 28
- },
- "cells": [
-  {
-   "monthly": 1000,
-   "base": 0.01,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0,
-    "srm": 0.005,
-    "still_collecting": 0.995
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.02,
-    "srm": 0.01,
-    "still_collecting": 0.97
-   },
-   "medianDecisionDay": 83,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.01,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0,
-    "srm": 0.0175,
-    "still_collecting": 0.9825
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.0825,
-    "srm": 0.03,
-    "still_collecting": 0.8875
-   },
-   "medianDecisionDay": 82.625,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.02,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.0025,
-    "srm": 0.0075,
-    "still_collecting": 0.99
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9875,
-    "srm": 0.01,
-    "still_collecting": 0.0025
-   },
-   "medianDecisionDay": 60,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.02,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0,
-    "srm": 0.0075,
-    "still_collecting": 0.9925
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9925,
-    "srm": 0.0075,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 53.4375,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.03,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.0325,
-    "srm": 0.0075,
-    "still_collecting": 0.96
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9925,
-    "srm": 0.0075,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 38.75,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.07,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.985,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.985,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.07,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9775,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9775,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.01,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.01,
-    "srm": 0.005,
-    "still_collecting": 0.985
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.995,
-    "srm": 0.005,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 39.58333333333333,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.01,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.0625,
-    "srm": 0.02,
-    "still_collecting": 0.9175
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9775,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 36.14583333333333,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.02,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9725,
-    "srm": 0.025,
-    "still_collecting": 0.0025
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.975,
-    "srm": 0.025,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.03,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.985,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.985,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.03,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.98,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.98,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.07,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0.005,
-    "harmful": 0.005,
-    "no_difference": 0.9775,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.005,
-    "harmful": 0.005,
-    "no_difference": 0.9775,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 21.166666666666668
-  },
-  {
-   "monthly": 3000,
-   "base": 0.07,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0.09,
-    "harmful": 0,
-    "no_difference": 0.89,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.09,
-    "harmful": 0,
-    "no_difference": 0.89,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 21.541666666666664
-  },
-  {
-   "monthly": 10000,
-   "base": 0.01,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0025,
-    "harmful": 0,
-    "no_difference": 0.9675,
-    "srm": 0.03,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0025,
-    "harmful": 0,
-    "no_difference": 0.9675,
-    "srm": 0.03,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 23.125
-  },
-  {
-   "monthly": 10000,
-   "base": 0.02,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0.035,
-    "no_difference": 0.945,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0.035,
-    "no_difference": 0.945,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 10000,
-   "base": 0.02,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0225,
-    "harmful": 0,
-    "no_difference": 0.9625,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0225,
-    "harmful": 0,
-    "no_difference": 0.9625,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 22.041666666666668
-  },
-  {
-   "monthly": 10000,
-   "base": 0.03,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0125,
-    "harmful": 0.01,
-    "no_difference": 0.95,
-    "srm": 0.0275,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0125,
-    "harmful": 0.01,
-    "no_difference": 0.95,
-    "srm": 0.0275,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 21.916666666666668
-  },
-  {
-   "monthly": 10000,
-   "base": 0.03,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0.17,
-    "harmful": 0.0025,
-    "no_difference": 0.7925,
-    "srm": 0.035,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.17,
-    "harmful": 0.0025,
-    "no_difference": 0.7925,
-    "srm": 0.035,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 19.833333333333332
-  },
-  {
-   "monthly": 10000,
-   "base": 0.07,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0.055,
-    "harmful": 0.0025,
-    "no_difference": 0.915,
-    "srm": 0.0275,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.055,
-    "harmful": 0.0025,
-    "no_difference": 0.915,
-    "srm": 0.0275,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 15.645833333333332
-  },
-  {
-   "monthly": 30000,
-   "base": 0.01,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0.0425,
-    "no_difference": 0.9375,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0.0425,
-    "no_difference": 0.9375,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 30000,
-   "base": 0.01,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0525,
-    "harmful": 0.0025,
-    "no_difference": 0.9275,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0525,
-    "harmful": 0.0025,
-    "no_difference": 0.9275,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 21.75
-  },
-  {
-   "monthly": 30000,
-   "base": 0.02,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0.005,
-    "harmful": 0.0175,
-    "no_difference": 0.9625,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.005,
-    "harmful": 0.0175,
-    "no_difference": 0.9625,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 9.520833333333334
-  },
-  {
-   "monthly": 30000,
-   "base": 0.02,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0.3975,
-    "harmful": 0,
-    "no_difference": 0.5875,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.3975,
-    "harmful": 0,
-    "no_difference": 0.5875,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 16.333333333333332
-  },
-  {
-   "monthly": 30000,
-   "base": 0.03,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0625,
-    "harmful": 0.0075,
-    "no_difference": 0.9175,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0625,
-    "harmful": 0.0075,
-    "no_difference": 0.9175,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 13.375
-  },
-  {
-   "monthly": 30000,
-   "base": 0.07,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0.455,
-    "no_difference": 0.53,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0.455,
-    "no_difference": 0.53,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 30000,
-   "base": 0.07,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0.4325,
-    "harmful": 0,
-    "no_difference": 0.5575,
-    "srm": 0.01,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.4325,
-    "harmful": 0,
-    "no_difference": 0.5575,
-    "srm": 0.01,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 14.291666666666666
-  },
-  {
-   "monthly": 100000,
-   "base": 0.01,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0.01,
-    "harmful": 0.03,
-    "no_difference": 0.935,
-    "srm": 0.025,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.01,
-    "harmful": 0.03,
-    "no_difference": 0.935,
-    "srm": 0.025,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 10.083333333333332
-  },
-  {
-   "monthly": 100000,
-   "base": 0.01,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0.6825,
-    "harmful": 0,
-    "no_difference": 0.3025,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.6825,
-    "harmful": 0,
-    "no_difference": 0.3025,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 17.1875,
-   "medianWinnerDay": 13.75
-  },
-  {
-   "monthly": 100000,
-   "base": 0.02,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0.1225,
-    "harmful": 0.0025,
-    "no_difference": 0.855,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.1225,
-    "harmful": 0.0025,
-    "no_difference": 0.855,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 12.833333333333334
-  },
-  {
-   "monthly": 100000,
-   "base": 0.03,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0.6075,
-    "no_difference": 0.37,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0.6075,
-    "no_difference": 0.37,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 21.708333333333332,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 100000,
-   "base": 0.03,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0.56,
-    "harmful": 0,
-    "no_difference": 0.4175,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.56,
-    "harmful": 0,
-    "no_difference": 0.4175,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 24.270833333333336,
-   "medianWinnerDay": 14.9375
-  },
-  {
-   "monthly": 100000,
-   "base": 0.07,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0.02,
-    "harmful": 0.0225,
-    "no_difference": 0.93,
-    "srm": 0.0275,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.02,
-    "harmful": 0.0225,
-    "no_difference": 0.93,
-    "srm": 0.0275,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 9.479166666666668
-  },
-  {
-   "monthly": 100000,
-   "base": 0.07,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0.9875,
-    "harmful": 0,
-    "no_difference": 0,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.9875,
-    "harmful": 0,
-    "no_difference": 0,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 7,
-   "medianWinnerDay": 7
-  },
-  {
-   "monthly": 1000,
-   "base": 0.01,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0,
-    "srm": 0.0125,
-    "still_collecting": 0.9875
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.045,
-    "srm": 0.02,
-    "still_collecting": 0.935
-   },
-   "medianDecisionDay": 83.9375,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.01,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0,
-    "srm": 0.02,
-    "still_collecting": 0.98
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.12,
-    "srm": 0.0225,
-    "still_collecting": 0.8575
-   },
-   "medianDecisionDay": 82.83333333333333,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.02,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0,
-    "srm": 0.01,
-    "still_collecting": 0.99
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.985,
-    "srm": 0.0125,
-    "still_collecting": 0.0025
-   },
-   "medianDecisionDay": 57.916666666666664,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.03,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.01,
-    "srm": 0.015,
-    "still_collecting": 0.975
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.985,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 42.08333333333333,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.03,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.04,
-    "srm": 0.0075,
-    "still_collecting": 0.9525
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9875,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 38.45833333333333,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.07,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9875,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9875,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.07,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0.005,
-    "harmful": 0,
-    "no_difference": 0.99,
-    "srm": 0.005,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.005,
-    "harmful": 0,
-    "no_difference": 0.99,
-    "srm": 0.005,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 26.958333333333336
-  },
-  {
-   "monthly": 3000,
-   "base": 0.01,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.0225,
-    "srm": 0.02,
-    "still_collecting": 0.9575
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9775,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 37.708333333333336,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.02,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.96,
-    "srm": 0.02,
-    "still_collecting": 0.02
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.98,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.02,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0025,
-    "harmful": 0,
-    "no_difference": 0.9825,
-    "srm": 0.0125,
-    "still_collecting": 0.0025
-   },
-   "byHorizon": {
-    "winner": 0.0025,
-    "harmful": 0,
-    "no_difference": 0.985,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 27.5
-  },
-  {
-   "monthly": 3000,
-   "base": 0.03,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.98,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.98,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.03,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0.005,
-    "harmful": 0,
-    "no_difference": 0.9875,
-    "srm": 0.0075,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.005,
-    "harmful": 0,
-    "no_difference": 0.9875,
-    "srm": 0.0075,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 24.604166666666668
-  },
-  {
-   "monthly": 3000,
-   "base": 0.07,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0175,
-    "harmful": 0.0025,
-    "no_difference": 0.9675,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0175,
-    "harmful": 0.0025,
-    "no_difference": 0.9675,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 19.25
-  },
-  {
-   "monthly": 10000,
-   "base": 0.01,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9925,
-    "srm": 0.0075,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9925,
-    "srm": 0.0075,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 10000,
-   "base": 0.01,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9775,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9775,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 10000,
-   "base": 0.02,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0025,
-    "harmful": 0.005,
-    "no_difference": 0.9725,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0025,
-    "harmful": 0.005,
-    "no_difference": 0.9725,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 14.416666666666666
-  },
-  {
-   "monthly": 10000,
-   "base": 0.02,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0.095,
-    "harmful": 0,
-    "no_difference": 0.8875,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.095,
-    "harmful": 0,
-    "no_difference": 0.8875,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 18.645833333333336
-  },
-  {
-   "monthly": 10000,
-   "base": 0.03,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0225,
-    "harmful": 0,
-    "no_difference": 0.9475,
-    "srm": 0.03,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0225,
-    "harmful": 0,
-    "no_difference": 0.9475,
-    "srm": 0.03,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 14.291666666666666
-  },
-  {
-   "monthly": 10000,
-   "base": 0.07,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0.1325,
-    "no_difference": 0.8425,
-    "srm": 0.025,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0.1325,
-    "no_difference": 0.8425,
-    "srm": 0.025,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 10000,
-   "base": 0.07,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0.1325,
-    "harmful": 0.0025,
-    "no_difference": 0.85,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.1325,
-    "harmful": 0.0025,
-    "no_difference": 0.85,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 16.666666666666668
-  },
-  {
-   "monthly": 30000,
-   "base": 0.01,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0.005,
-    "harmful": 0.0025,
-    "no_difference": 0.985,
-    "srm": 0.0075,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.005,
-    "harmful": 0.0025,
-    "no_difference": 0.985,
-    "srm": 0.0075,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 18.875
-  },
-  {
-   "monthly": 30000,
-   "base": 0.01,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0.1525,
-    "harmful": 0,
-    "no_difference": 0.8325,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.1525,
-    "harmful": 0,
-    "no_difference": 0.8325,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 19.5
-  },
-  {
-   "monthly": 30000,
-   "base": 0.02,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0425,
-    "harmful": 0.015,
-    "no_difference": 0.9175,
-    "srm": 0.025,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0425,
-    "harmful": 0.015,
-    "no_difference": 0.9175,
-    "srm": 0.025,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 16.333333333333332
-  },
-  {
-   "monthly": 30000,
-   "base": 0.03,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0.19,
-    "no_difference": 0.7875,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0.19,
-    "no_difference": 0.7875,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 30000,
-   "base": 0.03,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0.2225,
-    "harmful": 0,
-    "no_difference": 0.755,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.2225,
-    "harmful": 0,
-    "no_difference": 0.755,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 17.833333333333332
-  },
-  {
-   "monthly": 30000,
-   "base": 0.07,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0425,
-    "harmful": 0.025,
-    "no_difference": 0.9175,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0425,
-    "harmful": 0.025,
-    "no_difference": 0.9175,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 12.833333333333334
-  },
-  {
-   "monthly": 30000,
-   "base": 0.07,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0.9325,
-    "harmful": 0,
-    "no_difference": 0.05,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.9325,
-    "harmful": 0,
-    "no_difference": 0.05,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 10.104166666666668,
-   "medianWinnerDay": 9.833333333333334
-  },
-  {
-   "monthly": 100000,
-   "base": 0.01,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0575,
-    "harmful": 0.005,
-    "no_difference": 0.92,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0575,
-    "harmful": 0.005,
-    "no_difference": 0.92,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 11.833333333333334
-  },
-  {
-   "monthly": 100000,
-   "base": 0.02,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0.4425,
-    "no_difference": 0.5275,
-    "srm": 0.03,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0.4425,
-    "no_difference": 0.5275,
-    "srm": 0.03,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 100000,
-   "base": 0.02,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0.4,
-    "harmful": 0.0025,
-    "no_difference": 0.5775,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.4,
-    "harmful": 0.0025,
-    "no_difference": 0.5775,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 15.5625
-  },
-  {
-   "monthly": 100000,
-   "base": 0.03,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0275,
-    "harmful": 0.05,
-    "no_difference": 0.9175,
-    "srm": 0.005,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0275,
-    "harmful": 0.05,
-    "no_difference": 0.9175,
-    "srm": 0.005,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 8.5
-  },
-  {
-   "monthly": 100000,
-   "base": 0.03,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0.9725,
-    "harmful": 0,
-    "no_difference": 0.005,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.9725,
-    "harmful": 0,
-    "no_difference": 0.005,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 7.479166666666666,
-   "medianWinnerDay": 7.541666666666667
-  },
-  {
-   "monthly": 100000,
-   "base": 0.07,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0.31,
-    "harmful": 0.0025,
-    "no_difference": 0.6575,
-    "srm": 0.03,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.31,
-    "harmful": 0.0025,
-    "no_difference": 0.6575,
-    "srm": 0.03,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 16.020833333333336
-  },
-  {
-   "monthly": 1000,
-   "base": 0.01,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0,
-    "srm": 0.0025,
-    "still_collecting": 0.9975
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.0625,
-    "srm": 0.0175,
-    "still_collecting": 0.92
-   },
-   "medianDecisionDay": 83.1875,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.02,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0,
-    "srm": 0.02,
-    "still_collecting": 0.98
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.965,
-    "srm": 0.025,
-    "still_collecting": 0.01
-   },
-   "medianDecisionDay": 61.58333333333333,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.02,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0,
-    "srm": 0.01,
-    "still_collecting": 0.99
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.985,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 56.291666666666664,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.03,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.005,
-    "srm": 0.01,
-    "still_collecting": 0.985
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.99,
-    "srm": 0.01,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 40,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.03,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.0575,
-    "srm": 0.0025,
-    "still_collecting": 0.94
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.995,
-    "srm": 0.005,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 35.85416666666667,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 1000,
-   "base": 0.07,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.99,
-    "srm": 0.01,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.99,
-    "srm": 0.01,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.01,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.0075,
-    "srm": 0.0075,
-    "still_collecting": 0.985
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9925,
-    "srm": 0.0075,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 41.52083333333333,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.01,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.045,
-    "srm": 0.025,
-    "still_collecting": 0.93
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.97,
-    "srm": 0.03,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 37.6875,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.02,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9775,
-    "srm": 0.0125,
-    "still_collecting": 0.01
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9875,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.02,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.9825,
-    "srm": 0.015,
-    "still_collecting": 0.0025
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.985,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.03,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.98,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0,
-    "no_difference": 0.98,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.07,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0.0425,
-    "no_difference": 0.9425,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0.0425,
-    "no_difference": 0.9425,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 3000,
-   "base": 0.07,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0.025,
-    "harmful": 0,
-    "no_difference": 0.9625,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.025,
-    "harmful": 0,
-    "no_difference": 0.9625,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 22.395833333333336
-  },
-  {
-   "monthly": 10000,
-   "base": 0.01,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0025,
-    "harmful": 0,
-    "no_difference": 0.9825,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0025,
-    "harmful": 0,
-    "no_difference": 0.9825,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 22.291666666666668
-  },
-  {
-   "monthly": 10000,
-   "base": 0.01,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0125,
-    "harmful": 0,
-    "no_difference": 0.9625,
-    "srm": 0.025,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0125,
-    "harmful": 0,
-    "no_difference": 0.9625,
-    "srm": 0.025,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 25.208333333333332
-  },
-  {
-   "monthly": 10000,
-   "base": 0.02,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0.005,
-    "harmful": 0,
-    "no_difference": 0.98,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.005,
-    "harmful": 0,
-    "no_difference": 0.98,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 20.416666666666664
-  },
-  {
-   "monthly": 10000,
-   "base": 0.03,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0025,
-    "harmful": 0.035,
-    "no_difference": 0.945,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0025,
-    "harmful": 0.035,
-    "no_difference": 0.945,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 11.833333333333334
-  },
-  {
-   "monthly": 10000,
-   "base": 0.03,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0525,
-    "harmful": 0,
-    "no_difference": 0.9275,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0525,
-    "harmful": 0,
-    "no_difference": 0.9275,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 19.833333333333332
-  },
-  {
-   "monthly": 10000,
-   "base": 0.07,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0.01,
-    "harmful": 0.03,
-    "no_difference": 0.945,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.01,
-    "harmful": 0.03,
-    "no_difference": 0.945,
-    "srm": 0.015,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 12.125
-  },
-  {
-   "monthly": 10000,
-   "base": 0.07,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0.52,
-    "harmful": 0,
-    "no_difference": 0.475,
-    "srm": 0.005,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.52,
-    "harmful": 0,
-    "no_difference": 0.475,
-    "srm": 0.005,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 26.729166666666664,
-   "medianWinnerDay": 15.333333333333334
-  },
-  {
-   "monthly": 30000,
-   "base": 0.01,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0.025,
-    "harmful": 0,
-    "no_difference": 0.965,
-    "srm": 0.01,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.025,
-    "harmful": 0,
-    "no_difference": 0.965,
-    "srm": 0.01,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 19.333333333333332
-  },
-  {
-   "monthly": 30000,
-   "base": 0.02,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0.105,
-    "no_difference": 0.8825,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0.105,
-    "no_difference": 0.8825,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 30000,
-   "base": 0.02,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0.12,
-    "harmful": 0.0025,
-    "no_difference": 0.855,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.12,
-    "harmful": 0.0025,
-    "no_difference": 0.855,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 16.833333333333332
-  },
-  {
-   "monthly": 30000,
-   "base": 0.03,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0.015,
-    "harmful": 0.0275,
-    "no_difference": 0.925,
-    "srm": 0.0325,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.015,
-    "harmful": 0.0275,
-    "no_difference": 0.925,
-    "srm": 0.0325,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 11.5625
-  },
-  {
-   "monthly": 30000,
-   "base": 0.03,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0.6475,
-    "harmful": 0,
-    "no_difference": 0.34,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.6475,
-    "harmful": 0,
-    "no_difference": 0.34,
-    "srm": 0.0125,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 19.770833333333332,
-   "medianWinnerDay": 14.416666666666666
-  },
-  {
-   "monthly": 30000,
-   "base": 0.07,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0.1425,
-    "harmful": 0.0075,
-    "no_difference": 0.825,
-    "srm": 0.025,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.1425,
-    "harmful": 0.0075,
-    "no_difference": 0.825,
-    "srm": 0.025,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 12.708333333333334
-  },
-  {
-   "monthly": 100000,
-   "base": 0.01,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0.2,
-    "no_difference": 0.7675,
-    "srm": 0.0325,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0.2,
-    "no_difference": 0.7675,
-    "srm": 0.0325,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 100000,
-   "base": 0.01,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0.1975,
-    "harmful": 0,
-    "no_difference": 0.785,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.1975,
-    "harmful": 0,
-    "no_difference": 0.785,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 16.791666666666668
-  },
-  {
-   "monthly": 100000,
-   "base": 0.02,
-   "lift": 0,
-   "runs": 400,
-   "by28": {
-    "winner": 0.0175,
-    "harmful": 0.0325,
-    "no_difference": 0.9275,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.0175,
-    "harmful": 0.0325,
-    "no_difference": 0.9275,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 10.541666666666666
-  },
-  {
-   "monthly": 100000,
-   "base": 0.02,
-   "lift": 0.2,
-   "runs": 400,
-   "by28": {
-    "winner": 0.9325,
-    "harmful": 0,
-    "no_difference": 0.05,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.9325,
-    "harmful": 0,
-    "no_difference": 0.05,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 9.8125,
-   "medianWinnerDay": 9.458333333333334
-  },
-  {
-   "monthly": 100000,
-   "base": 0.03,
-   "lift": 0.05,
-   "runs": 400,
-   "by28": {
-    "winner": 0.15,
-    "harmful": 0.005,
-    "no_difference": 0.825,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.15,
-    "harmful": 0.005,
-    "no_difference": 0.825,
-    "srm": 0.02,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 28,
-   "medianWinnerDay": 13.0625
-  },
-  {
-   "monthly": 100000,
-   "base": 0.07,
-   "lift": -0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0,
-    "harmful": 0.935,
-    "no_difference": 0.0425,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0,
-    "harmful": 0.935,
-    "no_difference": 0.0425,
-    "srm": 0.0225,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 8.395833333333332,
-   "medianWinnerDay": null
-  },
-  {
-   "monthly": 100000,
-   "base": 0.07,
-   "lift": 0.1,
-   "runs": 400,
-   "by28": {
-    "winner": 0.8925,
-    "harmful": 0,
-    "no_difference": 0.09,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "byHorizon": {
-    "winner": 0.8925,
-    "harmful": 0,
-    "no_difference": 0.09,
-    "srm": 0.0175,
-    "still_collecting": 0
-   },
-   "medianDecisionDay": 11,
-   "medianWinnerDay": 9.541666666666666
-  }
- ]
+  "rule": "v2",
+  "checkHours": 1,
+  "horizonDays": 28,
+  "runs": 400,
+  "settings": {
+    "confidence": 0.95,
+    "minVisitors": 400,
+    "minConversions": 20,
+    "minDays": 7,
+    "maxDays": 28
+  },
+  "cells": [
+    {
+      "monthly": 1000,
+      "base": 0.01,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.995,
+        "srm": 0.005,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.995,
+        "srm": 0.005,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.01,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.9825,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.9825,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.02,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.9925,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.9925,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.02,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.9875,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.9875,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.03,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.02,
+        "not_enough_traffic": 0.975,
+        "srm": 0.005,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.02,
+        "not_enough_traffic": 0.975,
+        "srm": 0.005,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.07,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.985,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.985,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.07,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.9775,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.9775,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.01,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.01,
+        "not_enough_traffic": 0.97,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.01,
+        "not_enough_traffic": 0.97,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.01,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.0675,
+        "not_enough_traffic": 0.915,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.0675,
+        "not_enough_traffic": 0.915,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.02,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.98,
+        "not_enough_traffic": 0.0025,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.98,
+        "not_enough_traffic": 0.0025,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.03,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.985,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.985,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.03,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.98,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.98,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.07,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0.005,
+        "harmful": 0.005,
+        "no_difference": 0.9775,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.005,
+        "harmful": 0.005,
+        "no_difference": 0.9775,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 21.166666666666668
+    },
+    {
+      "monthly": 3000,
+      "base": 0.07,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0.09,
+        "harmful": 0,
+        "no_difference": 0.89,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.09,
+        "harmful": 0,
+        "no_difference": 0.89,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 21.541666666666664
+    },
+    {
+      "monthly": 10000,
+      "base": 0.01,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0025,
+        "harmful": 0,
+        "no_difference": 0.9675,
+        "not_enough_traffic": 0,
+        "srm": 0.03,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0025,
+        "harmful": 0,
+        "no_difference": 0.9675,
+        "not_enough_traffic": 0,
+        "srm": 0.03,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 23.125
+    },
+    {
+      "monthly": 10000,
+      "base": 0.02,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0.035,
+        "no_difference": 0.945,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0.035,
+        "no_difference": 0.945,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 10000,
+      "base": 0.02,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0225,
+        "harmful": 0,
+        "no_difference": 0.9625,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0225,
+        "harmful": 0,
+        "no_difference": 0.9625,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 22.041666666666668
+    },
+    {
+      "monthly": 10000,
+      "base": 0.03,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0125,
+        "harmful": 0.01,
+        "no_difference": 0.95,
+        "not_enough_traffic": 0,
+        "srm": 0.0275,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0125,
+        "harmful": 0.01,
+        "no_difference": 0.95,
+        "not_enough_traffic": 0,
+        "srm": 0.0275,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 21.916666666666668
+    },
+    {
+      "monthly": 10000,
+      "base": 0.03,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0.17,
+        "harmful": 0.0025,
+        "no_difference": 0.7925,
+        "not_enough_traffic": 0,
+        "srm": 0.035,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.17,
+        "harmful": 0.0025,
+        "no_difference": 0.7925,
+        "not_enough_traffic": 0,
+        "srm": 0.035,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 19.833333333333332
+    },
+    {
+      "monthly": 10000,
+      "base": 0.07,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0.055,
+        "harmful": 0.0025,
+        "no_difference": 0.915,
+        "not_enough_traffic": 0,
+        "srm": 0.0275,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.055,
+        "harmful": 0.0025,
+        "no_difference": 0.915,
+        "not_enough_traffic": 0,
+        "srm": 0.0275,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 15.645833333333332
+    },
+    {
+      "monthly": 30000,
+      "base": 0.01,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0.0425,
+        "no_difference": 0.9375,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0.0425,
+        "no_difference": 0.9375,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 30000,
+      "base": 0.01,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0525,
+        "harmful": 0.0025,
+        "no_difference": 0.9275,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0525,
+        "harmful": 0.0025,
+        "no_difference": 0.9275,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 21.75
+    },
+    {
+      "monthly": 30000,
+      "base": 0.02,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0.005,
+        "harmful": 0.0175,
+        "no_difference": 0.9625,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.005,
+        "harmful": 0.0175,
+        "no_difference": 0.9625,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 9.520833333333334
+    },
+    {
+      "monthly": 30000,
+      "base": 0.02,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0.3975,
+        "harmful": 0,
+        "no_difference": 0.5875,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.3975,
+        "harmful": 0,
+        "no_difference": 0.5875,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 16.333333333333332
+    },
+    {
+      "monthly": 30000,
+      "base": 0.03,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0625,
+        "harmful": 0.0075,
+        "no_difference": 0.9175,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0625,
+        "harmful": 0.0075,
+        "no_difference": 0.9175,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 13.375
+    },
+    {
+      "monthly": 30000,
+      "base": 0.07,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0.455,
+        "no_difference": 0.53,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0.455,
+        "no_difference": 0.53,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 30000,
+      "base": 0.07,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0.4325,
+        "harmful": 0,
+        "no_difference": 0.5575,
+        "not_enough_traffic": 0,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.4325,
+        "harmful": 0,
+        "no_difference": 0.5575,
+        "not_enough_traffic": 0,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 14.291666666666666
+    },
+    {
+      "monthly": 100000,
+      "base": 0.01,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0.01,
+        "harmful": 0.03,
+        "no_difference": 0.935,
+        "not_enough_traffic": 0,
+        "srm": 0.025,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.01,
+        "harmful": 0.03,
+        "no_difference": 0.935,
+        "not_enough_traffic": 0,
+        "srm": 0.025,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 10.083333333333332
+    },
+    {
+      "monthly": 100000,
+      "base": 0.01,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0.6825,
+        "harmful": 0,
+        "no_difference": 0.3025,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.6825,
+        "harmful": 0,
+        "no_difference": 0.3025,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 17.1875,
+      "medianWinnerDay": 13.75
+    },
+    {
+      "monthly": 100000,
+      "base": 0.02,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0.1225,
+        "harmful": 0.0025,
+        "no_difference": 0.855,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.1225,
+        "harmful": 0.0025,
+        "no_difference": 0.855,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 12.833333333333334
+    },
+    {
+      "monthly": 100000,
+      "base": 0.03,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0.6075,
+        "no_difference": 0.37,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0.6075,
+        "no_difference": 0.37,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 21.708333333333332,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 100000,
+      "base": 0.03,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0.56,
+        "harmful": 0,
+        "no_difference": 0.4175,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.56,
+        "harmful": 0,
+        "no_difference": 0.4175,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 24.270833333333336,
+      "medianWinnerDay": 14.9375
+    },
+    {
+      "monthly": 100000,
+      "base": 0.07,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0.02,
+        "harmful": 0.0225,
+        "no_difference": 0.93,
+        "not_enough_traffic": 0,
+        "srm": 0.0275,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.02,
+        "harmful": 0.0225,
+        "no_difference": 0.93,
+        "not_enough_traffic": 0,
+        "srm": 0.0275,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 9.479166666666668
+    },
+    {
+      "monthly": 100000,
+      "base": 0.07,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0.9875,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.9875,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 7,
+      "medianWinnerDay": 7
+    },
+    {
+      "monthly": 1000,
+      "base": 0.01,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.9925,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.9925,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.01,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.9875,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.9875,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.02,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.9925,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.9925,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.03,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.0125,
+        "not_enough_traffic": 0.9725,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.0125,
+        "not_enough_traffic": 0.9725,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.03,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.0275,
+        "not_enough_traffic": 0.9675,
+        "srm": 0.005,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.0275,
+        "not_enough_traffic": 0.9675,
+        "srm": 0.005,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.07,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.9875,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.9875,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.07,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0.005,
+        "harmful": 0,
+        "no_difference": 0.99,
+        "not_enough_traffic": 0,
+        "srm": 0.005,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.005,
+        "harmful": 0,
+        "no_difference": 0.99,
+        "not_enough_traffic": 0,
+        "srm": 0.005,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 26.958333333333336
+    },
+    {
+      "monthly": 3000,
+      "base": 0.01,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.02,
+        "not_enough_traffic": 0.975,
+        "srm": 0.005,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.02,
+        "not_enough_traffic": 0.975,
+        "srm": 0.005,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.02,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.98,
+        "not_enough_traffic": 0.01,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.98,
+        "not_enough_traffic": 0.01,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.02,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.9825,
+        "not_enough_traffic": 0.005,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.9825,
+        "not_enough_traffic": 0.005,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.03,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.98,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.98,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.03,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0.005,
+        "harmful": 0,
+        "no_difference": 0.9875,
+        "not_enough_traffic": 0,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.005,
+        "harmful": 0,
+        "no_difference": 0.9875,
+        "not_enough_traffic": 0,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 24.604166666666668
+    },
+    {
+      "monthly": 3000,
+      "base": 0.07,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0175,
+        "harmful": 0.0025,
+        "no_difference": 0.9675,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0175,
+        "harmful": 0.0025,
+        "no_difference": 0.9675,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 19.25
+    },
+    {
+      "monthly": 10000,
+      "base": 0.01,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.9925,
+        "not_enough_traffic": 0,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.9925,
+        "not_enough_traffic": 0,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 10000,
+      "base": 0.01,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.9775,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.9775,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 10000,
+      "base": 0.02,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0025,
+        "harmful": 0.005,
+        "no_difference": 0.9725,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0025,
+        "harmful": 0.005,
+        "no_difference": 0.9725,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 14.416666666666666
+    },
+    {
+      "monthly": 10000,
+      "base": 0.02,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0.095,
+        "harmful": 0,
+        "no_difference": 0.8875,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.095,
+        "harmful": 0,
+        "no_difference": 0.8875,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 18.645833333333336
+    },
+    {
+      "monthly": 10000,
+      "base": 0.03,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0225,
+        "harmful": 0,
+        "no_difference": 0.9475,
+        "not_enough_traffic": 0,
+        "srm": 0.03,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0225,
+        "harmful": 0,
+        "no_difference": 0.9475,
+        "not_enough_traffic": 0,
+        "srm": 0.03,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 14.291666666666666
+    },
+    {
+      "monthly": 10000,
+      "base": 0.07,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0.1325,
+        "no_difference": 0.8425,
+        "not_enough_traffic": 0,
+        "srm": 0.025,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0.1325,
+        "no_difference": 0.8425,
+        "not_enough_traffic": 0,
+        "srm": 0.025,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 10000,
+      "base": 0.07,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0.1325,
+        "harmful": 0.0025,
+        "no_difference": 0.85,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.1325,
+        "harmful": 0.0025,
+        "no_difference": 0.85,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 16.666666666666668
+    },
+    {
+      "monthly": 30000,
+      "base": 0.01,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0.005,
+        "harmful": 0.0025,
+        "no_difference": 0.985,
+        "not_enough_traffic": 0,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.005,
+        "harmful": 0.0025,
+        "no_difference": 0.985,
+        "not_enough_traffic": 0,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 18.875
+    },
+    {
+      "monthly": 30000,
+      "base": 0.01,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0.1525,
+        "harmful": 0,
+        "no_difference": 0.8325,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.1525,
+        "harmful": 0,
+        "no_difference": 0.8325,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 19.5
+    },
+    {
+      "monthly": 30000,
+      "base": 0.02,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0425,
+        "harmful": 0.015,
+        "no_difference": 0.9175,
+        "not_enough_traffic": 0,
+        "srm": 0.025,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0425,
+        "harmful": 0.015,
+        "no_difference": 0.9175,
+        "not_enough_traffic": 0,
+        "srm": 0.025,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 16.333333333333332
+    },
+    {
+      "monthly": 30000,
+      "base": 0.03,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0.19,
+        "no_difference": 0.7875,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0.19,
+        "no_difference": 0.7875,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 30000,
+      "base": 0.03,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0.2225,
+        "harmful": 0,
+        "no_difference": 0.755,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.2225,
+        "harmful": 0,
+        "no_difference": 0.755,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 17.833333333333332
+    },
+    {
+      "monthly": 30000,
+      "base": 0.07,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0425,
+        "harmful": 0.025,
+        "no_difference": 0.9175,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0425,
+        "harmful": 0.025,
+        "no_difference": 0.9175,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 12.833333333333334
+    },
+    {
+      "monthly": 30000,
+      "base": 0.07,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0.9325,
+        "harmful": 0,
+        "no_difference": 0.05,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.9325,
+        "harmful": 0,
+        "no_difference": 0.05,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 10.104166666666668,
+      "medianWinnerDay": 9.833333333333334
+    },
+    {
+      "monthly": 100000,
+      "base": 0.01,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0575,
+        "harmful": 0.005,
+        "no_difference": 0.92,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0575,
+        "harmful": 0.005,
+        "no_difference": 0.92,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 11.833333333333334
+    },
+    {
+      "monthly": 100000,
+      "base": 0.02,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0.4425,
+        "no_difference": 0.5275,
+        "not_enough_traffic": 0,
+        "srm": 0.03,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0.4425,
+        "no_difference": 0.5275,
+        "not_enough_traffic": 0,
+        "srm": 0.03,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 100000,
+      "base": 0.02,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0.4,
+        "harmful": 0.0025,
+        "no_difference": 0.5775,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.4,
+        "harmful": 0.0025,
+        "no_difference": 0.5775,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 15.5625
+    },
+    {
+      "monthly": 100000,
+      "base": 0.03,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0275,
+        "harmful": 0.05,
+        "no_difference": 0.9175,
+        "not_enough_traffic": 0,
+        "srm": 0.005,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0275,
+        "harmful": 0.05,
+        "no_difference": 0.9175,
+        "not_enough_traffic": 0,
+        "srm": 0.005,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 8.5
+    },
+    {
+      "monthly": 100000,
+      "base": 0.03,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0.9725,
+        "harmful": 0,
+        "no_difference": 0.005,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.9725,
+        "harmful": 0,
+        "no_difference": 0.005,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 7.479166666666666,
+      "medianWinnerDay": 7.541666666666667
+    },
+    {
+      "monthly": 100000,
+      "base": 0.07,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0.31,
+        "harmful": 0.0025,
+        "no_difference": 0.6575,
+        "not_enough_traffic": 0,
+        "srm": 0.03,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.31,
+        "harmful": 0.0025,
+        "no_difference": 0.6575,
+        "not_enough_traffic": 0,
+        "srm": 0.03,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 16.020833333333336
+    },
+    {
+      "monthly": 1000,
+      "base": 0.01,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.99,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.99,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.02,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.99,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.99,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.02,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.99,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0,
+        "not_enough_traffic": 0.99,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.03,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.0125,
+        "not_enough_traffic": 0.98,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.0125,
+        "not_enough_traffic": 0.98,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.03,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.055,
+        "not_enough_traffic": 0.9425,
+        "srm": 0.0025,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.055,
+        "not_enough_traffic": 0.9425,
+        "srm": 0.0025,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 1000,
+      "base": 0.07,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.99,
+        "not_enough_traffic": 0,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.99,
+        "not_enough_traffic": 0,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.01,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.01,
+        "not_enough_traffic": 0.975,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.01,
+        "not_enough_traffic": 0.975,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.01,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.0175,
+        "not_enough_traffic": 0.97,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.0175,
+        "not_enough_traffic": 0.97,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.02,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.98,
+        "not_enough_traffic": 0.0125,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.98,
+        "not_enough_traffic": 0.0125,
+        "srm": 0.0075,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.02,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.9875,
+        "not_enough_traffic": 0.0025,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.9875,
+        "not_enough_traffic": 0.0025,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.03,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.98,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0,
+        "no_difference": 0.98,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.07,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0.0425,
+        "no_difference": 0.9425,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0.0425,
+        "no_difference": 0.9425,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 3000,
+      "base": 0.07,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0.025,
+        "harmful": 0,
+        "no_difference": 0.9625,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.025,
+        "harmful": 0,
+        "no_difference": 0.9625,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 22.395833333333336
+    },
+    {
+      "monthly": 10000,
+      "base": 0.01,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0025,
+        "harmful": 0,
+        "no_difference": 0.9825,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0025,
+        "harmful": 0,
+        "no_difference": 0.9825,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 22.291666666666668
+    },
+    {
+      "monthly": 10000,
+      "base": 0.01,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0125,
+        "harmful": 0,
+        "no_difference": 0.9625,
+        "not_enough_traffic": 0,
+        "srm": 0.025,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0125,
+        "harmful": 0,
+        "no_difference": 0.9625,
+        "not_enough_traffic": 0,
+        "srm": 0.025,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 25.208333333333332
+    },
+    {
+      "monthly": 10000,
+      "base": 0.02,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0.005,
+        "harmful": 0,
+        "no_difference": 0.98,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.005,
+        "harmful": 0,
+        "no_difference": 0.98,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 20.416666666666664
+    },
+    {
+      "monthly": 10000,
+      "base": 0.03,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0025,
+        "harmful": 0.035,
+        "no_difference": 0.945,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0025,
+        "harmful": 0.035,
+        "no_difference": 0.945,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 11.833333333333334
+    },
+    {
+      "monthly": 10000,
+      "base": 0.03,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0525,
+        "harmful": 0,
+        "no_difference": 0.9275,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0525,
+        "harmful": 0,
+        "no_difference": 0.9275,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 19.833333333333332
+    },
+    {
+      "monthly": 10000,
+      "base": 0.07,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0.01,
+        "harmful": 0.03,
+        "no_difference": 0.945,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.01,
+        "harmful": 0.03,
+        "no_difference": 0.945,
+        "not_enough_traffic": 0,
+        "srm": 0.015,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 12.125
+    },
+    {
+      "monthly": 10000,
+      "base": 0.07,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0.52,
+        "harmful": 0,
+        "no_difference": 0.475,
+        "not_enough_traffic": 0,
+        "srm": 0.005,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.52,
+        "harmful": 0,
+        "no_difference": 0.475,
+        "not_enough_traffic": 0,
+        "srm": 0.005,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 26.729166666666664,
+      "medianWinnerDay": 15.333333333333334
+    },
+    {
+      "monthly": 30000,
+      "base": 0.01,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0.025,
+        "harmful": 0,
+        "no_difference": 0.965,
+        "not_enough_traffic": 0,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.025,
+        "harmful": 0,
+        "no_difference": 0.965,
+        "not_enough_traffic": 0,
+        "srm": 0.01,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 19.333333333333332
+    },
+    {
+      "monthly": 30000,
+      "base": 0.02,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0.105,
+        "no_difference": 0.8825,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0.105,
+        "no_difference": 0.8825,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 30000,
+      "base": 0.02,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0.12,
+        "harmful": 0.0025,
+        "no_difference": 0.855,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.12,
+        "harmful": 0.0025,
+        "no_difference": 0.855,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 16.833333333333332
+    },
+    {
+      "monthly": 30000,
+      "base": 0.03,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0.015,
+        "harmful": 0.0275,
+        "no_difference": 0.925,
+        "not_enough_traffic": 0,
+        "srm": 0.0325,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.015,
+        "harmful": 0.0275,
+        "no_difference": 0.925,
+        "not_enough_traffic": 0,
+        "srm": 0.0325,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 11.5625
+    },
+    {
+      "monthly": 30000,
+      "base": 0.03,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0.6475,
+        "harmful": 0,
+        "no_difference": 0.34,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.6475,
+        "harmful": 0,
+        "no_difference": 0.34,
+        "not_enough_traffic": 0,
+        "srm": 0.0125,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 19.770833333333332,
+      "medianWinnerDay": 14.416666666666666
+    },
+    {
+      "monthly": 30000,
+      "base": 0.07,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0.1425,
+        "harmful": 0.0075,
+        "no_difference": 0.825,
+        "not_enough_traffic": 0,
+        "srm": 0.025,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.1425,
+        "harmful": 0.0075,
+        "no_difference": 0.825,
+        "not_enough_traffic": 0,
+        "srm": 0.025,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 12.708333333333334
+    },
+    {
+      "monthly": 100000,
+      "base": 0.01,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0.2,
+        "no_difference": 0.7675,
+        "not_enough_traffic": 0,
+        "srm": 0.0325,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0.2,
+        "no_difference": 0.7675,
+        "not_enough_traffic": 0,
+        "srm": 0.0325,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 100000,
+      "base": 0.01,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0.1975,
+        "harmful": 0,
+        "no_difference": 0.785,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.1975,
+        "harmful": 0,
+        "no_difference": 0.785,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 16.791666666666668
+    },
+    {
+      "monthly": 100000,
+      "base": 0.02,
+      "lift": 0,
+      "runs": 400,
+      "by28": {
+        "winner": 0.0175,
+        "harmful": 0.0325,
+        "no_difference": 0.9275,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.0175,
+        "harmful": 0.0325,
+        "no_difference": 0.9275,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 10.541666666666666
+    },
+    {
+      "monthly": 100000,
+      "base": 0.02,
+      "lift": 0.2,
+      "runs": 400,
+      "by28": {
+        "winner": 0.9325,
+        "harmful": 0,
+        "no_difference": 0.05,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.9325,
+        "harmful": 0,
+        "no_difference": 0.05,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 9.8125,
+      "medianWinnerDay": 9.458333333333334
+    },
+    {
+      "monthly": 100000,
+      "base": 0.03,
+      "lift": 0.05,
+      "runs": 400,
+      "by28": {
+        "winner": 0.15,
+        "harmful": 0.005,
+        "no_difference": 0.825,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.15,
+        "harmful": 0.005,
+        "no_difference": 0.825,
+        "not_enough_traffic": 0,
+        "srm": 0.02,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 28,
+      "medianWinnerDay": 13.0625
+    },
+    {
+      "monthly": 100000,
+      "base": 0.07,
+      "lift": -0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0,
+        "harmful": 0.935,
+        "no_difference": 0.0425,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0,
+        "harmful": 0.935,
+        "no_difference": 0.0425,
+        "not_enough_traffic": 0,
+        "srm": 0.0225,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 8.395833333333332,
+      "medianWinnerDay": null
+    },
+    {
+      "monthly": 100000,
+      "base": 0.07,
+      "lift": 0.1,
+      "runs": 400,
+      "by28": {
+        "winner": 0.8925,
+        "harmful": 0,
+        "no_difference": 0.09,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "byHorizon": {
+        "winner": 0.8925,
+        "harmful": 0,
+        "no_difference": 0.09,
+        "not_enough_traffic": 0,
+        "srm": 0.0175,
+        "still_collecting": 0
+      },
+      "medianDecisionDay": 11,
+      "medianWinnerDay": 9.541666666666666
+    }
+  ]
 }

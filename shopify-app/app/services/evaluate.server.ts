@@ -73,7 +73,7 @@ export async function evaluateShop(shopId: string, opts: { admin?: AdminLike | n
       changed = true;
       continue;
     }
-    const outcome = decision.kind === "winner" ? "winner" : decision.kind === "harmful" ? "harmful" : "no_difference";
+    const outcome = decision.kind === "no_difference" || decision.kind === "not_enough_traffic" ? decision.kind : decision.kind === "winner" ? "winner" : "harmful";
     const ended = await db.experiment.updateMany({
       where: { id: exp.id, status: "running" },
       data: {
