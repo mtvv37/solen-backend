@@ -125,10 +125,29 @@ Boutique Shopify, environ 30 000 visiteurs par mois sur les fiches produit, envi
 Réponds « pilote ».
 ```
 
+**10 · Journal · trafic insuffisant** (278/280) (une fois la version du 19/12/2026 déployée)
+```
+Nouveau dans Solen : un test sans assez de visiteurs s'arrête à 28 jours, résultat « trafic insuffisant ». L'original reste.
+
+Avant, il restait ouvert des mois et bloquait la page.
+
+Et dès que tu écris un test, l'app te dit combien de jours il lui faudrait avec ton trafic réel.
+```
+
+**11 · Conseil · mesurer l'ajout au panier** (271/280)
+```
+Pas assez de commandes pour qu'un test A/B conclue ? Mesure l'ajout au panier.
+
+Sur une fiche produit, il arrive bien plus souvent que la commande : le test conclut plus vite.
+
+La limite : un ajout au panier n'est pas une vente. Garde un œil sur les commandes après coup.
+```
+
 ## Avant de publier
 
 - [ ] Les chiffres des posts 2 et 3 sont recopiés de `TRAFFIC_THRESHOLD.md`. Si la simulation est
       refaite, les recopier à nouveau.
 - [ ] Post 3 : ne le publier que si le changement de règle est fusionné dans la version déployée.
+- [ ] Post 10 : idem pour la fin « trafic insuffisant » et l'estimation de durée dans le formulaire.
 - [ ] Posts 8 et 9 : l'app est installée et vérifiée sur la boutique de dev, la page pilote existe.
 - [ ] Recompter les caractères après remplacement (limite 280 hors X Premium).
