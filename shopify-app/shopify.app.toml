@@ -2,7 +2,7 @@
 # in the Dev Dashboard; `shopify app dev` keeps application_url and the proxy URL in sync locally.
 client_id = ""
 name = "Solen"
-application_url = "https://example.com"
+application_url = "https://solen-shopify.onrender.com"
 embedded = true
 
 [build]
@@ -15,7 +15,7 @@ include_config_on_deploy = true
 scopes = "write_pixels,read_customer_events"
 
 [auth]
-redirect_urls = ["https://example.com/auth/callback"]
+redirect_urls = ["https://solen-shopify.onrender.com/auth/callback"]
 
 [webhooks]
 api_version = "2026-10"
@@ -35,6 +35,6 @@ api_version = "2026-10"
 
 # Storefront preview: {shop}/apps/solen/preview -> {application_url}/proxy/preview
 [app_proxy]
-url = "https://example.com/proxy"
+url = "https://solen-shopify.onrender.com/proxy"
 subpath = "solen"
 prefix = "apps"
