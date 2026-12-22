@@ -49,7 +49,11 @@ function replaceInSection(text, name, pattern, replacement, what) {
 
 /** What the app cannot run without. */
 export const REQUIRED = [
-  ["[access_scopes] write_pixels,read_customer_events", (t) => /^\s*scopes\s*=\s*"write_pixels,read_customer_events"\s*$/m.test(t)],
+  ["[access_scopes] write_pixels,read_customer_events,write_app_proxy", (t) => {
+    const m = /^\s*scopes\s*=\s*"([^"]*)"\s*$/m.exec(t);
+    const scopes = m ? m[1].split(",").map((s) => s.trim()) : [];
+    return ["write_pixels", "read_customer_events", "write_app_proxy"].every((s) => scopes.includes(s));
+  }],
   ["webhook app/uninstalled", (t) => t.includes('"app/uninstalled"')],
   ["compliance webhooks", (t) => ["customers/data_request", "customers/redact", "shop/redact"].every((topic) => t.includes(`"${topic}"`))],
   ["[app_proxy] subpath solen", (t) => /^\[app_proxy\]\s*$/m.test(t) && /^\s*subpath\s*=\s*"solen"\s*$/m.test(t)],

@@ -88,7 +88,7 @@ Step by step, in French: [`../docs/SHOPIFY_LAUNCH.md`](../docs/SHOPIFY_LAUNCH.md
    database, asks for `SHOPIFY_API_KEY` and `SHOPIFY_API_SECRET`, and generates `CRON_SECRET`. The app uses
    the service's own URL (`RENDER_EXTERNAL_URL`) unless `SHOPIFY_APP_URL` is set.
    Elsewhere (Fly.io, Google Cloud Run, any Docker host): the same image with `SHOPIFY_API_KEY`,
-   `SHOPIFY_API_SECRET`, `SHOPIFY_APP_URL`, `SCOPES=write_pixels,read_customer_events`, `DATABASE_URL`,
+   `SHOPIFY_API_SECRET`, `SHOPIFY_APP_URL`, `SCOPES=write_pixels,read_customer_events,write_app_proxy`, `DATABASE_URL`,
    optionally `CRON_SECRET`, `SOLEN_BILLING=managed`, `SHOPIFY_APP_HANDLE`.
 2. Point the app at it and push a version:
    ```bash

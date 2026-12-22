@@ -34,7 +34,7 @@ installe Solen et quand les visiteurs de sa boutique la parcourent.
 
 Quand vous installez Solen, Shopify nous transmet le domaine de votre boutique et un jeton d'accès qui
 permet à l'application d'agir dans les limites des autorisations que vous avez accordées
-(`write_pixels`, `read_customer_events`). Nous conservons aussi les réglages que vous faites dans
+(`write_pixels`, `read_customer_events`, `write_app_proxy`). Nous conservons aussi les réglages que vous faites dans
 l'application (tests, niveau d'autonomie, seuils) et un journal des actions (qui a lancé, arrêté ou
 déployé quoi, et quand).
 
@@ -114,7 +114,7 @@ measures what happens on a Shopify store and lets the merchant test changes to t
 describes the data processed when a merchant installs Solen and when visitors browse the merchant's store.
 
 **Merchant data.** On install, Shopify sends us the store domain and an access token limited to the
-permissions you grant (`write_pixels`, `read_customer_events`). We also keep the settings you make in
+permissions you grant (`write_pixels`, `read_customer_events`, `write_app_proxy`). We also keep the settings you make in
 the app (tests, autonomy level, thresholds) and a log of actions (who started, stopped or shipped what,
 and when).
 

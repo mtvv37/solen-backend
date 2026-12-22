@@ -20,7 +20,7 @@ describe("deployment", () => {
     expect(text).not.toContain("example.com");
     // Nothing else moves: same lines, webhooks and scopes untouched.
     expect(text.split("\n")).toHaveLength(toml.split("\n").length);
-    expect(text).toContain('scopes = "write_pixels,read_customer_events"');
+    expect(text).toContain('scopes = "write_pixels,read_customer_events,write_app_proxy"');
     // Running it again with another URL works (a custom domain later on).
     const again = configureToml(text, { url: "https://app.withsolen.com" }).text;
     expect(again).toContain('application_url = "https://app.withsolen.com"');
@@ -64,7 +64,7 @@ describe("server environment check", () => {
   const complete = {
     SHOPIFY_API_KEY: "client-id",
     SHOPIFY_API_SECRET: "client-secret",
-    SCOPES: "write_pixels,read_customer_events",
+    SCOPES: "write_pixels,read_customer_events,write_app_proxy",
     DATABASE_URL: "postgresql://localhost/solen",
     RENDER_EXTERNAL_URL: "https://solen-shopify.onrender.com",
   };

@@ -10,8 +10,9 @@ automatically_update_urls_on_dev = true
 
 [access_scopes]
 # write_pixels + read_customer_events: create the Solen web pixel (webPixelCreate).
+# write_app_proxy: required by Shopify for any app with an app proxy (the storefront preview).
 # Nothing else: no products, orders or customers access is needed.
-scopes = "write_pixels,read_customer_events"
+scopes = "write_pixels,read_customer_events,write_app_proxy"
 
 [auth]
 redirect_urls = ["https://solen-shopify.onrender.com/auth/callback"]

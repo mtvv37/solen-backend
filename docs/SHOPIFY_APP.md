@@ -61,7 +61,8 @@ le marchand l'a autorisé, toujours avec un groupe témoin et un arrêt automati
   [`SHOPIFY_PRIVACY_DRAFT.md`](SHOPIFY_PRIVACY_DRAFT.md)),
   suppression complète des données de la boutique sur `shop/redact`.
 - Données de parcours conservées 90 jours par défaut (réglable de 30 à 365).
-- Accès demandés : `write_pixels` et `read_customer_events` (création du pixel), rien d'autre. Pas d'accès
+- Accès demandés : `write_pixels` et `read_customer_events` (création du pixel), et `write_app_proxy`
+  (exigé par Shopify pour l'aperçu sur la boutique, qui passe par un proxy d'app), rien d'autre. Pas d'accès
   aux produits, commandes ni clients, donc pas de demande d'accès aux données client protégées.
 
 ## Ce que l'app permet de valider (et comment le lire)
