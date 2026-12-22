@@ -1,6 +1,6 @@
 # Solen for Shopify. Run `npm run config:link` to fill client_id, name and URLs from your app
 # in the Dev Dashboard; `shopify app dev` keeps application_url and the proxy URL in sync locally.
-client_id = ""
+client_id = "778f0fe2a80c6a6310b26d9ceb2dc249"
 name = "Solen"
 application_url = "https://solen-shopify.onrender.com"
 embedded = true
